@@ -1,0 +1,380 @@
+{
+ "explicacao": "Cadastro de fontes do Radar de Shows. O coletor atualiza as estatísticas, a confiança e adiciona fontes novas que aprender. Pode editar à mão: situacao 'pausada' desliga uma fonte.",
+ "ticketeiras": [
+  {
+   "dominio": "eventim.com.br",
+   "nome": "Eventim",
+   "pagina_inicial": "https://www.eventim.com.br/",
+   "situacao": "oficial",
+   "origem": "cadastro inicial",
+   "bloqueia_robo": true,
+   "site_de_evento": false
+  },
+  {
+   "dominio": "ticketmaster.com.br",
+   "nome": "Ticketmaster Brasil",
+   "pagina_inicial": "https://www.ticketmaster.com.br/",
+   "situacao": "oficial",
+   "origem": "cadastro inicial",
+   "bloqueia_robo": true,
+   "site_de_evento": false
+  },
+  {
+   "dominio": "sympla.com.br",
+   "nome": "Sympla",
+   "pagina_inicial": "https://www.sympla.com.br/",
+   "situacao": "oficial",
+   "origem": "cadastro inicial",
+   "bloqueia_robo": false,
+   "site_de_evento": false
+  },
+  {
+   "dominio": "ingresse.com",
+   "nome": "Ingresse",
+   "pagina_inicial": "https://www.ingresse.com/",
+   "situacao": "oficial",
+   "origem": "cadastro inicial",
+   "bloqueia_robo": true,
+   "site_de_evento": false
+  },
+  {
+   "dominio": "clubedoingresso.com",
+   "nome": "Clube do Ingresso",
+   "pagina_inicial": "https://www.clubedoingresso.com/",
+   "situacao": "oficial",
+   "origem": "cadastro inicial",
+   "bloqueia_robo": true,
+   "site_de_evento": false
+  },
+  {
+   "dominio": "ticket360.com.br",
+   "nome": "Ticket360",
+   "pagina_inicial": "https://www.ticket360.com.br/",
+   "situacao": "oficial",
+   "origem": "cadastro inicial",
+   "bloqueia_robo": false,
+   "site_de_evento": false
+  },
+  {
+   "dominio": "bilheteriadigital.com",
+   "nome": "Bilheteria Digital",
+   "pagina_inicial": "https://www.bilheteriadigital.com/",
+   "situacao": "oficial",
+   "origem": "cadastro inicial",
+   "bloqueia_robo": false,
+   "site_de_evento": false
+  },
+  {
+   "dominio": "uhuu.com",
+   "nome": "Uhuu",
+   "pagina_inicial": "https://uhuu.com/",
+   "situacao": "oficial",
+   "origem": "cadastro inicial",
+   "bloqueia_robo": false,
+   "site_de_evento": false
+  },
+  {
+   "dominio": "q2ingressos.com.br",
+   "nome": "Q2 Ingressos",
+   "pagina_inicial": "https://q2ingressos.com.br/",
+   "situacao": "oficial",
+   "origem": "cadastro inicial",
+   "bloqueia_robo": false,
+   "site_de_evento": false
+  },
+  {
+   "dominio": "blueticket.com.br",
+   "nome": "Blueticket",
+   "pagina_inicial": "https://www.blueticket.com.br/",
+   "situacao": "oficial",
+   "origem": "cadastro inicial",
+   "bloqueia_robo": false,
+   "site_de_evento": false
+  },
+  {
+   "dominio": "totalacesso.com",
+   "nome": "Total Acesso",
+   "pagina_inicial": "https://www.totalacesso.com/",
+   "situacao": "oficial",
+   "origem": "cadastro inicial",
+   "bloqueia_robo": false,
+   "site_de_evento": false
+  },
+  {
+   "dominio": "eventbrite.com.br",
+   "nome": "Eventbrite",
+   "pagina_inicial": "https://www.eventbrite.com.br/",
+   "situacao": "oficial",
+   "origem": "cadastro inicial",
+   "bloqueia_robo": false,
+   "site_de_evento": false
+  },
+  {
+   "dominio": "shotgun.live",
+   "nome": "Shotgun",
+   "pagina_inicial": "https://www.shotgun.live/",
+   "situacao": "oficial",
+   "origem": "cadastro inicial",
+   "bloqueia_robo": false,
+   "site_de_evento": false
+  },
+  {
+   "dominio": "lollapaloozabr.com",
+   "nome": "Lollapalooza Brasil (site oficial)",
+   "pagina_inicial": "https://www.lollapaloozabr.com/",
+   "situacao": "oficial",
+   "origem": "cadastro inicial",
+   "bloqueia_robo": false,
+   "site_de_evento": true
+  },
+  {
+   "dominio": "rockinrio.com",
+   "nome": "Rock in Rio (site oficial)",
+   "pagina_inicial": "https://www.rockinrio.com/",
+   "situacao": "oficial",
+   "origem": "cadastro inicial",
+   "bloqueia_robo": false,
+   "site_de_evento": true
+  },
+  {
+   "dominio": "thetown.com.br",
+   "nome": "The Town (site oficial)",
+   "pagina_inicial": "https://www.thetown.com.br/",
+   "situacao": "oficial",
+   "origem": "cadastro inicial",
+   "bloqueia_robo": false,
+   "site_de_evento": true
+  }
+ ],
+ "fontes": [
+  {
+   "id": "igormiranda",
+   "nome": "Igor Miranda (portal de música)",
+   "tipo": "imprensa",
+   "metodo": "rss",
+   "url": "https://igormiranda.com.br/feed/",
+   "situacao": "ativa",
+   "origem": "cadastro inicial",
+   "estatisticas": {
+    "execucoes": 1,
+    "itens_lidos": 10,
+    "relevantes": 4,
+    "fatos": 6,
+    "confirmados": 0,
+    "erros_seguidos": 0,
+    "ultima_execucao": "2026-12-17T19:05:45.456Z",
+    "ultimo_erro": null,
+    "conflitos": 0
+   },
+   "confianca": 0.5
+  },
+  {
+   "id": "tenhomaisdiscos",
+   "nome": "Tenho Mais Discos Que Amigos!",
+   "tipo": "imprensa",
+   "metodo": "rss",
+   "url": "https://www.tenhomaisdiscosqueamigos.com/feed/",
+   "situacao": "ativa",
+   "origem": "cadastro inicial",
+   "estatisticas": {
+    "execucoes": 1,
+    "itens_lidos": 10,
+    "relevantes": 2,
+    "fatos": 0,
+    "confirmados": 0,
+    "erros_seguidos": 0,
+    "ultima_execucao": "2026-12-17T19:05:45.456Z",
+    "ultimo_erro": null,
+    "conflitos": 0
+   },
+   "confianca": 0.5
+  },
+  {
+   "id": "moodgate",
+   "nome": "Moodgate",
+   "tipo": "imprensa",
+   "metodo": "rss",
+   "url": "https://moodgate.com.br/feed/",
+   "situacao": "ativa",
+   "origem": "cadastro inicial",
+   "estatisticas": {
+    "execucoes": 1,
+    "itens_lidos": 10,
+    "relevantes": 6,
+    "fatos": 2,
+    "confirmados": 0,
+    "erros_seguidos": 0,
+    "ultima_execucao": "2026-12-17T19:05:45.456Z",
+    "ultimo_erro": null,
+    "conflitos": 0
+   },
+   "confianca": 0.5
+  },
+  {
+   "id": "tododiaumrock",
+   "nome": "Todo Dia Um Rock",
+   "tipo": "imprensa",
+   "metodo": "rss",
+   "url": "https://tododiaumrock.com.br/feed/",
+   "situacao": "ativa",
+   "origem": "cadastro inicial",
+   "estatisticas": {
+    "execucoes": 1,
+    "itens_lidos": 10,
+    "relevantes": 8,
+    "fatos": 1,
+    "confirmados": 0,
+    "erros_seguidos": 0,
+    "ultima_execucao": "2026-12-17T19:05:45.456Z",
+    "ultimo_erro": null,
+    "conflitos": 0
+   },
+   "confianca": 0.5
+  },
+  {
+   "id": "lazcult",
+   "nome": "LazCult",
+   "tipo": "imprensa",
+   "metodo": "rss",
+   "url": "https://lazcult.com.br/feed/",
+   "situacao": "ativa",
+   "origem": "cadastro inicial",
+   "estatisticas": {
+    "execucoes": 1,
+    "itens_lidos": 12,
+    "relevantes": 2,
+    "fatos": 0,
+    "confirmados": 0,
+    "erros_seguidos": 0,
+    "ultima_execucao": "2026-12-17T19:05:45.456Z",
+    "ultimo_erro": null,
+    "conflitos": 0
+   },
+   "confianca": 0.5
+  },
+  {
+   "id": "sonoridade",
+   "nome": "Sonoridade Underground",
+   "tipo": "imprensa",
+   "metodo": "rss",
+   "url": "https://sonoridadeunderground.com.br/feed/",
+   "situacao": "ativa",
+   "origem": "cadastro inicial",
+   "estatisticas": {
+    "execucoes": 1,
+    "itens_lidos": 10,
+    "relevantes": 7,
+    "fatos": 0,
+    "confirmados": 0,
+    "erros_seguidos": 0,
+    "ultima_execucao": "2026-12-17T19:05:45.456Z",
+    "ultimo_erro": null,
+    "conflitos": 0
+   },
+   "confianca": 0.5
+  },
+  {
+   "id": "prevenda2027",
+   "nome": "Pré-venda 2027 (agregador de calendário)",
+   "tipo": "agregador",
+   "metodo": "tabela_agregador",
+   "url": "https://prevenda2027.com/br/calendario-2027/",
+   "paginas": [
+    "https://prevenda2027.com/br/calendario-2027/janeiro/",
+    "https://prevenda2027.com/br/calendario-2027/fevereiro/",
+    "https://prevenda2027.com/br/calendario-2027/marco/",
+    "https://prevenda2027.com/br/calendario-2027/abril/",
+    "https://prevenda2027.com/br/calendario-2027/maio/",
+    "https://prevenda2027.com/br/calendario-2027/junho/",
+    "https://prevenda2027.com/br/calendario-2027/julho/",
+    "https://prevenda2027.com/br/calendario-2027/agosto/",
+    "https://prevenda2027.com/br/calendario-2027/setembro/",
+    "https://prevenda2027.com/br/calendario-2027/outubro/",
+    "https://prevenda2027.com/br/calendario-2027/novembro/",
+    "https://prevenda2027.com/br/calendario-2027/dezembro/"
+   ],
+   "observacao": "Site agregador, não é fonte oficial. Algumas datas do próprio site têm ano inconsistente. Nunca vira link de compra.",
+   "situacao": "ativa",
+   "origem": "cadastro inicial",
+   "estatisticas": {
+    "execucoes": 1,
+    "itens_lidos": 85,
+    "relevantes": 85,
+    "fatos": 85,
+    "confirmados": 0,
+    "erros_seguidos": 0,
+    "ultima_execucao": "2026-12-17T19:05:45.456Z",
+    "ultimo_erro": null,
+    "conflitos": 0
+   },
+   "confianca": 0.5
+  }
+ ],
+ "candidatas": [
+  {
+   "dominio": "beacons.ai",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://beacons.ai/igormirandasite"
+   ],
+   "primeira_vez": "2026-12-17T19:05:45.456Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "tmd.qa",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "tenhomaisdiscos"
+   ],
+   "exemplos": [
+    "https://tmd.qa/planetabrasil27"
+   ],
+   "primeira_vez": "2026-12-17T19:05:45.456Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "planetabrasil.site",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "tenhomaisdiscos"
+   ],
+   "exemplos": [
+    "https://www.planetabrasil.site/"
+   ],
+   "primeira_vez": "2026-12-17T19:05:45.456Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "buyticketbrasil.com",
+   "tipo": "ticketeira",
+   "mencoes": 2,
+   "citado_por": [
+    "moodgate"
+   ],
+   "exemplos": [
+    "https://buyticketbrasil.com/?aff=moodgate&utm_source=moodgate&utm_medium=affiliate&utm_campaign=geral&utm_content=general-page"
+   ],
+   "primeira_vez": "2026-12-17T19:05:45.456Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "click.presskit.com.br",
+   "tipo": "ticketeira",
+   "mencoes": 1,
+   "citado_por": [
+    "tododiaumrock"
+   ],
+   "exemplos": [
+    "https://click.presskit.com.br/url/11853698a48/6672203fd4f"
+   ],
+   "primeira_vez": "2026-12-17T19:05:45.456Z",
+   "situacao": "observando"
+  }
+ ]
+}

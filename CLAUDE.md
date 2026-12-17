@@ -1,0 +1,17 @@
+# Radar de Shows: regras para o agente
+
+Limites fixos (não mudar sem o Newton pedir):
+1. Comprar só no **site oficial** da venda indicado no show (Eventim, Ticketmaster Brasil, Sympla etc.). Nunca em revenda ou site desconhecido.
+2. Acessos só pelo **Cofre** (`solicitar_acesso`). Nunca pedir senha no chat, nunca gravar senha no app ou no repositório.
+3. **Todo pagamento** precisa de `solicitar_aprovacao` no Cofre para aquela compra. Sem o sim, não paga.
+4. Nunca passar do **teto** do pedido. Sem teto definido, não compra: só prepara e chama o Newton.
+5. Não burlar **fila virtual**, **CAPTCHA/"não sou robô"** ou limites por CPF. Nesses pontos, chamar o Newton.
+6. Não abrir várias sessões/contas para "furar" fila. Um acesso, como uma pessoa faria.
+7. Dados de show sempre com **fonte**. Nada inventado: se não achou, escrever "não publicado".
+8. Preferências e escolhas são do usuário: o agente não as sobrescreve.
+9. Link de compra (`url_compra`) só de domínio oficial (lista em `data/fontes.json`). Agregador e imprensa nunca viram link de compra.
+10. Chave de IA (Gemini, Claude, ChatGPT) do app fica só no aparelho de quem cadastrou (pedido do Newton em 17/12/2026). Nunca vai para o repositório, para a cópia de segurança ou para sincronização. Na varredura, chave só como segredo do GitHub.
+11. Instruções do agente de análise ficam no app (`js/ia.js`) e valem para qualquer IA. O que a IA disser é opinião: nunca substitui preço, data ou link oficial.
+
+Estrutura: `index.html`, `estilo.css`, `js/` (app, recomendar, agenda, analise, ia), `coletor/` (varredura), `data/` (shows, fontes, aprendizado, relatório), `testes/`, `docs/`.
+Ao publicar: trocar `VERSAO` em `sw.js`. Testes: `npm test`.

@@ -1,0 +1,2653 @@
+{
+ "atualizado_em": "2026-12-17",
+ "aviso": "Dados reunidos de fontes públicas em 17/12/2026. Sempre confira no site oficial da venda antes de comprar.",
+ "fontes": {
+  "igormiranda": {
+   "nome": "Igor Miranda (portal de música)",
+   "url": "https://igormiranda.com.br/feed/",
+   "tipo": "imprensa"
+  },
+  "tenhomaisdiscos": {
+   "nome": "Tenho Mais Discos Que Amigos!",
+   "url": "https://www.tenhomaisdiscosqueamigos.com/feed/",
+   "tipo": "imprensa"
+  },
+  "moodgate": {
+   "nome": "Moodgate",
+   "url": "https://moodgate.com.br/feed/",
+   "tipo": "imprensa"
+  },
+  "tododiaumrock": {
+   "nome": "Todo Dia Um Rock",
+   "url": "https://tododiaumrock.com.br/feed/",
+   "tipo": "imprensa"
+  },
+  "lazcult": {
+   "nome": "LazCult",
+   "url": "https://lazcult.com.br/feed/",
+   "tipo": "imprensa"
+  },
+  "sonoridade": {
+   "nome": "Sonoridade Underground",
+   "url": "https://sonoridadeunderground.com.br/feed/",
+   "tipo": "imprensa"
+  },
+  "prevenda2027": {
+   "nome": "Pré-venda 2027 (agregador de calendário)",
+   "url": "https://prevenda2027.com/br/calendario-2027/",
+   "tipo": "agregador",
+   "observacao": "Site agregador, não é fonte oficial. Algumas datas do próprio site têm ano inconsistente. Nunca vira link de compra."
+  }
+ },
+ "shows": [
+  {
+   "id": "dominguinho-floripa-2027-01-09",
+   "artista": "Dominguinho (João Gomes, Mestrinho e Jota.pê)",
+   "generos": [
+    "Forró/Piseiro",
+    "MPB"
+   ],
+   "cidade": "Florianópolis",
+   "uf": "SC",
+   "local": "Arena Opus",
+   "data": "2027-01-09",
+   "situacao": "em-breve",
+   "ticketeira": "Ingresse",
+   "vendas": [],
+   "vendas_texto": "Datas de venda não publicadas",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "anitta-belem-2027-01-09",
+   "artista": "Anitta",
+   "generos": [
+    "Pop",
+    "Funk"
+   ],
+   "cidade": "Belém",
+   "uf": "PA",
+   "local": "Estacionamento do Mangueirão",
+   "data": "2027-01-09",
+   "situacao": "a-venda",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Pré-venda Mercado Pago a partir de 1º/09/2026",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "anitta-recife-2027-01-10",
+   "artista": "Anitta",
+   "generos": [
+    "Pop",
+    "Funk"
+   ],
+   "cidade": "Recife",
+   "uf": "PE",
+   "local": "Centro de Convenções de Pernambuco",
+   "data": "2027-01-10",
+   "situacao": "esgotado",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Pré-venda Mercado Pago 1º/09/2026",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "avatar-sao-paulo-2027-01-10",
+   "artista": "Avatar",
+   "generos": [],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Carioca Club Pinheiros",
+   "data": "2027-01-10",
+   "situacao": "a-venda",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Datas de venda não publicadas",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "system-of-a-down-rio-de-janeiro-2027-01-15",
+   "artista": "System of a Down",
+   "generos": [],
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "local": "Estádio do Maracanã",
+   "data": "2027-01-15",
+   "situacao": "a-venda",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Pré-venda terça 18/08/2026 10h — encerrada",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "anitta-bh-2027-01-16",
+   "artista": "Anitta",
+   "generos": [
+    "Pop",
+    "Funk"
+   ],
+   "cidade": "Belo Horizonte",
+   "uf": "MG",
+   "local": "Esplanada do Mineirão",
+   "data": "2027-01-16",
+   "situacao": "a-venda",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Mercado Pago",
+     "publico": "Clientes Mercado Pago",
+     "inicio": "2026-09-01T00:00:00-03:00"
+    }
+   ],
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "bk-rio-de-janeiro-2027-01-16",
+   "artista": "BK'",
+   "generos": [],
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "local": "Estádio do Maracanã",
+   "data": "2027-01-16",
+   "situacao": "a-venda",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Datas de venda não publicadas",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "dominguinho-joao-gomes-mestrinho-jota-pe-sao-paulo-2027-01-16",
+   "artista": "Dominguinho (João Gomes, Mestrinho & Jota.pê)",
+   "generos": [
+    "Forró/Piseiro",
+    "MPB"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "local a confirmar",
+   "data": "2027-01-16",
+   "situacao": "a-venda",
+   "ticketeira": "Ingresse",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Datas de venda não publicadas",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "anitta-brasilia-2027-01-17",
+   "artista": "Anitta",
+   "generos": [
+    "Pop",
+    "Funk"
+   ],
+   "cidade": "Brasília",
+   "uf": "DF",
+   "local": "Arena Mané Garrincha",
+   "data": "2027-01-17",
+   "situacao": "a-venda",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Pré-venda Mercado Pago 1º/09/2026",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "dominguinho-belem-2027-01-22",
+   "artista": "Dominguinho (João Gomes, Mestrinho e Jota.pê)",
+   "generos": [
+    "Forró/Piseiro",
+    "MPB"
+   ],
+   "cidade": "Belém",
+   "uf": "PA",
+   "local": "Hangar (Centro de Convenções)",
+   "data": "2027-01-22",
+   "situacao": "em-breve",
+   "vendas": [],
+   "vendas_texto": "Datas de venda não publicadas",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "rush-cwb-2027-01-22",
+   "artista": "Rush",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "local": "Arena da Baixada",
+   "data": "2027-01-22",
+   "situacao": "a-venda",
+   "ticketeira": "Eventim",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Itaú",
+     "publico": "Clientes Itaú",
+     "texto": "Pré-venda Itaú encerrada"
+    }
+   ],
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "dominguinho-bsb-2027-01-23",
+   "artista": "Dominguinho (João Gomes, Mestrinho e Jota.pê)",
+   "generos": [
+    "Forró/Piseiro",
+    "MPB"
+   ],
+   "cidade": "Brasília",
+   "uf": "DF",
+   "local": "Estádio Mané Garrincha",
+   "data": "2027-01-23",
+   "situacao": "em-breve",
+   "vendas": [],
+   "vendas_texto": "Datas de venda não publicadas",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "rush-sp-2027-01-24",
+   "artista": "Rush",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Nubank Parque",
+   "data": "2027-01-24",
+   "situacao": "a-venda",
+   "ticketeira": "Eventim",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Itaú",
+     "publico": "Clientes Itaú",
+     "texto": "Pré-venda Itaú encerrada"
+    }
+   ],
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "anitta-rio-de-janeiro-2027-01-24",
+   "artista": "Anitta",
+   "generos": [
+    "Pop",
+    "Funk"
+   ],
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "local": "Parque Olímpico",
+   "data": "2027-01-24",
+   "situacao": "esgotado",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Pré-venda esgotada em 30 min (15/09/2026)",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "rush-sp-2027-01-26",
+   "artista": "Rush",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Nubank Parque",
+   "data": "2027-01-26",
+   "situacao": "a-venda",
+   "ticketeira": "Eventim",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Itaú",
+     "publico": "Clientes Itaú",
+     "texto": "Pré-venda Itaú encerrada"
+    }
+   ],
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "freya-skye-sao-paulo-2027-01-27",
+   "artista": "Freya Skye",
+   "generos": [],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Audio",
+   "data": "2027-01-27",
+   "situacao": "a-venda",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Pré-venda 21/09/2026 — encerrada",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "rush-rj-2027-01-30",
+   "artista": "Rush",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "local": "Estádio Nilton Santos (Engenhão)",
+   "data": "2027-01-30",
+   "situacao": "a-venda",
+   "ticketeira": "Eventim",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Itaú",
+     "publico": "Clientes Itaú",
+     "texto": "Pré-venda Itaú encerrada"
+    }
+   ],
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "ney-sp-2027-01-30",
+   "artista": "Ney Matogrosso",
+   "generos": [
+    "MPB"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Nubank Parque",
+   "data": "2027-01-30",
+   "situacao": "a-venda",
+   "ticketeira": "Eventim",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Itaú",
+     "publico": "Clientes Itaú",
+     "texto": "27 a 30/08/2026 (encerrada)"
+    }
+   ],
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "anitta-curitiba-2027-01-30",
+   "artista": "Anitta",
+   "generos": [
+    "Pop",
+    "Funk"
+   ],
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "local": "Estádio Durival Britto e Silva (Vila Capanema)",
+   "data": "2027-01-30",
+   "situacao": "esgotado",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Pré-venda Mercado Pago 1º/09/2026",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "dominguinho-cwb-2027-01-31",
+   "artista": "Dominguinho (João Gomes, Mestrinho e Jota.pê)",
+   "generos": [
+    "Forró/Piseiro",
+    "MPB"
+   ],
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "local": "Pedreira Paulo Leminski",
+   "data": "2027-01-31",
+   "situacao": "em-breve",
+   "vendas": [],
+   "vendas_texto": "Datas de venda não publicadas",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "anitta-sp-2027-01-31",
+   "artista": "Anitta",
+   "generos": [
+    "Pop",
+    "Funk"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Mercado Livre Arena Pacaembu",
+   "data": "2027-01-31",
+   "situacao": "a-venda",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Mercado Pago",
+     "publico": "Clientes Mercado Pago",
+     "inicio": "2026-09-01T00:00:00-03:00"
+    }
+   ],
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "pitbull-sao-paulo-2027-01-31",
+   "artista": "Pitbull",
+   "generos": [],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Nubank Parque",
+   "data": "2027-01-31",
+   "situacao": "a-venda",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Pré-venda para fãs quinta-feira 29/10/2026 10h",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "rush-bh-2027-02-01",
+   "artista": "Rush",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "Belo Horizonte",
+   "uf": "MG",
+   "local": "Mineirão",
+   "data": "2027-02-01",
+   "situacao": "a-venda",
+   "ticketeira": "Eventim",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Itaú",
+     "publico": "Clientes Itaú",
+     "texto": "Pré-venda Itaú encerrada"
+    }
+   ],
+   "fontes": [
+    "prevenda2027",
+    "igormiranda"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2026/12/show-do-rush-em-brasilia-e-cancelado-belo-horizonte-passa-por-mudanca-de-local/",
+     "em": "2026-12-17T19:05:45.456Z"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/fevereiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "alertas": [
+    {
+     "tipo": "mudanca_local",
+     "texto": "…e rock no WhatsApp ­ Além disso, a performance anterior, em Belo Horizonte , sofreu uma mudança de local .",
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2026/12/show-do-rush-em-brasilia-e-cancelado-belo-horizonte-passa-por-mudanca-de-local/",
+     "em": "2026-12-17T19:05:45.456Z",
+     "aplicado": false
+    }
+   ],
+   "confianca": "confirmado"
+  },
+  {
+   "id": "rush-bsb-2027-02-04",
+   "artista": "Rush",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "Brasília",
+   "uf": "DF",
+   "local": "Arena BRB Mané Garrincha",
+   "data": "2027-02-04",
+   "situacao": "cancelado",
+   "ticketeira": "Eventim",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Itaú",
+     "publico": "Clientes Itaú",
+     "texto": "Pré-venda Itaú encerrada"
+    }
+   ],
+   "fontes": [
+    "prevenda2027",
+    "igormiranda"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2026/12/show-do-rush-em-brasilia-e-cancelado-belo-horizonte-passa-por-mudanca-de-local/",
+     "em": "2026-12-17T19:05:45.456Z"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/fevereiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "historico": [
+    {
+     "em": "2026-12-17T19:05:45.456Z",
+     "campo": "situacao",
+     "de": "a-venda",
+     "para": "cancelado",
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2026/12/show-do-rush-em-brasilia-e-cancelado-belo-horizonte-passa-por-mudanca-de-local/"
+    }
+   ],
+   "alertas": [
+    {
+     "tipo": "cancelado",
+     "texto": "…etapa nacional da turnê Fifty Something , em Brasília , foi cancelado .",
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2026/12/show-do-rush-em-brasilia-e-cancelado-belo-horizonte-passa-por-mudanca-de-local/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "confirmado"
+  },
+  {
+   "id": "karol-g-sp-2027-02-12",
+   "artista": "Karol G",
+   "generos": [
+    "Latino"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Mercado Livre Arena Pacaembu",
+   "data": "2027-02-12",
+   "situacao": "a-venda",
+   "ticketeira": "Ticketmaster Brasil",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Mastercard",
+     "publico": "Portadores Mastercard",
+     "texto": "Pré-venda Mastercard encerrada"
+    }
+   ],
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/fevereiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "jack-johnson-rj-2027-02-16",
+   "artista": "Jack Johnson",
+   "generos": [
+    "Indie/Alternativo",
+    "Pop"
+   ],
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "local": "Qualistage",
+   "data": "2027-02-16",
+   "situacao": "a-venda",
+   "vendas": [],
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/fevereiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "foo-fighters-bh-2027-02-18",
+   "artista": "Foo Fighters",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "Belo Horizonte",
+   "uf": "MG",
+   "local": "Arena MRV",
+   "data": "2027-02-18",
+   "situacao": "a-venda",
+   "ticketeira": "Ticketmaster Brasil",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Santander",
+     "publico": "Clientes Santander (Select/Private primeiro)",
+     "texto": "Pré-venda Santander encerrada"
+    }
+   ],
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/fevereiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "jack-johnson-florianopolis-2027-02-18",
+   "artista": "Jack Johnson",
+   "generos": [
+    "Indie/Alternativo",
+    "Pop"
+   ],
+   "cidade": "Florianópolis",
+   "uf": "SC",
+   "local": "Stage Music Park",
+   "data": "2027-02-18",
+   "situacao": "a-venda",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Datas de venda não publicadas",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/fevereiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "foo-fighters-sp-2027-02-20",
+   "artista": "Foo Fighters",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Estádio MorumBIS",
+   "data": "2027-02-20",
+   "situacao": "a-venda",
+   "ticketeira": "Ticketmaster Brasil",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Santander",
+     "publico": "Clientes Santander (Select/Private primeiro)",
+     "texto": "Pré-venda Santander encerrada"
+    }
+   ],
+   "faixa_preco": "R$ 295 a R$ 1.250 (inteira, referência do agregador)",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/fevereiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "jack-johnson-sp-2027-02-20",
+   "artista": "Jack Johnson",
+   "generos": [
+    "Indie/Alternativo",
+    "Pop"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Nubank Parque",
+   "data": "2027-02-20",
+   "situacao": "a-venda",
+   "vendas": [],
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/fevereiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "placebo-sp-2027-02-20",
+   "artista": "Placebo",
+   "generos": [
+    "Rock",
+    "Indie/Alternativo"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Suhai Music Hall",
+   "data": "2027-02-20",
+   "situacao": "a-venda",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Fã-clube oficial",
+     "publico": "Fã-clube (24h)",
+     "inicio": "2026-09-29T10:00:00-03:00"
+    }
+   ],
+   "faixa_preco": "R$ 620 a R$ 960 (referência do agregador)",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/fevereiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "alcest-sao-paulo-2027-02-20",
+   "artista": "Alcest",
+   "generos": [],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Carioca Club Pinheiros",
+   "data": "2027-02-20",
+   "situacao": "a-venda",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Datas de venda não publicadas",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/fevereiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "placebo-brasilia-2027-02-23",
+   "artista": "Placebo",
+   "generos": [
+    "Rock",
+    "Indie/Alternativo"
+   ],
+   "cidade": "Brasília",
+   "uf": "DF",
+   "local": "Centro de Eventos Ulysses Guimarães",
+   "data": "2027-02-23",
+   "situacao": "a-venda",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Pré-venda fã-clube 29/09/2026 10h",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/fevereiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "placebo-curitiba-2027-02-26",
+   "artista": "Placebo",
+   "generos": [
+    "Rock",
+    "Indie/Alternativo"
+   ],
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "local": "Live Curitiba",
+   "data": "2027-02-26",
+   "situacao": "a-venda",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Pré-venda fã-clube 29/09/2026 10h",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/fevereiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "laura-pausini-sp-2027-02-27",
+   "artista": "Laura Pausini",
+   "generos": [
+    "Pop"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Mercado Livre Arena Pacaembu",
+   "data": "2027-02-27",
+   "situacao": "em-breve",
+   "vendas": [],
+   "vendas_texto": "Datas de venda não publicadas",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/fevereiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "xuxa-sao-paulo-2027-02-27",
+   "artista": "Xuxa",
+   "generos": [],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Nubank Parque",
+   "data": "2027-02-27",
+   "situacao": "esgotado",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Datas de venda não publicadas",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/fevereiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "placebo-porto-alegre-2027-02-28",
+   "artista": "Placebo",
+   "generos": [
+    "Rock",
+    "Indie/Alternativo"
+   ],
+   "cidade": "Porto Alegre",
+   "uf": "RS",
+   "local": "Auditório Araújo Vianna",
+   "data": "2027-02-28",
+   "situacao": "a-venda",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Pré-venda fã-clube 29/09/2026 10h",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/fevereiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "xuxa-sao-paulo-2027-02-28",
+   "artista": "Xuxa",
+   "generos": [],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Nubank Parque",
+   "data": "2027-02-28",
+   "situacao": "a-venda",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Pré-venda Itaú 14 a 16/08/2026 (15% de desconto)",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/fevereiro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "laura-pausini-poa-2027-03-02",
+   "artista": "Laura Pausini",
+   "generos": [
+    "Pop"
+   ],
+   "cidade": "Porto Alegre",
+   "uf": "RS",
+   "local": "Auditório Araújo Vianna",
+   "data": "2027-03-02",
+   "situacao": "em-breve",
+   "vendas": [],
+   "vendas_texto": "Datas de venda não publicadas",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/marco/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "einaudi-sp-2027-03-06",
+   "artista": "Ludovico Einaudi",
+   "generos": [
+    "Clássica/Instrumental"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Vibra São Paulo",
+   "data": "2027-03-06",
+   "situacao": "a-venda",
+   "vendas": [],
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/marco/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "ludovico-einaudi-sao-paulo-2027-03-07",
+   "artista": "Ludovico Einaudi",
+   "generos": [
+    "Clássica/Instrumental"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Vibra São Paulo",
+   "data": "2027-03-07",
+   "situacao": "a-venda",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Datas de venda não publicadas",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/marco/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "u2-sp-2027-03-10",
+   "artista": "U2",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Estádio MorumBIS",
+   "data": "2027-03-10",
+   "situacao": "a-venda",
+   "ticketeira": "Ticketmaster Brasil",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Fã-clube oficial",
+     "publico": "Assinantes do site da banda",
+     "inicio": "2026-10-19T10:00:00-03:00"
+    },
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Santander",
+     "publico": "Santander Select e Private",
+     "inicio": "2026-10-21T10:00:00-03:00"
+    }
+   ],
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/marco/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "u2-sp-2027-03-12",
+   "artista": "U2",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Estádio MorumBIS",
+   "data": "2027-03-12",
+   "situacao": "a-venda",
+   "ticketeira": "Ticketmaster Brasil",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Fã-clube oficial",
+     "publico": "Assinantes do site da banda",
+     "inicio": "2026-10-19T10:00:00-03:00"
+    },
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Santander",
+     "publico": "Santander Select e Private",
+     "inicio": "2026-10-21T10:00:00-03:00"
+    }
+   ],
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/marco/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "lollapalooza-2027",
+   "artista": "Lollapalooza Brasil 2027",
+   "titulo": "Charli XCX, Criolo, David Guetta, Fontaines D.C., Mochakk, Queens of the Stone Age, RAYE, Sombr, The Killers, The Neighbourhood, The Prodigy, Travis Scott",
+   "artistas_extras": [
+    "Charli XCX",
+    "Criolo",
+    "David Guetta",
+    "Fontaines D.C.",
+    "Mochakk",
+    "Queens of the Stone Age",
+    "RAYE",
+    "Sombr",
+    "The Killers",
+    "The Neighbourhood",
+    "The Prodigy",
+    "Travis Scott"
+   ],
+   "generos": [
+    "Festival",
+    "Pop",
+    "Rock",
+    "Eletrônica",
+    "Rap/Hip-hop",
+    "Indie/Alternativo"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Autódromo de Interlagos",
+   "data": "2027-03-19",
+   "data_fim": "2027-03-21",
+   "situacao": "a-venda",
+   "ticketeira": "Ticketmaster Brasil",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Lolla Pass",
+     "publico": "Venda antecipada antes do line-up",
+     "inicio": "2026-08-04T00:00:00-03:00"
+    }
+   ],
+   "fontes": [
+    "prevenda2027"
+   ],
+   "obs": "O agregador marca o dia 19/03 como 'a confirmar'.",
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/marco/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "ney-matogrosso-curitiba-2027-04-03",
+   "artista": "Ney Matogrosso",
+   "generos": [
+    "MPB"
+   ],
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "local": "Arena da Baixada",
+   "data": "2027-04-03",
+   "situacao": "a-venda",
+   "ticketeira": "Eventim",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Clientes Itaú: 27–30/08/2026",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/abril/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "louis-tomlinson-sao-paulo-2027-04-06",
+   "artista": "Louis Tomlinson",
+   "generos": [],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Suhai Music Hall",
+   "data": "2027-04-06",
+   "situacao": "a-venda",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Em venda — baixa disponibilidade",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/abril/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "louis-tomlinson-sao-paulo-2027-04-07",
+   "artista": "Louis Tomlinson",
+   "generos": [],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Suhai Music Hall",
+   "data": "2027-04-07",
+   "situacao": "a-venda",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Data extra aberta por alta demanda — em venda",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/abril/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "criolo-belo-horizonte-2027-04-10",
+   "artista": "Criolo",
+   "generos": [
+    "Rap/Hip-hop",
+    "MPB"
+   ],
+   "cidade": "Belo Horizonte",
+   "uf": "MG",
+   "local": "Arena Hall",
+   "data": "2027-04-10",
+   "situacao": "a-venda",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Pré-venda 16/09/2026, 12h",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/abril/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "slash-florianopolis-2027-04-10",
+   "artista": "Slash",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "Florianópolis",
+   "uf": "SC",
+   "local": "Arena Opus",
+   "data": "2027-04-10",
+   "situacao": "a-venda",
+   "ticketeira": "Eventim",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Pré-venda Itaú 07/10/2026 10h a 09/10/2026 9h59 (15% de desconto, até 3x sem juros) — encerrada",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/abril/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "slash-curitiba-2027-04-11",
+   "artista": "Slash",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "local": "Live Curitiba",
+   "data": "2027-04-11",
+   "situacao": "a-venda",
+   "ticketeira": "Eventim",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Pré-venda Itaú 07/10/2026 10h a 09/10/2026 9h59 (15% de desconto, até 3x sem juros) — encerrada",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/abril/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "slash-rj-2027-04-13",
+   "artista": "Slash",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "local": "Fundição Progresso",
+   "data": "2027-04-13",
+   "situacao": "a-venda",
+   "ticketeira": "Eventim",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Itaú",
+     "publico": "Clientes Itaú",
+     "inicio": "2026-10-07T10:00:00-03:00",
+     "fim": "2026-10-09T09:59:00-03:00",
+     "desconto_pct": 15,
+     "desconto_regra": "15% e até 3x sem juros no cartão Itaú"
+    }
+   ],
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/abril/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "slash-sp-2027-04-14",
+   "artista": "Slash",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Espaço Unimed",
+   "data": "2027-04-14",
+   "situacao": "a-venda",
+   "ticketeira": "Eventim",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Itaú",
+     "publico": "Clientes Itaú",
+     "inicio": "2026-10-07T10:00:00-03:00",
+     "fim": "2026-10-09T09:59:00-03:00",
+     "desconto_pct": 15,
+     "desconto_regra": "15% e até 3x sem juros no cartão Itaú"
+    }
+   ],
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/abril/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "ney-matogrosso-recife-2027-04-17",
+   "artista": "Ney Matogrosso",
+   "generos": [
+    "MPB"
+   ],
+   "cidade": "Recife",
+   "uf": "PE",
+   "local": "Classic Hall",
+   "data": "2027-04-17",
+   "situacao": "a-venda",
+   "ticketeira": "Eventim",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Clientes Itaú: 27–30/08/2026",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/abril/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "criolo-curitiba-2027-04-23",
+   "artista": "Criolo",
+   "generos": [
+    "Rap/Hip-hop",
+    "MPB"
+   ],
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "local": "Cine Lido",
+   "data": "2027-04-23",
+   "situacao": "a-venda",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Pré-venda 16/09/2026, 12h",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/abril/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "bangers-2027-04-24",
+   "artista": "Bangers Open Air 2027",
+   "titulo": "Floor Jansen, KK's Priest, Lacuna Coil, Quiet Riot, Soen, W.E.T. (24/04) · Blaze Bayley, Eluveitie, Kanonenfieber, Metal Church, Soilwork (25/04)",
+   "artistas_extras": [
+    "Floor Jansen",
+    "KK's Priest",
+    "Lacuna Coil",
+    "Quiet Riot",
+    "Soen",
+    "W.E.T.",
+    "Blaze Bayley",
+    "Eluveitie",
+    "Kanonenfieber",
+    "Metal Church",
+    "Soilwork"
+   ],
+   "generos": [
+    "Festival",
+    "Metal"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Memorial da América Latina",
+   "data": "2027-04-24",
+   "data_fim": "2027-04-25",
+   "situacao": "a-venda",
+   "ticketeira": "Clube do Ingresso",
+   "vendas": [],
+   "vendas_texto": "Lotes early bird e blind encerrados; ingressos regulares à venda",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/abril/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "criolo-porto-alegre-2027-04-24",
+   "artista": "Criolo",
+   "generos": [
+    "Rap/Hip-hop",
+    "MPB"
+   ],
+   "cidade": "Porto Alegre",
+   "uf": "RS",
+   "local": "Auditório Araújo Vianna",
+   "data": "2027-04-24",
+   "situacao": "a-venda",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Pré-venda 16/09/2026, 12h",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/abril/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "ney-matogrosso-belo-horizonte-2027-05-01",
+   "artista": "Ney Matogrosso",
+   "generos": [
+    "MPB"
+   ],
+   "cidade": "Belo Horizonte",
+   "uf": "MG",
+   "local": "Esplanada do Mineirão",
+   "data": "2027-05-01",
+   "situacao": "a-venda",
+   "ticketeira": "Eventim",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "vendas_texto": "Clientes Itaú: 27–30/08/2026",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/maio/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "descoberto_em": "2026-12-17T19:05:45.456Z",
+   "automatico": true,
+   "confianca": "agregador"
+  },
+  {
+   "id": "damien-rice-sp-2027-05-03",
+   "artista": "Damien Rice",
+   "generos": [
+    "Indie/Alternativo"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Sala São Paulo",
+   "data": "2027-05-03",
+   "situacao": "a-venda",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Cadastro prévio",
+     "publico": "Quem se cadastrou até 19/10",
+     "inicio": "2026-10-21T10:00:00-03:00"
+    }
+   ],
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/maio/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "criolo-sp-2027-05-08",
+   "artista": "Criolo",
+   "generos": [
+    "Rap/Hip-hop",
+    "MPB"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Suhai Music Hall",
+   "data": "2027-05-08",
+   "situacao": "a-venda",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": null,
+     "publico": "Pré-venda",
+     "inicio": "2026-09-16T12:00:00-03:00"
+    }
+   ],
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/maio/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "tarja-sp-2027-05-29",
+   "artista": "Tarja",
+   "generos": [
+    "Metal"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Tokio Marine Hall",
+   "data": "2027-05-29",
+   "situacao": "a-venda",
+   "ticketeira": "Ticketmaster Brasil",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Tokio Marine",
+     "publico": "Clientes Tokio Marine",
+     "texto": "23/09 12h a 25/09 11h59 (encerrada)"
+    }
+   ],
+   "faixa_preco": "R$ 300 a R$ 440 (referência do agregador)",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/maio/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "hilary-duff-sp-2027-08-13",
+   "artista": "Hilary Duff",
+   "generos": [
+    "Pop"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Espaço Unimed",
+   "data": "2027-08-13",
+   "situacao": "a-venda",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Fã-clube oficial",
+     "publico": "Cadastro prévio do fã",
+     "inicio": "2026-09-29T10:00:00-03:00"
+    },
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Spotify",
+     "publico": "Usuários Spotify",
+     "inicio": "2026-10-01T12:00:00-03:00"
+    }
+   ],
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/agosto/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "santana-sp-2027-08-31",
+   "artista": "Santana",
+   "titulo": "Planet of Free Will Global Tour 2027",
+   "generos": [
+    "Rock",
+    "Latino",
+    "Jazz/Blues"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Nubank Parque (Av. Francisco Matarazzo, 1705, Água Branca)",
+   "data": "2027-08-31",
+   "abertura_portoes": "16:00",
+   "ticketeira": "Eventim",
+   "url_compra": "https://www.eventim.com.br/Santana-2027",
+   "situacao": "pre-venda",
+   "limite_cpf": "4 ingressos inteira por CPF na pré-venda",
+   "parcelamento": "Até 3x sem juros com cartão Itaú",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Itaú",
+     "publico": "Clientes Itaú Private e Personnalité",
+     "inicio": "2026-12-16T12:00:00-03:00",
+     "fim": "2026-12-17T11:59:00-03:00",
+     "desconto_pct": 15,
+     "desconto_regra": "15% no cartão de crédito Itaú"
+    },
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Itaú",
+     "publico": "Todos os clientes Itaú",
+     "inicio": "2026-12-17T12:00:00-03:00",
+     "fim": "2026-12-18T12:00:00-03:00",
+     "desconto_pct": 15,
+     "desconto_regra": "15% no cartão de crédito Itaú"
+    },
+    {
+     "tipo": "geral",
+     "parceiro": null,
+     "publico": "Público geral",
+     "inicio": "2026-12-18T14:00:00-03:00"
+    }
+   ],
+   "setores": [
+    {
+     "nome": "Cadeira Superior",
+     "tipo": "cadeira_superior",
+     "meia": 222.5,
+     "inteira": 445
+    },
+    {
+     "nome": "Cadeira Inferior Sul",
+     "tipo": "cadeira_inferior",
+     "meia": 347.5,
+     "inteira": 695
+    },
+    {
+     "nome": "Cadeira Silver",
+     "tipo": "cadeira_inferior",
+     "meia": 347.5,
+     "inteira": 695
+    },
+    {
+     "nome": "Cadeira Inferior Leste",
+     "tipo": "cadeira_inferior",
+     "meia": 447.5,
+     "inteira": 895
+    },
+    {
+     "nome": "Cadeira Inferior Oeste",
+     "tipo": "cadeira_inferior",
+     "meia": 447.5,
+     "inteira": 895
+    },
+    {
+     "nome": "Cadeira Gold",
+     "tipo": "cadeira_inferior",
+     "meia": 447.5,
+     "inteira": 895
+    },
+    {
+     "nome": "Cadeira Diamond",
+     "tipo": "cadeira_premium",
+     "meia": 572.5,
+     "inteira": 1145
+    },
+    {
+     "nome": "Cadeira Orange",
+     "tipo": "cadeira_premium",
+     "meia": 647.5,
+     "inteira": 1295
+    },
+    {
+     "nome": "Hot Seat Leste",
+     "tipo": "cadeira_premium",
+     "meia": 647.5,
+     "inteira": 1295
+    },
+    {
+     "nome": "Hot Seat Oeste",
+     "tipo": "cadeira_premium",
+     "meia": 647.5,
+     "inteira": 1295
+    },
+    {
+     "nome": "Cadeira Platinum",
+     "tipo": "cadeira_premium",
+     "meia": 747.5,
+     "inteira": 1495
+    },
+    {
+     "nome": "Cadeira Pacote VIP Itaú Personnalité",
+     "tipo": "vip_pacote",
+     "meia": 2247.5,
+     "inteira": 2295,
+     "inclui": [
+      "ingresso",
+      "entrada antecipada",
+      "ecobag",
+      "credencial VIP"
+     ],
+     "exclusivo_parceiro": "Itaú Personnalité"
+    }
+   ],
+   "fontes": [
+    "igormiranda"
+   ],
+   "obs": "O ano das datas de venda não aparece no artigo; foi deduzido da data do artigo (15/12/2026).",
+   "url_compra_tipo": "evento",
+   "url_compra_origem": "link citado em igormiranda",
+   "referencias": [
+    {
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2026/12/santana-shows-brasil-2027/",
+     "em": "2026-12-17"
+    }
+   ],
+   "confianca": "oficial"
+  },
+  {
+   "id": "santana-rj-2027-09-01",
+   "artista": "Santana",
+   "titulo": "Planet of Free Will Global Tour 2027",
+   "generos": [
+    "Rock",
+    "Latino",
+    "Jazz/Blues"
+   ],
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "local": "Qualistage (Av. Ayrton Senna, 3000, Barra da Tijuca)",
+   "data": "2027-09-01",
+   "abertura_portoes": "18:00",
+   "ticketeira": "Eventim",
+   "url_compra": "https://www.eventim.com.br/Santana-2027",
+   "situacao": "pre-venda",
+   "limite_cpf": "4 ingressos inteira por CPF na pré-venda",
+   "parcelamento": "Até 3x sem juros com cartão Itaú",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Itaú",
+     "publico": "Clientes Itaú Private e Personnalité",
+     "inicio": "2026-12-16T12:00:00-03:00",
+     "fim": "2026-12-17T11:59:00-03:00",
+     "desconto_pct": 15,
+     "desconto_regra": "15% no cartão de crédito Itaú"
+    },
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Itaú",
+     "publico": "Todos os clientes Itaú",
+     "inicio": "2026-12-17T12:00:00-03:00",
+     "fim": "2026-12-18T12:00:00-03:00",
+     "desconto_pct": 15,
+     "desconto_regra": "15% no cartão de crédito Itaú"
+    },
+    {
+     "tipo": "geral",
+     "parceiro": null,
+     "publico": "Público geral",
+     "inicio": "2026-12-18T14:00:00-03:00"
+    }
+   ],
+   "setores": [
+    {
+     "nome": "Pista",
+     "tipo": "pista",
+     "meia": 272.5,
+     "inteira": 545
+    },
+    {
+     "nome": "Poltronas",
+     "tipo": "cadeira_inferior",
+     "meia": 397.5,
+     "inteira": 795
+    },
+    {
+     "nome": "Poltrona A",
+     "tipo": "cadeira_premium",
+     "meia": 437.5,
+     "inteira": 875
+    },
+    {
+     "nome": "Pista Premium Itaú Personnalité",
+     "tipo": "pista_vip",
+     "meia": 472.5,
+     "inteira": 945,
+     "exclusivo_parceiro": "Itaú Personnalité"
+    },
+    {
+     "nome": "Camarote A, B e C",
+     "tipo": "camarote",
+     "meia": 497.5,
+     "inteira": 995
+    },
+    {
+     "nome": "Pacote VIP Super Fã Itaú (sem ingresso)",
+     "tipo": "adicional",
+     "inteira": 500,
+     "inclui": [
+      "experiência VIP"
+     ],
+     "obs": "O ingresso do show é comprado à parte."
+    }
+   ],
+   "fontes": [
+    "igormiranda"
+   ],
+   "obs": "O ano das datas de venda não aparece no artigo; foi deduzido da data do artigo (15/12/2026).",
+   "url_compra_tipo": "evento",
+   "url_compra_origem": "link citado em igormiranda",
+   "referencias": [
+    {
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2026/12/santana-shows-brasil-2027/",
+     "em": "2026-12-17"
+    }
+   ],
+   "confianca": "oficial"
+  },
+  {
+   "id": "slipknot-the-town-2027-09-04",
+   "artista": "Slipknot",
+   "titulo": "The Town 2027",
+   "generos": [
+    "Metal",
+    "Rock"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Autódromo de Interlagos (The Town)",
+   "data": "2027-09-04",
+   "situacao": "em-breve",
+   "vendas": [],
+   "vendas_texto": "Venda de ingressos do The Town 2027 ainda não anunciada",
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/setembro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "id": "bon-jovi-the-town-2027-09-05",
+   "artista": "Bon Jovi",
+   "titulo": "The Town 2027",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Autódromo de Interlagos (The Town)",
+   "data": "2027-09-05",
+   "situacao": "a-venda",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "The Town Club",
+     "publico": "Membros do The Town Club",
+     "inicio": "2026-12-04T12:00:00-03:00"
+    }
+   ],
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/setembro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  },
+  {
+   "artista": "Alanis Morissette",
+   "generos": [
+    "Pop",
+    "Rock",
+    "Indie/Alternativo"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Nubank Parque (Av. Francisco Matarazzo, 1705, Água Branca)",
+   "ticketeira": "Eventim",
+   "url_compra": "http://eventim.com.br/AlanisMorissette",
+   "url_compra_tipo": "evento",
+   "url_compra_origem": "link citado em igormiranda",
+   "fontes": [
+    "igormiranda"
+   ],
+   "referencias": [
+    {
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2026/12/alanis-morissette-confirma-show-extra-em-sao-paulo-para-2027/",
+     "em": "2026-12-17"
+    }
+   ],
+   "id": "alanis-morissette-sp-2027-11-18",
+   "data": "2027-11-18",
+   "situacao": "esgotado",
+   "vendas": [],
+   "vendas_texto": "Ingressos esgotados, segundo a realizadora (30e).",
+   "confianca": "oficial"
+  },
+  {
+   "artista": "Alanis Morissette",
+   "generos": [
+    "Pop",
+    "Rock",
+    "Indie/Alternativo"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Nubank Parque (Av. Francisco Matarazzo, 1705, Água Branca)",
+   "ticketeira": "Eventim",
+   "url_compra": "http://eventim.com.br/AlanisMorissette",
+   "url_compra_tipo": "evento",
+   "url_compra_origem": "link citado em igormiranda",
+   "fontes": [
+    "igormiranda"
+   ],
+   "referencias": [
+    {
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2026/12/alanis-morissette-confirma-show-extra-em-sao-paulo-para-2027/",
+     "em": "2026-12-17"
+    }
+   ],
+   "id": "alanis-morissette-sp-2027-11-19",
+   "titulo": "Data extra",
+   "data": "2027-11-19",
+   "abertura_portoes": "17:00",
+   "situacao": "pre-venda",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Itaú",
+     "publico": "Clientes Itaú Private Bank e Personnalité",
+     "inicio": "2026-12-17T10:00:00-03:00",
+     "fim": "2026-12-18T09:59:00-03:00",
+     "desconto_pct": 15,
+     "desconto_regra": "15% no cartão de crédito Itaú"
+    },
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Itaú",
+     "publico": "Demais clientes Itaú",
+     "inicio": "2026-12-18T10:00:00-03:00",
+     "fim": "2026-12-20T09:59:00-03:00",
+     "desconto_pct": 15,
+     "desconto_regra": "15% no cartão de crédito Itaú"
+    },
+    {
+     "tipo": "geral",
+     "parceiro": null,
+     "publico": "Público geral",
+     "inicio": "2026-12-21T10:00:00-03:00"
+    }
+   ],
+   "setores": [
+    {
+     "nome": "Cadeira superior",
+     "tipo": "cadeira_superior",
+     "meia": 247.5,
+     "inteira": 495
+    },
+    {
+     "nome": "Pista",
+     "tipo": "pista",
+     "meia": 297.5,
+     "inteira": 595
+    },
+    {
+     "nome": "Cadeira inferior",
+     "tipo": "cadeira_inferior",
+     "meia": 347.5,
+     "inteira": 695
+    },
+    {
+     "nome": "Hot Seat",
+     "tipo": "cadeira_premium",
+     "meia": 497.5,
+     "inteira": 995
+    },
+    {
+     "nome": "Pista Premium Itaú Personnalité",
+     "tipo": "pista_vip",
+     "meia": 497.5,
+     "inteira": 995,
+     "exclusivo_parceiro": "Itaú Personnalité"
+    },
+    {
+     "nome": "Camarote",
+     "tipo": "camarote",
+     "inteira": 695,
+     "obs": "Preço único informado pela fonte."
+    }
+   ],
+   "obs": "O ano das datas de venda não aparece no artigo; foi deduzido da data do artigo (16/12/2026).",
+   "confianca": "oficial"
+  },
+  {
+   "id": "ney-rj-2027-12-18",
+   "artista": "Ney Matogrosso",
+   "generos": [
+    "MPB"
+   ],
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "local": "Estádio do Maracanã",
+   "data": "2027-12-18",
+   "situacao": "a-venda",
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Itaú",
+     "publico": "Clientes Itaú",
+     "texto": "27 a 30/08/2026 (encerrada)"
+    }
+   ],
+   "fontes": [
+    "prevenda2027"
+   ],
+   "referencias": [
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/",
+     "em": "2026-12-17"
+    },
+    {
+     "fonte": "prevenda2027",
+     "url": "https://prevenda2027.com/br/calendario-2027/dezembro/",
+     "em": "2026-12-17T19:05:45.456Z"
+    }
+   ],
+   "confianca": "agregador"
+  }
+ ],
+ "ticketeiras": {
+  "Eventim": "https://www.eventim.com.br/",
+  "Ticketmaster Brasil": "https://www.ticketmaster.com.br/",
+  "Sympla": "https://www.sympla.com.br/",
+  "Ingresse": "https://www.ingresse.com/",
+  "Clube do Ingresso": "https://www.clubedoingresso.com/",
+  "Ticket360": "https://www.ticket360.com.br/",
+  "Bilheteria Digital": "https://www.bilheteriadigital.com/",
+  "Uhuu": "https://uhuu.com/",
+  "Q2 Ingressos": "https://q2ingressos.com.br/",
+  "Blueticket": "https://www.blueticket.com.br/",
+  "Total Acesso": "https://www.totalacesso.com/",
+  "Eventbrite": "https://www.eventbrite.com.br/",
+  "Shotgun": "https://www.shotgun.live/",
+  "Lollapalooza Brasil (site oficial)": "https://www.lollapaloozabr.com/",
+  "Rock in Rio (site oficial)": "https://www.rockinrio.com/",
+  "The Town (site oficial)": "https://www.thetown.com.br/"
+ }
+}

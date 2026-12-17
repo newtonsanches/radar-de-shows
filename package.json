@@ -1,0 +1,12 @@
+{
+  "name": "radar-de-shows",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test testes/*.test.mjs",
+    "varrer": "node coletor/varrer.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  }
+}

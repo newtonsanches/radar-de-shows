@@ -1,0 +1,46 @@
+# Varredura diária do Radar de Shows.
+# Fica ativa quando o app estiver no repositório próprio (radar-de-shows), na pasta .github/workflows da raiz.
+# Segredos opcionais (um basta): GEMINI_API_KEY (grátis), ANTHROPIC_API_KEY (também busca o link oficial) ou OPENAI_API_KEY.
+# Variável opcional RADAR_IA (claude, gemini ou openai) escolhe uma quando houver mais de uma.
+name: Varredura de shows
+
+on:
+  schedule:
+    - cron: '17 9,21 * * *'   # 06h17 e 18h17 de Brasília
+  workflow_dispatch: {}        # botão "Run workflow" para rodar na hora
+
+permissions:
+  contents: write
+
+concurrency:
+  group: varredura
+  cancel-in-progress: false
+
+jobs:
+  varrer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci || npm install --no-audit --no-fund
+      - run: npm test
+      - name: Varrer fontes
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          RADAR_IA: ${{ vars.RADAR_IA }}
+          RADAR_MODELO: ${{ vars.RADAR_MODELO }}
+          MAX_ARTIGOS_IA: '20'
+          MAX_BUSCAS_LINK: '5'
+        run: node coletor/varrer.mjs
+      - name: Conferir dados e gravar
+        run: |
+          npm test
+          git config user.name "radar-de-shows[bot]"
+          git config user.email "radar-de-shows@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet && echo "Nada mudou" || (git commit -m "Varredura $(date -u +%Y-%m-%dT%H:%MZ)" && git push)

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b12">
+  <meta name="description" content="Radar de Shows: seus ídolos, pré-vendas, parceiros e lembretes de compra.">
+  <title>Radar de Shows</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icones/icone.svg">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca"><span class="logo">◉</span> Radar de Shows</div>
+    <button class="icone-btn" id="btn-busca" aria-label="Buscar">⌕</button>
+  </header>
+
+  <main id="tela" aria-live="polite"></main>
+
+  <nav class="abas" aria-label="Navegação">
+    <button data-aba="descobrir" class="ativa"><span>✦</span>Para você</button>
+    <button data-aba="agenda"><span>🗓</span>Agenda</button>
+    <button data-aba="agente"><span>🤖</span>Agente</button>
+    <button data-aba="perfil"><span>☺</span>Perfil</button>
+  </nav>
+
+  <div id="folha" class="folha" hidden>
+    <div class="folha-fundo" data-fechar></div>
+    <section class="folha-corpo" role="dialog" aria-modal="true">
+      <button class="folha-fechar" data-fechar aria-label="Fechar">✕</button>
+      <div id="folha-conteudo"></div>
+    </section>
+  </div>
+
+  <div id="aviso" class="aviso" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+{
+ "execucoes": [
+  {
+   "em": "2026-12-17T19:05:45.456Z",
+   "ia": false,
+   "artigos_lidos_com_ia": 0,
+   "fatos": 94,
+   "por_fonte": {
+    "igormiranda": 6,
+    "tenhomaisdiscos": 0,
+    "moodgate": 2,
+    "tododiaumrock": 1,
+    "lazcult": 0,
+    "sonoridade": 0,
+    "prevenda2027": 85
+   },
+   "novos": [
+    "anitta-belem-2027-01-09",
+    "anitta-recife-2027-01-10",
+    "avatar-sao-paulo-2027-01-10",
+    "system-of-a-down-rio-de-janeiro-2027-01-15",
+    "bk-rio-de-janeiro-2027-01-16",
+    "dominguinho-joao-gomes-mestrinho-jota-pe-sao-paulo-2027-01-16",
+    "anitta-brasilia-2027-01-17",
+    "anitta-rio-de-janeiro-2027-01-24",
+    "freya-skye-sao-paulo-2027-01-27",
+    "anitta-curitiba-2027-01-30",
+    "pitbull-sao-paulo-2027-01-31",
+    "jack-johnson-florianopolis-2027-02-18",
+    "alcest-sao-paulo-2027-02-20",
+    "placebo-brasilia-2027-02-23",
+    "placebo-curitiba-2027-02-26",
+    "xuxa-sao-paulo-2027-02-27",
+    "placebo-porto-alegre-2027-02-28",
+    "xuxa-sao-paulo-2027-02-28",
+    "ludovico-einaudi-sao-paulo-2027-03-07",
+    "ney-matogrosso-curitiba-2027-04-03",
+    "louis-tomlinson-sao-paulo-2027-04-06",
+    "louis-tomlinson-sao-paulo-2027-04-07",
+    "criolo-belo-horizonte-2027-04-10",
+    "slash-florianopolis-2027-04-10",
+    "slash-curitiba-2027-04-11",
+    "ney-matogrosso-recife-2027-04-17",
+    "criolo-curitiba-2027-04-23",
+    "criolo-porto-alegre-2027-04-24",
+    "ney-matogrosso-belo-horizonte-2027-05-01"
+   ],
+   "atualizados": [
+    "rush-bsb-2027-02-04",
+    "rush-bh-2027-02-01"
+   ],
+   "cancelados": [
+    "rush-bsb-2027-02-04"
+   ],
+   "alertas": [
+    "rush-bh-2027-02-01"
+   ],
+   "links_oficiais": [],
+   "conflitos": [],
+   "pendentes_novos": 0,
+   "aprendizado": [],
+   "avisos": []
+  }
+ ],
+ "ultima": {
+  "em": "2026-12-17T19:05:45.456Z",
+  "ia": false,
+  "artigos_lidos_com_ia": 0,
+  "fatos": 94,
+  "por_fonte": {
+   "igormiranda": 6,
+   "tenhomaisdiscos": 0,
+   "moodgate": 2,
+   "tododiaumrock": 1,
+   "lazcult": 0,
+   "sonoridade": 0,
+   "prevenda2027": 85
+  },
+  "novos": [
+   "anitta-belem-2027-01-09",
+   "anitta-recife-2027-01-10",
+   "avatar-sao-paulo-2027-01-10",
+   "system-of-a-down-rio-de-janeiro-2027-01-15",
+   "bk-rio-de-janeiro-2027-01-16",
+   "dominguinho-joao-gomes-mestrinho-jota-pe-sao-paulo-2027-01-16",
+   "anitta-brasilia-2027-01-17",
+   "anitta-rio-de-janeiro-2027-01-24",
+   "freya-skye-sao-paulo-2027-01-27",
+   "anitta-curitiba-2027-01-30",
+   "pitbull-sao-paulo-2027-01-31",
+   "jack-johnson-florianopolis-2027-02-18",
+   "alcest-sao-paulo-2027-02-20",
+   "placebo-brasilia-2027-02-23",
+   "placebo-curitiba-2027-02-26",
+   "xuxa-sao-paulo-2027-02-27",
+   "placebo-porto-alegre-2027-02-28",
+   "xuxa-sao-paulo-2027-02-28",
+   "ludovico-einaudi-sao-paulo-2027-03-07",
+   "ney-matogrosso-curitiba-2027-04-03",
+   "louis-tomlinson-sao-paulo-2027-04-06",
+   "louis-tomlinson-sao-paulo-2027-04-07",
+   "criolo-belo-horizonte-2027-04-10",
+   "slash-florianopolis-2027-04-10",
+   "slash-curitiba-2027-04-11",
+   "ney-matogrosso-recife-2027-04-17",
+   "criolo-curitiba-2027-04-23",
+   "criolo-porto-alegre-2027-04-24",
+   "ney-matogrosso-belo-horizonte-2027-05-01"
+  ],
+  "atualizados": [
+   "rush-bsb-2027-02-04",
+   "rush-bh-2027-02-01"
+  ],
+  "cancelados": [
+   "rush-bsb-2027-02-04"
+  ],
+  "alertas": [
+   "rush-bh-2027-02-01"
+  ],
+  "links_oficiais": [],
+  "conflitos": [],
+  "pendentes_novos": 0,
+  "aprendizado": [],
+  "avisos": []
+ }
+}

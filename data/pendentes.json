@@ -1,0 +1,4 @@
+{
+ "explicacao": "Shows achados sem dados mínimos (cidade, UF ou data). Entram na base quando outra fonte completar.",
+ "pendentes": []
+}

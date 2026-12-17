@@ -1,0 +1,12 @@
+{
+  "name": "Radar de Shows",
+  "short_name": "Shows",
+  "description": "Seus ídolos, pré-vendas, parceiros e lembretes de compra de ingressos.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0b12",
+  "theme_color": "#0b0b12",
+  "icons": [{ "src": "icones/icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
