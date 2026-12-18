@@ -13,5 +13,6 @@ Limites fixos (não mudar sem o Newton pedir):
 10. Chave de IA (Gemini, Claude, ChatGPT) do app fica só no aparelho de quem cadastrou (pedido do Newton em 17/12/2026). Nunca vai para o repositório, para a cópia de segurança ou para sincronização. Na varredura, chave só como segredo do GitHub.
 11. Instruções do agente de análise ficam no app (`js/ia.js`) e valem para qualquer IA. O que a IA disser é opinião: nunca substitui preço, data ou link oficial.
 
-Estrutura: `index.html`, `estilo.css`, `js/` (app, recomendar, agenda, analise, ia), `coletor/` (varredura), `data/` (shows, fontes, aprendizado, relatório), `testes/`, `docs/`.
-Ao publicar: trocar `VERSAO` em `sw.js`. Testes: `npm test`.
+Estrutura: `index.html`, `autorizar.html`, `estilo.css`, `js/` (app, recomendar, agenda, analise, ia, nuvem, spotify), `coletor/` (varredura), `data/` (shows, fontes, aprendizado, relatório), `servidor/` (Cloud Functions: conector MCP, avisos, agente), `firestore.rules` + `testes-regras/`, `infra/`, `testes/`, `docs/` (inclui ROTINA_COMPRA).
+O publicado na `main` vai para o ar (Pages e, com DONO_EMAIL, a nuvem). Trabalhe em ramo e peça o ok do Newton antes de juntar à `main`.
+Ao publicar: trocar `VERSAO` em `sw.js`. Testes: `npm test` (raiz) e `cd servidor && npm test`.

@@ -109,3 +109,12 @@ export function recomendar(shows, perfil, agora = new Date()) {
     .map((s) => ({ show: s, ...pontuar(s, perfil, agora) }))
     .sort((a, b) => b.pontos - a.pontos || a.show.data.localeCompare(b.show.data));
 }
+
+// Link de compra: só o site oficial. Página do evento quando confirmada; senão a página inicial da ticketeira.
+export function linkCompra(s, ticketeiras = {}) {
+  const nome = s.ticketeira || '';
+  if (s.url_compra && s.url_compra_tipo === 'evento') return { url: s.url_compra, tipo: 'evento', rotulo: `Comprar no site oficial${nome ? ' (' + nome + ')' : ''} ↗`, nota: s.url_compra_origem ? `Link oficial: ${s.url_compra_origem}.` : '' };
+  const home = (s.url_compra && s.url_compra_tipo === 'pagina_inicial') ? s.url_compra : ticketeiras[nome];
+  if (home) return { url: home, tipo: 'pagina_inicial', rotulo: `Abrir ${nome || 'site oficial'} ↗`, nota: `Página inicial da ${nome || 'ticketeira'}: procure por "${s.artista}". O link exato do show ainda não foi confirmado.` };
+  return null;
+}

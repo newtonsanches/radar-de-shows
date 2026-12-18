@@ -1,0 +1,12 @@
+{
+  "projects": {
+    "default": "codex-51797"
+  },
+  "targets": {
+    "codex-51797": {
+      "hosting": {
+        "radar": ["codex-radar-de-shows"]
+      }
+    }
+  }
+}

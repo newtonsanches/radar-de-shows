@@ -1,0 +1,21 @@
+{
+  "name": "radar-de-shows-servidor",
+  "private": true,
+  "type": "module",
+  "description": "Servidor do Radar de Shows: conector MCP com OAuth (agente de compra), avisos no celular e disparo do agente na abertura da venda. Não paga nada: pagamento só com aprovação no Cofre.",
+  "main": "index.js",
+  "engines": { "node": "22" },
+  "scripts": {
+    "copiar": "node copiar-comum.mjs",
+    "pretest": "node copiar-comum.mjs",
+    "test": "node --test teste/*.test.js && GCLOUD_PROJECT=teste node -e \"import('./index.js').then((m) => { if (typeof m.radarshows !== 'function' || typeof m.radaravisos !== 'function') process.exit(1); console.log('index.js carrega: ok'); })\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "express": "5.3.0",
+    "firebase-admin": "14.5.1",
+    "firebase-functions": "7.4.0",
+    "web-push": "3.6.7",
+    "zod": "4.6.7"
+  }
+}

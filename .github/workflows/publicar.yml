@@ -1,0 +1,138 @@
+name: Testar e publicar (nuvem)
+
+# Testes em todo envio e pull request; publicação na nuvem (codex-radar-de-shows.web.app) só na main.
+# O GitHub Pages (newtonsanches.github.io/radar-de-shows) continua publicando sozinho, em modo local.
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+  workflow_call:          # a varredura chama depois de gravar shows novos
+    inputs:
+      so_site: { type: boolean, default: false, description: 'Só republicar site e dados (sem servidor)' }
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency: { group: 'radar-publicar-${{ github.ref }}', cancel-in-progress: false }
+
+env:
+  PROJETO: codex-51797
+  REGIAO: southamerica-east1
+  BANCO: radar-de-shows
+  SITE: codex-radar-de-shows
+
+jobs:
+  testar:
+    name: Testar app, servidor e regras do banco
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event_name == 'pull_request' && github.sha || github.ref }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-java@v4
+        with: { distribution: 'temurin', java-version: '21' }
+      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - run: npm test
+      - run: cd servidor && npm ci --no-audit --no-fund && npm test
+      - run: cd testes-regras && npm install --no-audit --no-fund
+      - run: npx -y firebase-tools@13 emulators:exec --only firestore --project demo-radar-de-shows "cd testes-regras && npm test"
+
+  publicar:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [testar]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }   # pega também o commit que a varredura acabou de gravar
+
+      - name: Conferir a variável DONO_EMAIL
+        id: dono
+        env: { DONO_EMAIL: '${{ vars.DONO_EMAIL }}' }
+        run: |
+          if [ -z "$DONO_EMAIL" ]; then
+            echo "::notice::Nuvem ainda não configurada: cadastre a variável DONO_EMAIL (Settings → Secrets and variables → Actions → Variables). Nada foi publicado."
+            echo "ok=nao" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          printf '%s' "$DONO_EMAIL" | tr -d '[:space:]' | grep -Eq '^[^@ ]+@[^@ ]+\.[^@ ]+$' || { echo "::error::DONO_EMAIL não parece um e-mail."; exit 1; }
+          echo "ok=sim" >> "$GITHUB_OUTPUT"
+
+      - if: steps.dono.outputs.ok == 'sim'
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.WIF_PROVEDOR || 'projects/458623808690/locations/global/workloadIdentityPools/github/providers/radar-de-shows' }}
+          service_account: radar-de-shows-deploy@codex-51797.iam.gserviceaccount.com
+
+      - if: steps.dono.outputs.ok == 'sim'
+        uses: google-github-actions/setup-gcloud@v2
+      - if: steps.dono.outputs.ok == 'sim'
+        uses: actions/setup-node@v4
+        with: { node-version: '22' }
+
+      - name: Banco próprio (Firestore em São Paulo, separado do Cofre e dos Painéis)
+        if: steps.dono.outputs.ok == 'sim' && !inputs.so_site
+        run: |
+          gcloud firestore databases describe --database="$BANCO" --project "$PROJETO" >/dev/null 2>&1 \
+            || gcloud firestore databases create --database="$BANCO" --location="$REGIAO" --type=firestore-native --project "$PROJETO" --quiet
+          gcloud firestore databases describe --database="$BANCO" --project "$PROJETO" --format='value(locationId,type)'
+
+      - name: Site próprio (codex-radar-de-shows.web.app)
+        if: steps.dono.outputs.ok == 'sim' && !inputs.so_site
+        run: |
+          if ! npx -y firebase-tools@13 hosting:sites:list --project "$PROJETO" --json | grep -q "\"name\": *\"projects/[^\"]*/sites/$SITE\""; then
+            npx -y firebase-tools@13 hosting:sites:create "$SITE" --project "$PROJETO" --non-interactive
+          fi
+
+      - name: Login Google liberado no endereço do Radar (sem tirar os outros)
+        if: steps.dono.outputs.ok == 'sim' && !inputs.so_site
+        run: |
+          TOKEN=$(gcloud auth print-access-token)
+          URL="https://identitytoolkit.googleapis.com/admin/v2/projects/$PROJETO/config"
+          ATUAL=$(curl -fsS -H "Authorization: Bearer $TOKEN" -H "x-goog-user-project: $PROJETO" "$URL")
+          NOVO=$(echo "$ATUAL" | python3 -c "import json,sys;d=json.load(sys.stdin).get('authorizedDomains',[]);n=['$SITE.web.app','$SITE.firebaseapp.com'];print(json.dumps({'authorizedDomains':d+[x for x in n if x not in d]}))")
+          curl -fsS -X PATCH -H "Authorization: Bearer $TOKEN" -H "x-goog-user-project: $PROJETO" -H 'content-type: application/json' \
+            "$URL?updateMask=authorizedDomains" -d "$NOVO" | python3 -c "import json,sys;print('Domínios autorizados:', json.load(sys.stdin)['authorizedDomains'])"
+
+      - name: Configuração do servidor (.env)
+        if: steps.dono.outputs.ok == 'sim' && !inputs.so_site
+        env:
+          DONO_EMAIL: '${{ vars.DONO_EMAIL }}'
+          ROTINA_ID: '${{ vars.ROTINA_ID }}'
+          ROTINA_TOKEN: '${{ secrets.ROTINA_TOKEN }}'
+        run: |
+          python3 -c "import os;e=os.environ;l=['DONO_EMAIL='+e['DONO_EMAIL'].strip().lower(),'BASE_URL=https://$SITE.web.app'];l+=[k+'='+e[k].strip() for k in ('ROTINA_ID','ROTINA_TOKEN') if e.get(k,'').strip()];open('servidor/.env','w').write('\n'.join(l)+'\n')"
+          if [ -z "$ROTINA_TOKEN" ]; then echo "::notice::ROTINA_TOKEN não cadastrado: o agente não é chamado sozinho (avisos e app funcionam)."; fi
+
+      - name: Publicar servidor (funções radarshows e radaravisos)
+        if: steps.dono.outputs.ok == 'sim' && !inputs.so_site
+        run: |
+          cd servidor && npm ci --no-audit --no-fund && npm run copiar && cd ..
+          if ! npx -y firebase-tools@13 deploy --only functions:radarshows --project "$PROJETO" --non-interactive --force > deploy.log 2>&1; then
+            grep -iE "error|denied|permission|failed" deploy.log | tail -40; tail -30 deploy.log; exit 1
+          fi
+          tail -10 deploy.log
+
+      - name: Abrir o servidor para a internet sem conceder "allUsers"
+        if: steps.dono.outputs.ok == 'sim' && !inputs.so_site
+        run: gcloud run services update radarshows --region="$REGIAO" --project "$PROJETO" --no-invoker-iam-check --quiet
+
+      - name: Montar a pasta do site
+        if: steps.dono.outputs.ok == 'sim'
+        run: |
+          rm -rf publico && mkdir publico
+          cp -r index.html autorizar.html estilo.css manifest.webmanifest sw.js icones js data publico/
+
+      - name: Publicar site e regras do banco
+        if: steps.dono.outputs.ok == 'sim'
+        run: |
+          ALVOS="hosting:radar"; [ "${{ inputs.so_site }}" = "true" ] || ALVOS="$ALVOS,firestore:$BANCO"
+          npx -y firebase-tools@13 deploy --only "$ALVOS" --project "$PROJETO" --non-interactive
+
+      - name: Conferir o conector publicado
+        if: steps.dono.outputs.ok == 'sim'
+        run: |
+          curl -fsS "https://$SITE.web.app/.well-known/oauth-authorization-server" | head -c 300; echo
+          CODIGO=$(curl -s -o /dev/null -w '%{http_code}' -X POST "https://$SITE.web.app/mcp" -H 'content-type: application/json' -d '{}')
+          echo "MCP sem token respondeu $CODIGO (esperado 401)"; [ "$CODIGO" = "401" ]
+          echo "Radar de Shows publicado em https://$SITE.web.app"

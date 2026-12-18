@@ -17,9 +17,9 @@ Pedido do Newton em 17/12/2026. Construção por fases, conferindo cada uma ante
 | 1 | PWA com cadastro, feed, cards, filtros, agenda (.ics/Google), análise de ingressos, pedidos ao agente (copiar e colar no Claude). Dados reais com fonte, no aparelho (localStorage). | **Pronta (17/12/2026)** |
 | 2 | Varredura automática 2x/dia que aprende (fontes, confiança, ticketeiras novas), detecta cancelamentos e mudanças, e garante que o card aponte só para o site oficial. Detalhes em [VARREDURA.md](VARREDURA.md). | **Pronta (17/12/2026)** |
 | 2c | IA plugável: no app, cada pessoa cadastra a própria IA (Gemini grátis, Claude ou ChatGPT) com passo a passo; opinião da IA no show; memória do app compartilhada entre IAs. Na varredura, a IA é escolhida pelo segredo que existir. | **Pronta (17/12/2026)** |
-| 2b | Login Google + Firebase para sincronizar entre aparelhos, importar ídolos do Spotify e avisos push. | A fazer |
-| 3 | Conector "Shows" (MCP) para o Claude ler os pedidos; tarefa agendada na hora da abertura; agente usa Cofre + navegador; aprovação de pagamento no Cofre. Avaliações de visão por local (mapas e opiniões públicas). | A fazer |
-| 4 | Migrar para repositório próprio, publicar e cadastrar na Vitrine. | A fazer |
+| 2b | Login Google + Firebase (codex-radar-de-shows.web.app) para sincronizar entre aparelhos, importar ídolos do Spotify e avisos no celular (1 dia, 1 h e 10 min antes; venda aberta; show novo de ídolo; agente precisa de você). | **Pronta no código (18/12/2026)**; falta o Newton ligar a nuvem (COMO-PUBLICAR) |
+| 3 | Conector "Radar de Shows" (MCP, OAuth) para o Claude ler os pedidos e registrar cada passo; o servidor chama a rotina minutos antes da abertura; agente usa Cofre + navegador; aprovação de pagamento no Cofre ([ROTINA_COMPRA.md](ROTINA_COMPRA.md)). | **Pronta no código (18/12/2026)**; falta conector e rotina. Avaliações de visão por local ficam para depois |
+| 4 | Migrar para repositório próprio, publicar e cadastrar na Vitrine. | **Feita (18/12/2026)** |
 
 ## Critérios de aceite da Fase 1
 - [x] Cadastro em 5 passos, editável em Perfil.
@@ -46,3 +46,12 @@ Pedido do Newton em 17/12/2026. Construção por fases, conferindo cada uma ante
 - [x] Memória do app: aprendizados das IAs e anotações do usuário, sem duplicar, usados por qualquer IA (o usuário pesa mais).
 - [x] Varredura aceita GEMINI_API_KEY, ANTHROPIC_API_KEY ou OPENAI_API_KEY; link inventado pela IA continua descartado.
 - [x] 35 testes automáticos (respostas simuladas) e teste no navegador sem erros.
+
+## Critérios de aceite das Fases 2b e 3
+- [x] Login Google; perfil, escolhas e memória sincronizam entre aparelhos; chave de IA e Spotify nunca vão para a nuvem (teste no navegador).
+- [x] Regras do banco: cada um só lê e grava o próprio; e-mail conferido; compras só leitura para o app (20 testes no emulador).
+- [x] Avisos: lembretes 1 dia/1 h/10 min, venda aberta, show novo de ídolo, cancelamento e "agente precisa de você"; sem repetir.
+- [x] Conector MCP com OAuth (só o dono autoriza): `radar_pedidos`, `radar_show`, `radar_registrar_compra`.
+- [x] O servidor recusa registrar pagamento sem autorização "concluir", sem teto, acima do teto ou com link fora do site oficial (testes).
+- [x] Servidor chama a rotina do agente na abertura (no máximo a cada 2 minutos).
+- [x] Publicação pelo GitHub Actions sem chave guardada (federação de identidade), só da main.

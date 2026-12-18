@@ -148,3 +148,8 @@ details summary { cursor: pointer; margin-top: 8px; }
 .mem { position: relative; padding: 6px 26px 6px 0; border-bottom: 1px solid var(--linha); font-size: .88rem; }
 .mem-x { position: absolute; right: 0; top: 6px; background: none; border: 0; color: var(--suave); cursor: pointer; }
 .btn[disabled] { opacity: .6; cursor: wait; }
+
+/* Fase 2b/3: conta, compras do agente */
+.compra { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(124,92,255,.10); border: 1px solid rgba(124,92,255,.35); }
+.compra.precisa { background: rgba(255,176,32,.12); border-color: rgba(255,176,32,.45); }
+code { background: var(--painel2); padding: 2px 6px; border-radius: 6px; word-break: break-all; font-size: .8rem; }

@@ -1,17 +1,50 @@
 # Como publicar
 
-1. Criar o repositório **radar-de-shows** (público, para o GitHub Pages grátis): https://github.com/new?name=radar-de-shows&visibility=public
-2. Dar acesso ao app Claude nesse repositório: https://github.com/apps/claude/installations/select_target
-3. Me avisar: eu copio os arquivos desta pasta para lá.
-4. Ligar o Pages (Branch `main`, pasta `/ (root)`): https://github.com/newtonsanches/radar-de-shows/settings/pages
-5. Endereço do app: https://newtonsanches.github.io/radar-de-shows/
-6. No celular, abrir o endereço e "Adicionar à tela de início".
-7. (Opcional, liga a IA da varredura) Escolher UMA IA e salvar a chave como segredo do repositório em https://github.com/newtonsanches/radar-de-shows/settings/secrets/actions/new
-   - **Grátis:** Gemini. Chave em https://aistudio.google.com/apikey, segredo `GEMINI_API_KEY`. Lê as notícias, mas não procura o link oficial na web.
-   - **Pago, mais completo:** Claude. Chave em https://platform.claude.com/settings/keys, segredo `ANTHROPIC_API_KEY`. Lê as notícias e procura o link oficial (busca na web só em sites oficiais).
-   - **Pago:** ChatGPT. Chave em https://platform.openai.com/api-keys, segredo `OPENAI_API_KEY`. Lê as notícias.
-   - Com mais de uma chave, a ordem é Claude, Gemini, OpenAI. Para forçar uma, crie a variável `RADAR_IA` (claude, gemini ou openai) em https://github.com/newtonsanches/radar-de-shows/settings/variables/actions/new
-8. Rodar a primeira varredura na hora: https://github.com/newtonsanches/radar-de-shows/actions/workflows/varredura.yml (botão "Run workflow").
-9. Cadastrar na Vitrine (`apps.json` do repositório newtonsanches.github.io).
+## Já feito
+- Repositório `newtonsanches/radar-de-shows` criado, com o GitHub Pages ligado: https://newtonsanches.github.io/radar-de-shows/ (modo local: tudo fica no aparelho).
+- Varredura 2x por dia: https://github.com/newtonsanches/radar-de-shows/actions/workflows/varredura.yml
 
-O repositório pode ser público: seus dados (perfil, ídolos, parceiros, pedidos, memória e chaves de IA do app) ficam só no aparelho, nunca no repositório. As chaves da varredura ficam nos segredos do GitHub, que não aparecem para ninguém.
+## IA da varredura (opcional)
+Escolher UMA IA e salvar a chave como segredo em https://github.com/newtonsanches/radar-de-shows/settings/secrets/actions/new
+- **Grátis:** Gemini. Chave em https://aistudio.google.com/apikey, segredo `GEMINI_API_KEY`. Lê as notícias, mas não procura o link oficial na web.
+- **Pago, mais completo:** Claude. Chave em https://platform.claude.com/settings/keys, segredo `ANTHROPIC_API_KEY`. Lê as notícias e procura o link oficial (só em sites oficiais).
+- **Pago:** ChatGPT. Chave em https://platform.openai.com/api-keys, segredo `OPENAI_API_KEY`.
+- Com mais de uma, a ordem é Claude, Gemini, OpenAI. Para forçar uma: variável `RADAR_IA` (claude, gemini ou openai) em https://github.com/newtonsanches/radar-de-shows/settings/variables/actions/new
+
+## Nuvem (login, sincronização, avisos no celular e agente) — Fases 2b e 3
+Endereço: https://codex-radar-de-shows.web.app (mesmo projeto Google do Cofre e dos Painéis, `codex-51797`, com banco e contas próprios).
+
+### 1. Preparar o Google (uma vez, ~3 minutos)
+1. Abra o Cloud Shell já no projeto: https://shell.cloud.google.com/?show=terminal&project=codex-51797
+2. Cole e dê Enter:
+   ```
+   curl -fsSL https://raw.githubusercontent.com/newtonsanches/radar-de-shows/main/infra/configurar-gcp.sh | bash
+   ```
+3. Espere aparecer **PRONTO**. O script só cria coisas novas com nome `radar-de-shows-*` e o segredo `RADAR_VAPID` (chaves dos avisos). Não mexe no Cofre nem nos Painéis.
+
+### 2. Dizer ao GitHub quem é o dono
+Abra https://github.com/newtonsanches/radar-de-shows/settings/variables/actions/new
+- Name: `DONO_EMAIL` · Value: o seu e-mail do Google (o mesmo do login). Toque em **Add variable**.
+
+### 3. Publicar
+Abra https://github.com/newtonsanches/radar-de-shows/actions/workflows/publicar.yml e toque em **Run workflow**.
+Quando ficar verde, abra https://codex-radar-de-shows.web.app, entre com o Google (Perfil → Conta) e ligue os avisos.
+No iPhone, os avisos só funcionam com o app na tela de início (Compartilhar → "Adicionar à Tela de Início"), iOS 16.4 ou mais novo.
+
+### 4. Conector Radar de Shows no Claude
+1. Abra https://claude.ai/settings/connectors
+2. **Adicionar conector personalizado**. Nome: `Radar de Shows`. URL: `https://codex-radar-de-shows.web.app/mcp`. **Adicionar**.
+3. **Conectar**: entre com o Google e toque em **Autorizar**. Só o e-mail de `DONO_EMAIL` consegue autorizar.
+
+### 5. Rotina de compra
+Peça ao agente para criar a tarefa agendada "Radar de Shows — compra na abertura" com os conectores Radar de Shows e Cofre, seguindo `docs/ROTINA_COMPRA.md`.
+Para o servidor chamar o agente sozinho na abertura (e para o botão "Chamar o agente agora"): variável `ROTINA_ID` (o agente informa) em https://github.com/newtonsanches/radar-de-shows/settings/variables/actions/new e segredo `ROTINA_TOKEN` em https://github.com/newtonsanches/radar-de-shows/settings/secrets/actions/new. Depois, rode o passo 3 de novo.
+
+### 6. Acessos das ticketeiras no Cofre
+Cadastre no Cofre os acessos de Eventim, Ticketmaster Brasil e Sympla (e outros que usar). O agente só entra com o que estiver lá.
+
+## Ídolos do Spotify (opcional)
+No app: Perfil → "Ídolos do Spotify", com o passo a passo na tela (app próprio em https://developer.spotify.com/dashboard). Regra do Spotify desde fevereiro de 2026: o dono do app precisa de Premium e o modo de desenvolvimento aceita até 5 pessoas. Fonte: https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
+
+## Privacidade
+O repositório é público, mas não guarda dados pessoais. Perfil, escolhas e memória ficam no aparelho e, se você entrar com o Google, no banco `radar-de-shows` (só você lê os seus). Chaves de IA ficam **só no aparelho** (regra 10 do `CLAUDE.md`).

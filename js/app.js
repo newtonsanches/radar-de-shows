@@ -1,6 +1,8 @@
-import { ESTILOS, UFS, recomendar, proximaVenda, situacaoVenda, temParceiro, showPassou, normalizar } from './recomendar.js';
+import { ESTILOS, UFS, recomendar, proximaVenda, situacaoVenda, temParceiro, showPassou, normalizar, linkCompra as linkCompraOficial } from './recomendar.js';
 import { gerarICS, eventosDoShow, linkGoogleAgenda } from './agenda.js';
 import { analisarIngressos, melhorDentroDoTeto, TIPOS_INGRESSO, real } from './analise.js';
+import { iniciarNuvem } from './nuvem.js';
+import { conectarSpotify, voltaDoSpotify, redirecionamento as spotifyVolta } from './spotify.js';
 import { PROVEDORES, testarChave, perguntarJSON, INSTRUCOES_AGENTE, SCHEMA_ANALISE, montarPedidoAnalise, validarAnalise, guardarAprendizados } from './ia.js';
 
 // ---------- Estado (fica só neste aparelho, no localStorage) ----------
@@ -21,11 +23,24 @@ let termo = '';
 function carregar() {
   try {
     const s = JSON.parse(localStorage.getItem(CHAVE));
-    if (s) return { perfil: { ...PERFIL_PADRAO, ...s.perfil }, escolhas: s.escolhas || {}, cadastroFeito: Boolean(s.cadastroFeito), ia: s.ia || { ativo: null, contas: {} }, memoria: s.memoria || [] };
+    if (s) return { perfil: { ...PERFIL_PADRAO, ...s.perfil }, escolhas: s.escolhas || {}, cadastroFeito: Boolean(s.cadastroFeito), ia: s.ia || { ativo: null, contas: {} }, memoria: s.memoria || [], atualizadoEm: s.atualizadoEm || null, spotify: s.spotify || {} };
   } catch { /* começa do zero */ }
-  return { perfil: structuredClone(PERFIL_PADRAO), escolhas: {}, cadastroFeito: false, ia: { ativo: null, contas: {} }, memoria: [] };
+  return { perfil: structuredClone(PERFIL_PADRAO), escolhas: {}, cadastroFeito: false, ia: { ativo: null, contas: {} }, memoria: [], atualizadoEm: null, spotify: {} };
 }
-const salvar = () => localStorage.setItem(CHAVE, JSON.stringify(estado));
+const gravarLocal = () => localStorage.setItem(CHAVE, JSON.stringify(estado));
+const salvar = () => { estado.atualizadoEm = new Date().toISOString(); gravarLocal(); nuvem?.salvar(estado); };
+
+// ---------- Nuvem (login, sincronização, avisos) e Spotify ----------
+let nuvem = null;         // null = modo local (GitHub Pages ou sem internet)
+let conta = null;         // usuário Google logado
+let compras = {};         // o que o agente registrou, por show
+let avisosOn = false;
+let spotifyArtistas = null;
+const ENDERECO_NUVEM = 'https://codex-radar-de-shows.web.app/';
+function adotar(d) {
+  estado = { ...estado, perfil: { ...PERFIL_PADRAO, ...d.perfil }, escolhas: d.escolhas || {}, memoria: d.memoria || [], cadastroFeito: Boolean(d.cadastroFeito), atualizadoEm: d.atualizadoEm };
+  gravarLocal();
+}
 const escolha = (id) => (estado.escolhas[id] ||= {});
 
 // ---------- Utilidades ----------
@@ -77,13 +92,7 @@ function textoVenda(show) {
 
 // ---------- Link oficial e confiança ----------
 // O botão de compra só aponta para site oficial. Agregador e imprensa nunca viram botão de compra.
-function linkCompra(s) {
-  const nome = s.ticketeira || '';
-  if (s.url_compra && s.url_compra_tipo === 'evento') return { url: s.url_compra, rotulo: `Comprar no site oficial${nome ? ' (' + nome + ')' : ''} ↗`, nota: s.url_compra_origem ? `Link oficial: ${s.url_compra_origem}.` : '' };
-  const home = (s.url_compra && s.url_compra_tipo === 'pagina_inicial') ? s.url_compra : (dados.ticketeiras || {})[nome];
-  if (home) return { url: home, rotulo: `Abrir ${nome || 'site oficial'} ↗`, nota: `Página inicial da ${nome || 'ticketeira'}: procure por "${s.artista}". O link exato do show ainda não foi confirmado.` };
-  return null;
-}
+const linkCompra = (s) => linkCompraOficial(s, dados.ticketeiras || {});
 const CONFIANCA = {
   oficial: ['✔ Site oficial', 'O link de compra leva ao site oficial da venda.'],
   confirmado: ['Confirmado por 2+ fontes', 'Mais de uma fonte independente traz este show.'],
@@ -377,6 +386,41 @@ async function testarIA(prov) {
   }
 }
 
+function editorConta() {
+  if (!nuvem) return `<p class="suave">Este endereço funciona só neste aparelho. Login com Google, sincronização entre aparelhos, avisos no celular e o agente de compra ficam no endereço novo:</p>
+    <p><a class="btn prim" href="${ENDERECO_NUVEM}">Abrir ${ENDERECO_NUVEM.replace('https://', '').replace(/\/$/, '')}</a></p>
+    <p class="suave pequeno">Leve seus dados: "Baixar cópia" aqui e "Restaurar cópia" lá (ou entre com o Google lá e refaça o cadastro).</p>`;
+  if (!conta) return `<p class="suave">Entre com a sua conta Google para levar perfil, escolhas e memória do app para outros aparelhos e para receber avisos no celular. As chaves de IA continuam só neste aparelho.</p>
+    <button class="btn prim" id="entrar">Entrar com Google</button>`;
+  const iphone = /iPhone|iPad/.test(navigator.userAgent);
+  const instalado = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  return `<p>Conectado como <b>${esc(conta.email)}</b> · sincronizado${estado.atualizadoEm ? ' em ' + esc(new Date(estado.atualizadoEm).toLocaleString('pt-BR', TZ)) : ''}</p>
+    <h3>Avisos no celular</h3>
+    <p class="suave">Avisa 1 dia, 1 hora e 10 minutos antes de cada venda dos shows que você marcou, quando a venda abre, quando sai show novo de um ídolo, cancelamentos e quando o agente precisa de você.</p>
+    ${!nuvem.pushSuportado() ? `<div class="alerta-box">${iphone && !instalado ? 'No iPhone, os avisos só funcionam com o app na tela de início: toque em Compartilhar → "Adicionar à Tela de Início", abra por lá e volte aqui (precisa do iOS 16.4 ou mais novo).' : 'Este navegador não aceita avisos.'}</div>`
+      : avisosOn ? `<p style="color:var(--ok)">✓ Avisos ligados neste aparelho</p><div class="botoes"><button class="btn" id="testar-aviso">Mandar um aviso de teste</button><button class="btn" id="desligar-avisos">Desligar</button></div>`
+      : '<button class="btn prim" id="ligar-avisos">🔔 Ligar avisos neste aparelho</button>'}
+    <div class="botoes" style="margin-top:12px"><button class="btn" id="sair">Sair da conta</button></div>`;
+}
+
+function editorSpotify() {
+  const sp = estado.spotify || {};
+  const lista = spotifyArtistas ? `<h3>Artistas que você mais ouve e segue</h3><p class="suave pequeno">Toque para virar ídolo.</p>
+    <div class="chips quebra">${spotifyArtistas.map((a) => `<button class="chip ${estado.perfil.idolos.includes(a.nome) ? 'on' : ''}" data-alternar="idolos" data-valor="${esc(a.nome)}" title="${esc(a.origem)}">${esc(a.nome)}</button>`).join('')}</div>` : '';
+  return `${lista}<p class="suave">Traz os artistas que você mais ouve e segue no Spotify para escolher seus ídolos.</p>
+    <details ${sp.clientId ? '' : 'open'}><summary class="suave">Como ligar (uma vez)</summary>
+    <ol class="pequeno">
+      <li>Abra o painel de desenvolvedor do Spotify e entre com a sua conta:<br><a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">https://developer.spotify.com/dashboard</a></li>
+      <li>Toque em "Create app". Nome: Radar de Shows. Em "Redirect URIs" cole exatamente:<br><code>${esc(spotifyVolta())}</code></li>
+      <li>Marque "Web API", aceite os termos e salve.</li>
+      <li>Em "User Management", adicione o seu e-mail do Spotify.</li>
+      <li>Copie o "Client ID" (não é senha) e cole abaixo.</li>
+    </ol>
+    <p class="pequeno suave">Desde 2026 o Spotify exige conta Premium do dono do app e aceita até 5 pessoas por app nesse modo.</p></details>
+    <div class="campo"><label>Client ID do Spotify</label><input id="spotify-id" value="${esc(sp.clientId || '')}" placeholder="ex.: 3f2a…"></div>
+    <button class="btn prim" id="spotify-conectar">Conectar e trazer artistas</button>`;
+}
+
 function abrirFolha() { $('#folha').hidden = false; document.body.style.overflow = 'hidden'; }
 function fecharFolha() { $('#folha').hidden = true; document.body.style.overflow = ''; render(); }
 
@@ -476,7 +520,10 @@ function telaAgente() {
       2. Na hora da abertura, o agente entra no <b>site oficial</b> com o seu acesso guardado no <b>Cofre</b>.<br>
       3. Ele escolhe o setor pela sua análise e monta o carrinho. <b>Fila virtual e "não sou robô" são com você</b>: o agente te chama.<br>
       4. Antes de pagar, chega um pedido de <b>aprovação no Cofre</b>. Sem o seu sim, nada é pago.</p>
-      <div class="alerta-box">Fase 1: os pedidos ficam guardados aqui e você copia para o Claude. A execução automática na hora da venda chega na Fase 3.</div>
+      ${!nuvem ? `<div class="alerta-box">Neste endereço o agente não é chamado sozinho. Use <a href="${ENDERECO_NUVEM}">${ENDERECO_NUVEM.replace('https://', '')}</a> (com login) ou copie o pedido abaixo para o Claude.</div>`
+        : !conta ? '<div class="alerta-box">Entre com o Google (em Perfil) para o agente ler seus pedidos pelo conector "Radar de Shows".</div>'
+        : `<div class="alerta-box">Na abertura de cada venda, o servidor chama o agente sozinho (minutos antes). Ele lê seus pedidos pelo conector "Radar de Shows" e conta aqui cada passo. Quando precisar de você (fila, "não sou robô", aprovação), chega um aviso no celular.</div>
+          <div class="botoes" style="margin-top:10px"><button class="btn" id="chamar-agente">🤖 Chamar o agente agora</button></div>`}
     </div>
     <div class="secao"><h2>Pedidos</h2><span class="suave">${itens.length}</span></div>
     ${itens.length ? itens.map(({ s, e }) => {
@@ -485,6 +532,9 @@ function telaAgente() {
         <b>${esc(s.artista)}</b> <span class="suave">· ${esc(s.cidade)} · ${esc(diaShow(s).toLocaleDateString('pt-BR', TZ))}</span>
         <div>${e.comprar ? '💳 pode concluir (com aprovação)' : '🛒 só preparar'} · ${esc(e.qtd || estado.perfil.quantidade)} ingresso(s) · teto ${e.teto ? real(Number(e.teto)) : '<b style="color:var(--alerta)">não definido</b>'}</div>
         <div class="suave">${v?.inicio ? `Próxima abertura: ${esc(quando(v.inicio))} (${falta(v.inicio)})` : 'Abertura ainda não publicada'}</div>
+        ${compras[s.id] ? `<div class="compra ${compras[s.id].precisa_voce ? 'precisa' : ''}"><b>${compras[s.id].estado === 'comprado' ? '✅' : compras[s.id].precisa_voce ? '🙋' : '🤖'} ${esc(compras[s.id].rotulo)}</b>${compras[s.id].valor_total ? ' · ' + real(compras[s.id].valor_total) : ''}
+          <div class="pequeno suave">${esc(compras[s.id].texto || '')} · ${esc(new Date(compras[s.id].atualizadoEm).toLocaleString('pt-BR', TZ))}</div>
+          ${compras[s.id].url ? `<a class="pequeno" href="${esc(compras[s.id].url)}" target="_blank" rel="noopener">Abrir no site oficial</a>` : ''}</div>` : ''}
       </div>`;
     }).join('') + `
       <button class="btn prim cheio" id="copiar-pedido">📋 Copiar pedido para o Claude</button>
@@ -563,13 +613,15 @@ function telaPerfil() {
   const p = estado.perfil;
   return PASSOS.map(([t, ed]) => `<div class="cartao" ${ed === editorIA ? 'id="cartao-ia"' : ''}><h2>${t}</h2>${ed(p)}</div>`).join('') + `
     <div class="cartao"><h2>🧠 Memória do app</h2>${editorMemoria()}</div>
+    <div class="cartao" id="cartao-conta"><h2>☁️ Conta, sincronização e avisos</h2>${editorConta()}</div>
+    <div class="cartao" id="cartao-spotify"><h2>🎧 Ídolos do Spotify</h2>${editorSpotify()}</div>
     <div class="cartao"><h2>Seus dados</h2>
       <p class="suave">Tudo fica só neste aparelho. Faça uma cópia para levar a outro aparelho (a cópia leva a memória do app, mas não leva as chaves de IA).</p>
       <div class="botoes"><button class="btn" id="exportar">⬇ Baixar cópia</button>
       <label class="btn">⬆ Restaurar cópia<input type="file" id="importar" accept="application/json" hidden></label>
       <button class="btn" id="refazer">Refazer cadastro</button></div></div>
     <div class="cartao" id="painel-varredura"><h2>Varredura automática</h2>${painelVarredura()}</div>
-    <p class="suave pequeno" style="text-align:center">Radar de Shows · Fase 2 · versão 0.3.0</p>`;
+    <p class="suave pequeno" style="text-align:center">Radar de Shows · versão 1.0.0</p>`;
 }
 
 let varredura = null; // { relatorio, fontes } carregados sob demanda
@@ -666,7 +718,22 @@ document.addEventListener('click', (ev) => {
     if (passo >= PASSOS.length) { passo = 0; estado.cadastroFeito = true; salvar(); }
     window.scrollTo(0, 0); return render();
   }
-  if (t.id === 'exportar') return baixar('radar-de-shows-copia.json', JSON.stringify({ ...estado, ia: undefined }, null, 2), 'application/json');
+  if (t.id === 'entrar') { nuvem.entrar().catch((e) => avisar('Não consegui entrar: ' + (e.code || e.message))); return; }
+  if (t.id === 'sair') { nuvem.sair(); return; }
+  if (t.id === 'ligar-avisos') { nuvem.ligarAvisos().then(() => { avisosOn = true; render(); avisar('Avisos ligados ✓'); }).catch((e) => avisar(e.message)); return; }
+  if (t.id === 'desligar-avisos') { nuvem.desligarAvisos().then(() => { avisosOn = false; render(); avisar('Avisos desligados neste aparelho'); }); return; }
+  if (t.id === 'testar-aviso') { nuvem.testarAviso().then((r) => avisar(r.enviados ? 'Aviso enviado: confira o celular' : 'Nenhum aparelho recebeu')).catch((e) => avisar(e.message)); return; }
+  if (t.id === 'chamar-agente') {
+    t.disabled = true;
+    nuvem.chamarAgente('').then((r) => avisar('Agente chamado ✓' + (r.sessao ? '' : ''))).catch((e) => avisar(e.status === 403 ? 'Só a conta dona do Radar chama o agente.' : e.status === 503 ? 'A rotina do agente ainda não foi configurada (veja docs/COMO-PUBLICAR.md).' : e.status === 429 ? 'Espere 2 minutos para chamar de novo.' : 'Falhou: ' + e.message)).finally(() => { t.disabled = false; });
+    return;
+  }
+  if (t.id === 'spotify-conectar') {
+    const id = $('#spotify-id').value.trim();
+    if (!/^[0-9a-f]{32}$/i.test(id)) return avisar('Cole o Client ID do Spotify (32 letras e números).');
+    estado.spotify = { clientId: id }; salvar(); conectarSpotify(id); return;
+  }
+  if (t.id === 'exportar') return baixar('radar-de-shows-copia.json', JSON.stringify({ ...estado, ia: undefined, spotify: undefined }, null, 2), 'application/json');
   if (t.id === 'refazer') { estado.cadastroFeito = false; passo = 0; salvar(); return render(); }
 });
 
@@ -718,5 +785,26 @@ async function iniciar() {
   }
   render();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  voltaDoSpotify().then((lista) => {
+    if (!lista) return;
+    spotifyArtistas = lista; aba = 'perfil'; render();
+    $('#cartao-spotify')?.scrollIntoView({ block: 'start' });
+    avisar(`${lista.length} artistas do Spotify: toque nos seus ídolos`);
+  }).catch((e) => avisar(e.message));
+  nuvem = await iniciarNuvem({
+    aoEntrar: (u, remoto, enviar) => {
+      conta = u;
+      if (u) {
+        if (remoto && (!estado.cadastroFeito || (remoto.atualizadoEm || '') > (estado.atualizadoEm || ''))) adotar(remoto);
+        else enviar(estado).catch((e) => avisar('Nuvem: ' + e.message));
+        nuvem?.avisosLigados().then((v) => { avisosOn = v; render(); });
+      }
+      render();
+    },
+    aoDadosRemotos: (d) => { if ((d.atualizadoEm || '') > (estado.atualizadoEm || '')) { adotar(d); render(); avisar('Atualizado de outro aparelho'); } },
+    aoCompras: (c) => { compras = c; if (aba === 'agente') render(); },
+    aoErro: (e) => avisar('Nuvem: ' + (e.code || e.message))
+  }).catch(() => null);
+  render();
 }
 iniciar();

@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 concurrency:
   group: varredura
@@ -19,6 +20,8 @@ concurrency:
 jobs:
   varrer:
     runs-on: ubuntu-latest
+    outputs:
+      mudou: ${{ steps.gravar.outputs.mudou }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -38,9 +41,19 @@ jobs:
           MAX_BUSCAS_LINK: '5'
         run: node coletor/varrer.mjs
       - name: Conferir dados e gravar
+        id: gravar
         run: |
           npm test
           git config user.name "radar-de-shows[bot]"
           git config user.email "radar-de-shows@users.noreply.github.com"
           git add data/
-          git diff --cached --quiet && echo "Nada mudou" || (git commit -m "Varredura $(date -u +%Y-%m-%dT%H:%MZ)" && git push)
+          if git diff --cached --quiet; then echo "Nada mudou"; echo "mudou=nao" >> "$GITHUB_OUTPUT"
+          else git commit -m "Varredura $(date -u +%Y-%m-%dT%H:%MZ)" && git push && echo "mudou=sim" >> "$GITHUB_OUTPUT"; fi
+
+  # Commit feito com o GITHUB_TOKEN não dispara outros workflows; por isso a varredura chama a publicação aqui.
+  publicar-dados:
+    needs: varrer
+    if: needs.varrer.outputs.mudou == 'sim' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/publicar.yml
+    with: { so_site: true }
+    secrets: inherit

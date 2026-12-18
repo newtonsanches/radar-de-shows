@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Autorizar conector · Radar de Shows</title>
+<link rel="icon" href="/icones/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<main style="padding-top:40px">
+  <div class="cartao">
+    <h1>Conectar o Radar de Shows</h1>
+    <p id="quem" class="suave">Conferindo o pedido…</p>
+    <p class="suave pequeno">O conector deixa o agente ler seus pedidos de compra e registrar cada passo. Ele não paga nada: pagamento só com a sua aprovação no Cofre, dentro do teto.</p>
+    <div class="botoes">
+      <button class="btn" id="entrar" hidden>Entrar com Google</button>
+      <button class="btn prim" id="aprovar" hidden>Autorizar</button>
+      <button class="btn" id="negar" hidden>Recusar</button>
+    </div>
+    <p id="erro" class="alerta-box perigo" hidden></p>
+  </div>
+</main>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+const $ = (s) => document.querySelector(s);
+const erro = (m) => { $('#erro').hidden = false; $('#erro').textContent = m; };
+const auth = getAuth(initializeApp(await fetch('/__/firebase/init.json').then((r) => r.json())));
+const req = new URLSearchParams(location.search).get('req');
+const r = req ? await fetch('/oauth/pedido?req=' + encodeURIComponent(req), { cache: 'no-store' }).catch(() => null) : null;
+if (!r || !r.ok) { $('#quem').textContent = 'Pedido expirado ou inválido. Volte ao Claude e conecte de novo.'; }
+else {
+  const p = await r.json();
+  $('#quem').textContent = `${p.cliente} (${p.destino}) pede acesso ao Radar de Shows.`;
+  onAuthStateChanged(auth, (u) => { $('#entrar').hidden = !!u; $('#aprovar').hidden = $('#negar').hidden = !u; });
+}
+$('#entrar').onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch((e) => erro(e.code || e.message));
+async function decidir(decisao) {
+  $('#erro').hidden = true; $('#aprovar').disabled = $('#negar').disabled = true;
+  try {
+    const idToken = await auth.currentUser.getIdToken(true);
+    const x = await fetch('/oauth/aprovar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ req, idToken, decisao }) });
+    const j = await x.json();
+    if (!x.ok) throw new Error(j.erro || 'falhou');
+    location.href = j.redirecionar;
+  } catch (e) { erro(e.message); $('#aprovar').disabled = $('#negar').disabled = false; }
+}
+$('#aprovar').onclick = () => decidir('aprovar');
+$('#negar').onclick = () => decidir('negar');
+</script>
+</body>
+</html>
