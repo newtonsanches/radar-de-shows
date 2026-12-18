@@ -156,13 +156,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 1,
-    "itens_lidos": 10,
-    "relevantes": 4,
-    "fatos": 6,
+    "execucoes": 2,
+    "itens_lidos": 20,
+    "relevantes": 8,
+    "fatos": 12,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-17T19:05:45.456Z",
+    "ultima_execucao": "2026-12-18T00:30:42.939Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -177,13 +177,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 1,
-    "itens_lidos": 10,
-    "relevantes": 2,
+    "execucoes": 2,
+    "itens_lidos": 20,
+    "relevantes": 3,
     "fatos": 0,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-17T19:05:45.456Z",
+    "ultima_execucao": "2026-12-18T00:30:42.939Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -198,13 +198,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 1,
-    "itens_lidos": 10,
-    "relevantes": 6,
-    "fatos": 2,
+    "execucoes": 2,
+    "itens_lidos": 20,
+    "relevantes": 12,
+    "fatos": 4,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-17T19:05:45.456Z",
+    "ultima_execucao": "2026-12-18T00:30:42.939Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -219,13 +219,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 1,
-    "itens_lidos": 10,
-    "relevantes": 8,
-    "fatos": 1,
+    "execucoes": 2,
+    "itens_lidos": 20,
+    "relevantes": 16,
+    "fatos": 2,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-17T19:05:45.456Z",
+    "ultima_execucao": "2026-12-18T00:30:42.939Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -240,13 +240,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 1,
-    "itens_lidos": 12,
-    "relevantes": 2,
+    "execucoes": 2,
+    "itens_lidos": 24,
+    "relevantes": 5,
     "fatos": 0,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-17T19:05:45.456Z",
+    "ultima_execucao": "2026-12-18T00:30:42.939Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -261,13 +261,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 1,
-    "itens_lidos": 10,
-    "relevantes": 7,
+    "execucoes": 2,
+    "itens_lidos": 20,
+    "relevantes": 14,
     "fatos": 0,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-17T19:05:45.456Z",
+    "ultima_execucao": "2026-12-18T00:30:42.939Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -297,13 +297,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 1,
-    "itens_lidos": 85,
-    "relevantes": 85,
-    "fatos": 85,
+    "execucoes": 2,
+    "itens_lidos": 170,
+    "relevantes": 170,
+    "fatos": 170,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-17T19:05:45.456Z",
+    "ultima_execucao": "2026-12-18T00:30:42.939Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -314,7 +314,7 @@
   {
    "dominio": "beacons.ai",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "igormiranda"
    ],
@@ -327,7 +327,7 @@
   {
    "dominio": "tmd.qa",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -340,7 +340,7 @@
   {
    "dominio": "planetabrasil.site",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -353,7 +353,7 @@
   {
    "dominio": "buyticketbrasil.com",
    "tipo": "ticketeira",
-   "mencoes": 2,
+   "mencoes": 5,
    "citado_por": [
     "moodgate"
    ],
@@ -366,7 +366,7 @@
   {
    "dominio": "click.presskit.com.br",
    "tipo": "ticketeira",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "tododiaumrock"
    ],
