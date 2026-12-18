@@ -1,4 +1,5 @@
-import { ESTILOS, UFS, recomendar, proximaVenda, situacaoVenda, temParceiro, showPassou, normalizar, linkCompra as linkCompraOficial } from './recomendar.js';
+import { ESTILOS, UFS, RAIOS, recomendar, proximaVenda, situacaoVenda, temParceiro, showPassou, normalizar, ehIdolo, locaisDoPerfil, criarGeo, linkCompra as linkCompraOficial } from './recomendar.js';
+import { doRadar, doCatalogo, juntar, grafiaCerta } from './sugestoes.js';
 import { gerarICS, eventosDoShow, linkGoogleAgenda } from './agenda.js';
 import { analisarIngressos, melhorDentroDoTeto, TIPOS_INGRESSO, real } from './analise.js';
 import { iniciarNuvem } from './nuvem.js';
@@ -16,6 +17,10 @@ const PERFIL_PADRAO = {
 };
 let estado = carregar();
 let dados = { shows: [], fontes: {} };
+let geo = null;            // municípios do IBGE (para cidade por estado e raio em km)
+let noticias = null;       // notícias recentes por artista (varredura), para ídolos sem show na base
+let sugestoesIdolo = [];
+let ufEscolhida = null;
 let aba = 'descobrir';
 let filtro = 'todos';
 let termo = '';
@@ -139,13 +144,13 @@ function card(r) {
 // ---------- Tela: Para você ----------
 function telaDescobrir() {
   const p = estado.perfil;
-  let lista = recomendar(dados.shows, p);
+  let lista = recomendar(dados.shows, p, new Date(), geo);
   const t = normalizar(termo);
   if (t) lista = lista.filter((r) => normalizar([r.show.artista, r.show.titulo, r.show.cidade, r.show.local, ...(r.show.generos || [])].join(' ')).includes(t));
   const filtros = {
     todos: () => true,
     idolos: (r) => r.idolo,
-    regiao: (r) => r.motivos.some((m) => /cidade|estado|Perto/.test(m)),
+    regiao: (r) => r.motivos.some((m) => /cidade|estado|Perto| km de /.test(m)),
     aberta: (r) => textoVenda(r.show).classe === 'aberta',
     breve: (r) => textoVenda(r.show).classe === 'breve',
     salvos: (r) => { const e = estado.escolhas[r.show.id]; return e && (e.interesse || e.agenda); }
@@ -163,6 +168,7 @@ function telaDescobrir() {
     corpo = `
       ${urgentes.length ? `<div class="secao"><h2>Hora de comprar</h2><span class="suave">${urgentes.length}</span></div><div class="carrossel">${urgentes.map(card).join('')}</div>` : ''}
       ${idolos.length ? `<div class="secao"><h2>Seus ídolos</h2><span class="suave">${idolos.length}</span></div><div class="carrossel">${idolos.map(card).join('')}</div>` : ''}
+      ${idolosSemShow(lista)}
       ${recomendados.length ? `<div class="secao"><h2>Recomendados para você</h2></div><div class="lista">${recomendados.map(card).join('')}</div>` : ''}
       <div class="secao"><h2>Outros shows</h2><span class="suave">${outros.length}</span></div><div class="lista">${outros.map(card).join('')}</div>`;
   } else {
@@ -543,23 +549,71 @@ function telaAgente() {
     <p class="suave">Sites de venda que os seus pedidos usam: ${ticketeiras.length ? ticketeiras.map(esc).join(', ') : 'nenhum ainda'}. Os acessos ficam só no Cofre (nunca neste app).</p>`;
 }
 
+// Ídolos sem show na base: mostra o que a varredura achou de notícia e um atalho de busca (nunca link de compra).
+function idolosSemShow(lista) {
+  const comShow = new Set(lista.flatMap((r) => ehIdolo(r.show, estado.perfil)).map(normalizar));
+  const sem = estado.perfil.idolos.filter((i) => !comShow.has(normalizar(i)));
+  if (!sem.length) return '';
+  return `<div class="cartao"><h2>Ídolos sem show na base</h2>
+    <p class="suave pequeno">A varredura ainda não achou data com fonte confirmada para estes. Ela procura pelo nome de cada ídolo nas fontes de notícias 2 vezes por dia.</p>
+    ${sem.map((i) => {
+      const ns = (noticias?.artistas?.[normalizar(i)] || []).slice(0, 3);
+      const busca = `https://news.google.com/search?q=${encodeURIComponent(`"${i}" show ingressos`)}&hl=pt-BR&gl=BR&ceid=BR:pt-419`;
+      return `<div style="margin-top:10px"><b>★ ${esc(i)}</b>
+        ${ns.length ? `<ul class="pequeno">${ns.map((n) => `<li><a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.titulo)}</a> <span class="suave">· ${esc(n.fonte)} · ${esc(new Date(n.publicado).toLocaleDateString('pt-BR'))}</span></li>`).join('')}</ul>
+          <p class="pequeno suave">Notícias não são link de compra: a data entra no Radar quando a varredura confirmar com fonte.</p>` : '<div class="pequeno suave">Nenhuma notícia recente nas fontes do Radar.</div>'}
+        <a class="pequeno" href="${esc(busca)}" target="_blank" rel="noopener">🔎 Procurar notícias de shows de ${esc(i)} ↗</a></div>`;
+    }).join('')}</div>`;
+}
+
 // ---------- Perfil e cadastro ----------
 function editorEstilos(p) {
   return `<div class="chips quebra">${ESTILOS.map((e) => `<button class="chip ${p.estilos.includes(e) ? 'on' : ''}" data-alternar="estilos" data-valor="${esc(e)}">${esc(e)}</button>`).join('')}</div>`;
 }
 function editorIdolos(p) {
-  return `<div class="campos" style="grid-template-columns:1fr auto"><div class="campo"><input id="novo-idolo" placeholder="Nome do artista ou banda"></div><button class="btn prim" data-add="idolo">Adicionar</button></div>
+  return `<div class="campos" style="grid-template-columns:1fr auto"><div class="campo"><input id="novo-idolo" placeholder="Comece a digitar: artista ou banda" autocomplete="off"></div><button class="btn prim" data-add="idolo">Adicionar</button></div>
+    <div id="sugestoes-idolo">${blocoSugestoes()}</div>
     <div style="margin-top:8px">${p.idolos.map((i) => `<span class="etiqueta">★ ${esc(i)}<button data-remover="idolos" data-valor="${esc(i)}" aria-label="Remover">✕</button></span>`).join('') || '<span class="suave">Nenhum ídolo ainda.</span>'}</div>
-    <p class="suave pequeno">Ídolos têm prioridade máxima: os shows deles aparecem primeiro, inclusive dentro de festivais.</p>`;
+    <p class="suave pequeno">Toque numa sugestão para gravar o nome com a grafia certa. Ídolos têm prioridade máxima: os shows deles aparecem primeiro, inclusive dentro de festivais.</p>`;
 }
+function blocoSugestoes() {
+  if (!sugestoesIdolo.length) return '';
+  return `<p class="pequeno suave" style="margin:6px 0 4px">Você quis dizer:</p><div class="chips quebra">${sugestoesIdolo.map((a) => `<button class="chip" data-sugestao-idolo="${esc(a.nome)}" title="${esc(a.origem)}">★ ${esc(a.nome)} <span class="suave pequeno">${esc(a.origem)}</span></button>`).join('')}</div>`;
+}
+let esperaSugestao = null; let pedidoSugestao = 0;
+function buscarSugestoes(termo) {
+  clearTimeout(esperaSugestao);
+  const n = ++pedidoSugestao;
+  const local = doRadar(termo, dados.shows);
+  sugestoesIdolo = juntar(local, []); $('#sugestoes-idolo') && ($('#sugestoes-idolo').innerHTML = blocoSugestoes());
+  if (String(termo).trim().length < 3) return;
+  esperaSugestao = setTimeout(async () => {
+    const cat = await doCatalogo(termo);
+    if (n !== pedidoSugestao) return; // chegou resposta de uma busca antiga
+    sugestoesIdolo = juntar(local, cat);
+    if ($('#sugestoes-idolo')) $('#sugestoes-idolo').innerHTML = blocoSugestoes();
+  }, 350);
+}
+function adicionarIdolo(nome) {
+  const p = estado.perfil; const v = String(nome || '').trim();
+  if (!v) return;
+  if (!p.idolos.some((i) => normalizar(i) === normalizar(v))) p.idolos.push(v);
+  sugestoesIdolo = []; salvar(); render(); $('#novo-idolo')?.focus();
+}
+
+const rotuloRaio = (r) => (r === 'estado' ? 'estado inteiro' : Number(r) > 0 ? `até ${r} km` : 'só a cidade');
 function editorRegiao(p) {
-  return `<div class="campos" style="grid-template-columns:1fr 90px auto">
-      <div class="campo"><input id="nova-cidade" placeholder="Cidade"></div>
-      <div class="campo"><select id="nova-cidade-uf">${UFS.map((u) => `<option>${u}</option>`).join('')}</select></div>
-      <button class="btn prim" data-add="cidade">+</button></div>
-    <div style="margin-top:8px">${p.cidades.map((c, i) => `<span class="etiqueta">📍 ${esc(c)}/${esc(p.cidadesUf[i])}<button data-remover-cidade="${i}">✕</button></span>`).join('') || '<span class="suave">Nenhuma cidade.</span>'}</div>
-    <p class="suave" style="margin-top:10px">Estados (mostra também os estados vizinhos como "perto"):</p>
-    <div class="chips quebra">${UFS.map((u) => `<button class="chip ${p.estados.includes(u) ? 'on' : ''}" data-alternar="estados" data-valor="${u}">${u}</button>`).join('')}</div>`;
+  const locais = locaisDoPerfil(p);
+  const uf = ufEscolhida || locais.find((l) => l.uf)?.uf || 'SP';
+  const cidades = geo ? geo.cidades(uf) : [];
+  return `<div class="campos" style="grid-template-columns:90px 1fr">
+      <div class="campo"><label>Estado</label><select id="local-uf">${UFS.map((u) => `<option ${u === uf ? 'selected' : ''}>${u}</option>`).join('')}</select></div>
+      <div class="campo"><label>Cidade ${geo ? `<span class="suave pequeno">(${cidades.length} em ${uf})</span>` : ''}</label><input id="local-cidade" list="lista-cidades" placeholder="${geo ? 'Digite e escolha da lista' : 'Carregando cidades…'}" autocomplete="off">
+        <datalist id="lista-cidades">${cidades.map((c) => `<option value="${esc(c)}">`).join('')}</datalist></div></div>
+    <div class="campo"><label>Abrangência</label><div class="chips quebra" id="local-raio">${[...RAIOS, 'estado'].map((r) => `<button class="chip ${r === 50 ? 'on' : ''}" data-raio="${r}">${rotuloRaio(r)}</button>`).join('')}</div></div>
+    <button class="btn prim" data-add="local">Adicionar</button>
+    <p class="suave pequeno">"Estado inteiro" não precisa de cidade. O raio é em linha reta a partir do centro da cidade (dados do IBGE). Estado inteiro também mostra os estados vizinhos como "perto".</p>
+    <div style="margin-top:8px">${locais.map((l, i) => `<span class="etiqueta">${l.raio === 'estado' ? '🗺' : '📍'} ${l.cidade ? esc(l.cidade) + '/' : ''}${esc(l.uf || '')} · ${rotuloRaio(l.raio)}<button data-remover-local="${i}" aria-label="Remover">✕</button></span>`).join('') || '<span class="suave">Nenhum lugar ainda.</span>'}</div>`;
 }
 function editorIngressos(p) {
   const restantes = Object.keys(TIPOS_INGRESSO).filter((t) => !p.tiposPreferidos.includes(t));
@@ -621,7 +675,7 @@ function telaPerfil() {
       <label class="btn">⬆ Restaurar cópia<input type="file" id="importar" accept="application/json" hidden></label>
       <button class="btn" id="refazer">Refazer cadastro</button></div></div>
     <div class="cartao" id="painel-varredura"><h2>Varredura automática</h2>${painelVarredura()}</div>
-    <p class="suave pequeno" style="text-align:center">Radar de Shows · versão 1.0.0</p>`;
+    <p class="suave pequeno" style="text-align:center">Radar de Shows · versão 1.1.0</p>`;
 }
 
 let varredura = null; // { relatorio, fontes } carregados sob demanda
@@ -708,10 +762,32 @@ document.addEventListener('click', (ev) => {
   // Cadastro / perfil
   if (d.alternar) { alternarLista(p[d.alternar], d.valor); salvar(); return render(); }
   if (d.remover) { p[d.remover] = p[d.remover].filter((x) => x !== d.valor); salvar(); return render(); }
-  if (d.removerCidade !== undefined) { p.cidades.splice(+d.removerCidade, 1); p.cidadesUf.splice(+d.removerCidade, 1); salvar(); return render(); }
+  if (d.removerLocal !== undefined) { p.locais = locaisDoPerfil(p).filter((_, i) => i !== +d.removerLocal); salvar(); return render(); }
+  if (d.raio !== undefined) { document.querySelectorAll('#local-raio .chip').forEach((b) => b.classList.toggle('on', b === t)); return; }
+  if (d.sugestaoIdolo) return adicionarIdolo(d.sugestaoIdolo);
   if (d.subir !== undefined) { const i = +d.subir; if (i > 0) [p.tiposPreferidos[i - 1], p.tiposPreferidos[i]] = [p.tiposPreferidos[i], p.tiposPreferidos[i - 1]]; salvar(); return render(); }
-  if (d.add === 'idolo') { const v = $('#novo-idolo').value.trim(); if (v && !p.idolos.includes(v)) p.idolos.push(v); salvar(); render(); return $('#novo-idolo')?.focus(); }
-  if (d.add === 'cidade') { const v = $('#nova-cidade').value.trim(); if (v) { p.cidades.push(v); p.cidadesUf.push($('#nova-cidade-uf').value); } salvar(); return render(); }
+  if (d.add === 'idolo') {
+    const v = $('#novo-idolo').value.trim(); if (!v) return;
+    const certo = grafiaCerta(v, sugestoesIdolo);
+    if (certo === v && sugestoesIdolo.length && !sugestoesIdolo.some((x) => normalizar(x.nome) === normalizar(v))) avisar(`"${v}" não bate com nenhuma sugestão: confira a grafia.`);
+    return adicionarIdolo(certo);
+  }
+  if (d.add === 'local') {
+    const uf = $('#local-uf').value; const raioTxt = $('#local-raio .chip.on')?.dataset.raio || '0';
+    const raio = raioTxt === 'estado' ? 'estado' : Number(raioTxt);
+    const digitada = $('#local-cidade').value.trim();
+    const locais = locaisDoPerfil(p).slice();
+    if (raio === 'estado') {
+      if (!locais.some((l) => l.raio === 'estado' && l.uf === uf)) locais.push({ uf, raio: 'estado' });
+    } else {
+      if (!digitada) return avisar('Escolha a cidade (ou marque "estado inteiro").');
+      const cidade = geo ? geo.cidades(uf).find((c) => normalizar(c) === normalizar(digitada)) : digitada;
+      if (!cidade) return avisar(`Não achei "${digitada}" na lista do IBGE para ${uf}. Escolha uma cidade da lista.`);
+      const i = locais.findIndex((l) => l.cidade && normalizar(l.cidade) === normalizar(cidade) && l.uf === uf);
+      if (i >= 0) locais[i] = { cidade, uf, raio }; else locais.push({ cidade, uf, raio });
+    }
+    p.locais = locais; ufEscolhida = uf; salvar(); return render();
+  }
   if (d.add === 'parceiro') { const v = $('#novo-parceiro').value.trim(); if (v && !p.parceiros.includes(v)) p.parceiros.push(v); salvar(); return render(); }
   if (d.passo) {
     passo += +d.passo;
@@ -739,12 +815,13 @@ document.addEventListener('click', (ev) => {
 
 document.addEventListener('keydown', (ev) => {
   if (ev.key === 'Enter' && ev.target.id === 'novo-idolo') document.querySelector('[data-add="idolo"]').click();
-  if (ev.key === 'Enter' && ev.target.id === 'nova-cidade') document.querySelector('[data-add="cidade"]').click();
+  if (ev.key === 'Enter' && ev.target.id === 'local-cidade') document.querySelector('[data-add="local"]').click();
   if (ev.key === 'Escape' && !$('#folha').hidden) fecharFolha();
 });
 
 document.addEventListener('input', (ev) => {
   const t = ev.target; const p = estado.perfil;
+  if (t.id === 'novo-idolo') return buscarSugestoes(t.value);
   if (t.id === 'campo-busca') { termo = t.value; const pos = t.selectionStart; render(); const c = $('#campo-busca'); c.focus(); c.setSelectionRange(pos, pos); return; }
   if (t.dataset.prioridade) { p.prioridades[t.dataset.prioridade] = +t.value; t.previousElementSibling.querySelector('b').textContent = t.value; salvar(); return; }
 });
@@ -759,6 +836,7 @@ document.addEventListener('change', (ev) => {
     if (t.dataset.opcao === 'agenda' && t.checked) { salvar(); return folhaAgenda(id); }
     salvar(); return;
   }
+  if (t.id === 'local-uf') { ufEscolhida = t.value; const c = $('#local-cidade')?.value; render(); if ($('#local-cidade')) $('#local-cidade').value = c || ''; return; }
   if (t.dataset.campo) { escolha(t.dataset.id)[t.dataset.campo] = t.value || undefined; salvar(); return; }
   if (t.id === 'meia') p.meia = t.checked;
   if (t.id === 'gasto-bebida') p.gastoBebida = +t.value || 0;
@@ -784,6 +862,8 @@ async function iniciar() {
     return;
   }
   render();
+  fetch('data/municipios.json').then((r) => r.json()).then((m) => { geo = criarGeo(m); render(); }).catch(() => {});
+  fetch('data/noticias.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((n) => { if (n) { noticias = n; render(); } }).catch(() => {});
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   voltaDoSpotify().then((lista) => {
     if (!lista) return;

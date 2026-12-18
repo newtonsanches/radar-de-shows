@@ -37,6 +37,11 @@
    "url": "https://prevenda2027.com/br/calendario-2027/",
    "tipo": "agregador",
    "observacao": "Site agregador, não é fonte oficial. Algumas datas do próprio site têm ano inconsistente. Nunca vira link de compra."
+  },
+  "billboardbr": {
+   "nome": "Billboard Brasil",
+   "url": "https://billboard.com.br/feed/",
+   "tipo": "imprensa"
   }
  },
  "shows": [
@@ -1972,6 +1977,41 @@
    "confianca": "agregador"
   },
   {
+   "id": "nomade-festival-2027",
+   "artista": "Nômade Festival 2027",
+   "titulo": "BaianaSystem convida Gilberto Gil (primeira atração anunciada)",
+   "artistas_extras": [
+    "BaianaSystem",
+    "Gilberto Gil"
+   ],
+   "generos": [
+    "Festival",
+    "MPB"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Parque Villa-Lobos",
+   "data": "2027-04-24",
+   "data_fim": "2027-04-25",
+   "situacao": "em-breve",
+   "ticketeira": "Sympla",
+   "vendas": [],
+   "vendas_texto": "Ingressos no Sympla. Datas de venda e preços não publicados na fonte.",
+   "fontes": [
+    "billboardbr"
+   ],
+   "obs": "Sábado das 12h às 22h; domingo das 13h30 às 22h; 16 anos. O dia do show de BaianaSystem com Gilberto Gil não foi publicado.",
+   "referencias": [
+    {
+     "fonte": "billboardbr",
+     "url": "https://billboard.com.br/nomade-festival-2027-baianasystem-gilberto-gil/",
+     "em": "2026-12-18"
+    }
+   ],
+   "descoberto_em": "2026-12-18",
+   "confianca": "confirmado"
+  },
+  {
    "id": "ney-matogrosso-belo-horizonte-2027-05-01",
    "artista": "Ney Matogrosso",
    "generos": [
@@ -2074,6 +2114,102 @@
     }
    ],
    "confianca": "agregador"
+  },
+  {
+   "id": "planeta-brasil-2027",
+   "artista": "Planeta Brasil 2027",
+   "titulo": "Gilberto Gil, Maria Rita & Seu Jorge, Martinho da Vila & Mart'nália, Baco Exu do Blues, BK, Lagum, Cidade Negra, Inner Circle, Steel Pulse",
+   "artistas_extras": [
+    "Gilberto Gil",
+    "Maria Rita",
+    "Seu Jorge",
+    "Martinho da Vila",
+    "Mart'nália",
+    "Baco Exu do Blues",
+    "BK",
+    "Lagum",
+    "Cidade Negra",
+    "Inner Circle",
+    "Steel Pulse"
+   ],
+   "generos": [
+    "Festival",
+    "MPB",
+    "Samba/Pagode",
+    "Reggae",
+    "Rap/Hip-hop"
+   ],
+   "cidade": "Belo Horizonte",
+   "uf": "MG",
+   "local": null,
+   "data": "2027-05-15",
+   "data_fim": "2027-05-16",
+   "situacao": "a-venda",
+   "ticketeira": "Ticketmaster Brasil",
+   "vendas": [
+    {
+     "tipo": "geral",
+     "publico": "Passaportes (2 dias): setores Pista e Pista Premium; também na bilheteria oficial na Arena MRV",
+     "inicio": "2026-12-10T00:00:00-03:00"
+    }
+   ],
+   "vendas_texto": "Pré-venda do fã-clube esgotada. Venda geral de passaportes desde 10/12/2026 (horário não publicado). Ingressos de um dia: 'nas próximas semanas' (data não publicada). Preços não publicados nas fontes.",
+   "fontes": [
+    "billboardbr",
+    "tenhomaisdiscos"
+   ],
+   "obs": "Local: a Billboard Brasil diz que será um novo local, ainda não divulgado (a Arena MRV é só a bilheteria). O dia do show de Gilberto Gil não foi publicado; ele também está no ARVO, em Florianópolis, no sábado 15/05.",
+   "referencias": [
+    {
+     "fonte": "billboardbr",
+     "url": "https://billboard.com.br/gilberto-gil-planeta-brasil-2027/",
+     "em": "2026-12-18"
+    },
+    {
+     "fonte": "billboardbr",
+     "url": "https://billboard.com.br/gilberto-gil-e-headliner-do-planeta-brasil-2027/",
+     "em": "2026-12-18"
+    },
+    {
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/04/gilberto-gil-planeta-brasil-2027/",
+     "em": "2026-12-18"
+    }
+   ],
+   "descoberto_em": "2026-12-18",
+   "confianca": "confirmado"
+  },
+  {
+   "id": "arvo-festival-2027",
+   "artista": "ARVO Festival 2027",
+   "titulo": "Gilberto Gil (primeira atração anunciada)",
+   "artistas_extras": [
+    "Gilberto Gil"
+   ],
+   "generos": [
+    "Festival",
+    "MPB"
+   ],
+   "cidade": "Florianópolis",
+   "uf": "SC",
+   "local": null,
+   "data": "2027-05-15",
+   "situacao": "em-breve",
+   "vendas": [],
+   "vendas_texto": "Ingressos: não publicado na fonte.",
+   "fontes": [
+    "billboardbr"
+   ],
+   "obs": "Local e ingressos não publicados na matéria. Mesmo fim de semana do Planeta Brasil (BH, 15 e 16/05).",
+   "referencias": [
+    {
+     "fonte": "billboardbr",
+     "url": "https://billboard.com.br/gilberto-gil-arvo-festival-2027-florianopolis/",
+     "em": "2026-12-18"
+    }
+   ],
+   "descoberto_em": "2026-12-18",
+   "confianca": "confirmado"
   },
   {
    "id": "tarja-sp-2027-05-29",

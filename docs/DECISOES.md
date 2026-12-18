@@ -15,3 +15,7 @@
 - **Avisos a cada 5 minutos** (Cloud Scheduler) para dar o aviso de 10 minutos antes com folga.
 - **O servidor confere o teto e o site oficial** antes de aceitar "aguardando_aprovacao" ou "comprado", além da aprovação no Cofre: duas travas independentes.
 - **Spotify com o app do próprio usuário** (Client ID no aparelho, PKCE, sem segredo): desde fevereiro de 2026 o modo de desenvolvimento exige Premium do dono e aceita 5 pessoas por app, então um app único do Radar não serviria a todos.
+- **18/12/2026 — Cidades e raio pelo IBGE:** nomes (API de localidades) e centro de cada município (API de malhas v3) em `data/municipios.json` (gerado por `ferramentas/municipios.mjs`). Distância em linha reta (haversine), não por estrada: é o que dá para calcular sem serviço pago.
+- **Grafia dos ídolos pelo catálogo da Apple (iTunes Search):** grátis, sem chave, aceita chamada direto do app e corrige erros de digitação. O MusicBrainz fica de reserva. O usuário sempre pode gravar o nome como digitou.
+- **Busca por ídolo pelo feed de busca do WordPress, não pelo Google Notícias:** os links do Google Notícias vêm codificados e só abrem por uma rota interna não documentada; o feed de busca traz o texto inteiro da matéria, com data e fonte.
+- **Shows do Gilberto Gil incluídos à mão** (Planeta Brasil, Nômade e ARVO 2027), lidos nas matérias da Billboard Brasil e do Tenho Mais Discos Que Amigos, com o que não foi publicado marcado como tal.

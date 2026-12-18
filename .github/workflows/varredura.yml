@@ -2,6 +2,8 @@
 # Fica ativa quando o app estiver no repositório próprio (radar-de-shows), na pasta .github/workflows da raiz.
 # Segredos opcionais (um basta): GEMINI_API_KEY (grátis), ANTHROPIC_API_KEY (também busca o link oficial) ou OPENAI_API_KEY.
 # Variável opcional RADAR_IA (claude, gemini ou openai) escolhe uma quando houver mais de uma.
+# Variável opcional RADAR_IDOLOS (nomes separados por vírgula): ídolos procurados pelo nome nas fontes com busca.
+# Com a nuvem ligada (DONO_EMAIL), os ídolos cadastrados no app entram sozinhos.
 name: Varredura de shows
 
 on:
@@ -30,6 +32,25 @@ jobs:
           node-version: 22
       - run: npm ci || npm install --no-audit --no-fund
       - run: npm test
+      # Ídolos de quem usa o app com login (só os nomes; o arquivo fica fora do repositório). Sem a nuvem, pula.
+      - name: Entrar no Google (só com a nuvem ligada)
+        id: google
+        if: vars.DONO_EMAIL != ''
+        continue-on-error: true
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.WIF_PROVEDOR || 'projects/458623808690/locations/global/workloadIdentityPools/github/providers/radar-de-shows' }}
+          service_account: radar-de-shows-deploy@codex-51797.iam.gserviceaccount.com
+      - name: Ler os ídolos cadastrados no app
+        if: steps.google.outcome == 'success'
+        continue-on-error: true
+        run: |
+          TOKEN=$(gcloud auth print-access-token)
+          curl -fsS -X POST -H "Authorization: Bearer $TOKEN" -H 'content-type: application/json' \
+            "https://firestore.googleapis.com/v1/projects/codex-51797/databases/radar-de-shows/documents:runQuery" \
+            -d '{"structuredQuery":{"from":[{"collectionId":"usuarios"}],"select":{"fields":[{"fieldPath":"perfil.idolos"}]}}}' \
+          | python3 -c "import json,sys;r=json.load(sys.stdin);n=[v.get('stringValue','') for x in r if 'document' in x for v in x['document'].get('fields',{}).get('perfil',{}).get('mapValue',{}).get('fields',{}).get('idolos',{}).get('arrayValue',{}).get('values',[])];open('$RUNNER_TEMP/idolos.txt','w').write('\n'.join(n));print(len(set(n)),'ídolos lidos da nuvem')"
+          echo "RADAR_IDOLOS_ARQUIVO=$RUNNER_TEMP/idolos.txt" >> "$GITHUB_ENV"
       - name: Varrer fontes
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -37,6 +58,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           RADAR_IA: ${{ vars.RADAR_IA }}
           RADAR_MODELO: ${{ vars.RADAR_MODELO }}
+          RADAR_IDOLOS: ${{ vars.RADAR_IDOLOS }}
           MAX_ARTIGOS_IA: '20'
           MAX_BUSCAS_LINK: '5'
         run: node coletor/varrer.mjs

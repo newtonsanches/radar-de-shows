@@ -187,7 +187,8 @@
     "ultimo_erro": null,
     "conflitos": 0
    },
-   "confianca": 0.5
+   "confianca": 0.5,
+   "busca": true
   },
   {
    "id": "moodgate",
@@ -229,7 +230,8 @@
     "ultimo_erro": null,
     "conflitos": 0
    },
-   "confianca": 0.5
+   "confianca": 0.5,
+   "busca": true
   },
   {
    "id": "lazcult",
@@ -250,7 +252,8 @@
     "ultimo_erro": null,
     "conflitos": 0
    },
-   "confianca": 0.5
+   "confianca": 0.5,
+   "busca": true
   },
   {
    "id": "sonoridade",
@@ -271,7 +274,8 @@
     "ultimo_erro": null,
     "conflitos": 0
    },
-   "confianca": 0.5
+   "confianca": 0.5,
+   "busca": true
   },
   {
    "id": "prevenda2027",
@@ -308,6 +312,27 @@
     "conflitos": 0
    },
    "confianca": 0.5
+  },
+  {
+   "id": "billboardbr",
+   "nome": "Billboard Brasil",
+   "tipo": "imprensa",
+   "metodo": "rss",
+   "url": "https://billboard.com.br/feed/",
+   "busca": true,
+   "feed_em_redirecionamento": true,
+   "situacao": "em_teste",
+   "origem": "cadastrada em 2026-12-18: cobre MPB, pop e sertanejo (as fontes iniciais eram quase só rock)",
+   "estatisticas": {
+    "execucoes": 0,
+    "itens_lidos": 0,
+    "relevantes": 0,
+    "fatos": 0,
+    "confirmados": 0,
+    "erros_seguidos": 0,
+    "ultima_execucao": null,
+    "ultimo_erro": null
+   }
   }
  ],
  "candidatas": [

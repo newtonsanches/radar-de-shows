@@ -6,6 +6,7 @@ import { buscarTexto, dominio, dominioNaLista } from './util.mjs';
 import { lerRss, artigoRelevante, fatosHeuristicos, lerTabelaAgregador, descobrirDominios, feedDaPagina } from './leitores.mjs';
 import { fundir } from './fundir.mjs';
 import { iaDisponivel, extrairFatos, buscarLinkOficial } from './ia.mjs';
+import { lerIdolos, urlBusca, artigoDoIdolo, registrarNoticia, arrumarNoticias } from './idolos.mjs';
 
 const DADOS = new URL('../data/', import.meta.url);
 const ler = async (n, padrao) => { try { return JSON.parse(await readFile(new URL(n, DADOS), 'utf8')); } catch { return padrao; } };
@@ -85,13 +86,51 @@ export async function varrer({ agora = new Date().toISOString(), log = console.l
   const porFonte = {};
   log(`Varredura ${agora} | IA: ${usarIa || 'desligada (modo básico)'} | ${oficiais.length} ticketeiras oficiais`);
 
+  // Lê um artigo com a IA (uma vez por link; respeita o limite por execução).
+  async function lerComIa(item, fonteId) {
+    if (!usarIa || memoria.vistos[item.link] || artigosIa >= maxIa) return;
+    artigosIa++;
+    try {
+      const x = await extrairFatos(item, fonteId);
+      fatos.push(...x.fatos);
+      if (x.cortado) avisos.push(`Texto cortado em 20 mil caracteres: ${item.link}`);
+      memoria.vistos[item.link] = agora.slice(0, 10);
+    } catch (erroIa) { avisos.push(`IA falhou em ${item.link}: ${erroIa.message}`); }
+  }
+
+  // 1º) Busca pelo nome de cada ídolo nas fontes com busca (antes do feed do dia, para a IA ler primeiro o que mais importa).
+  let arquivoIdolos = '';
+  if (process.env.RADAR_IDOLOS_ARQUIVO) { try { arquivoIdolos = await readFile(process.env.RADAR_IDOLOS_ARQUIVO, 'utf8'); } catch { avisos.push('Arquivo de ídolos da nuvem não encontrado'); } }
+  const idolos = lerIdolos([process.env.RADAR_IDOLOS || '', arquivoIdolos].join('\n'));
+  const noticias = await ler('noticias.json', { artistas: {} });
+  noticias.artistas ||= {};
+  const buscaIdolos = { idolos: idolos.length, buscas: 0, artigos: 0, noticias_novas: 0, erros: 0 };
+  const comBusca = registro.fontes.filter((f) => f.busca && f.situacao !== 'pausada');
+  for (const idolo of idolos) {
+    for (const f of comBusca) {
+      buscaIdolos.buscas++;
+      const r = await buscarTexto(urlBusca(f, idolo), { seguir: !f.feed_em_redirecionamento });
+      if (!r.ok) { buscaIdolos.erros++; continue; }
+      for (const item of lerRss(r.texto)) {
+        if (!artigoDoIdolo(item, idolo, new Date(agora))) continue;
+        buscaIdolos.artigos++;
+        if (registrarNoticia(noticias, idolo, item, f.nome)) buscaIdolos.noticias_novas++;
+        fatos.push(...fatosHeuristicos(item, base.shows, oficiais, f.id));
+        achadosDominios.push(...descobrirDominios(item, oficiais, dominio(f.url)).map((a) => ({ ...a, fonte: f.id })));
+        await lerComIa(item, f.id);
+      }
+      await new Promise((ok) => setTimeout(ok, Number(process.env.PAUSA_BUSCA_MS ?? 300))); // educado com os sites
+    }
+  }
+  if (idolos.length) log(`Busca por ídolo: ${idolos.length} ídolos, ${buscaIdolos.buscas} buscas, ${buscaIdolos.artigos} artigos, ${buscaIdolos.noticias_novas} notícias novas`);
+
   for (const f of registro.fontes) {
     if (f.situacao === 'pausada') continue;
     const e = f.estatisticas; e.execucoes++; e.ultima_execucao = agora;
     const antes = fatos.length;
     try {
       if (f.metodo === 'rss') {
-        const r = await buscarTexto(f.url);
+        const r = await buscarTexto(f.url, { seguir: !f.feed_em_redirecionamento });
         if (!r.ok) throw new Error(r.bloqueado ? 'site bloqueou o robô' : r.erro || `HTTP ${r.status}`);
         const itens = lerRss(r.texto);
         e.itens_lidos += itens.length;
@@ -100,15 +139,7 @@ export async function varrer({ agora = new Date().toISOString(), log = console.l
           e.relevantes++;
           fatos.push(...fatosHeuristicos(item, base.shows, oficiais, f.id));
           achadosDominios.push(...descobrirDominios(item, oficiais, dominio(f.url)).map((a) => ({ ...a, fonte: f.id })));
-          if (usarIa && !memoria.vistos[item.link] && artigosIa < maxIa) {
-            artigosIa++;
-            try {
-              const x = await extrairFatos(item, f.id);
-              fatos.push(...x.fatos);
-              if (x.cortado) avisos.push(`Texto cortado em 20 mil caracteres: ${item.link}`);
-              memoria.vistos[item.link] = agora.slice(0, 10);
-            } catch (erroIa) { avisos.push(`IA falhou em ${item.link}: ${erroIa.message}`); }
-          }
+          await lerComIa(item, f.id);
         }
       } else if (f.metodo === 'tabela_agregador') {
         let erros = 0;
@@ -173,12 +204,13 @@ export async function varrer({ agora = new Date().toISOString(), log = console.l
   base.shows.sort((a, b) => a.data.localeCompare(b.data));
   await gravar('shows.json', base);
   await gravar('fontes.json', registro);
+  await gravar('noticias.json', { explicacao: 'Notícias recentes de shows por artista, achadas na busca por ídolo. Só título, link e fonte: notícia nunca vira link de compra.', atualizado_em: agora.slice(0, 10), artistas: arrumarNoticias(noticias, new Date(agora)).artistas });
   await gravar('pendentes.json', { explicacao: 'Shows achados sem dados mínimos (cidade, UF ou data). Entram na base quando outra fonte completar.', pendentes: pendentes.slice(-300) });
   const vistos = Object.entries(memoria.vistos).sort((a, b) => b[1].localeCompare(a[1])).slice(0, 3000);
   await gravar('aprendizado.json', { ...memoria, vistos: Object.fromEntries(vistos) });
 
   const resumo = {
-    em: agora, ia: usarIa, artigos_lidos_com_ia: artigosIa,
+    em: agora, ia: usarIa, artigos_lidos_com_ia: artigosIa, busca_idolos: buscaIdolos,
     fatos: fatos.length, por_fonte: porFonte,
     novos: resultado.novos, atualizados: resultado.atualizados, cancelados: resultado.cancelados,
     alertas: resultado.alertas, links_oficiais: [...new Set([...resultado.links, ...buscados])],

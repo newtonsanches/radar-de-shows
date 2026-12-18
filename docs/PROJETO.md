@@ -55,3 +55,10 @@ Pedido do Newton em 17/12/2026. Construção por fases, conferindo cada uma ante
 - [x] O servidor recusa registrar pagamento sem autorização "concluir", sem teto, acima do teto ou com link fora do site oficial (testes).
 - [x] Servidor chama a rotina do agente na abertura (no máximo a cada 2 minutos).
 - [x] Publicação pelo GitHub Actions sem chave guardada (federação de identidade), só da main.
+
+## Melhorias de 18/12/2026 (pedido do Newton)
+- [x] Ídolos: sugestão de grafia enquanto digita (artistas do Radar + catálogo da Apple; MusicBrainz se cair); grava o nome escolhido.
+- [x] Região: estado → cidade (lista oficial do IBGE, 5.571 municípios) e abrangência por lugar: só a cidade, raio de 30 a 300 km ou estado inteiro. Perfis antigos migram sem perder nada.
+- [x] Varredura procura cada ídolo pelo nome nas fontes com busca; nova fonte Billboard Brasil (MPB/pop).
+- [x] "Ídolos sem show na base": notícias recentes da varredura e atalho de busca, sem virar link de compra.
+- [x] 44 testes automáticos.

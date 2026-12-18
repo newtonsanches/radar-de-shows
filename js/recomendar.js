@@ -55,6 +55,57 @@ export function temParceiro(perfil, parceiro) {
   });
 }
 
+// ---------- Região: cidades (com raio em km) e estados inteiros ----------
+// perfil.locais = [{ cidade: 'Campinas', uf: 'SP', raio: 100 }, { uf: 'MG', raio: 'estado' }]
+// raio 0 = só a cidade. Perfis antigos (cidades/cidadesUf/estados) viram locais sem perder nada.
+export const RAIOS = [0, 30, 50, 100, 200, 300];
+export function locaisDoPerfil(perfil = {}) {
+  if (Array.isArray(perfil.locais)) return perfil.locais;
+  const locais = (perfil.cidades || []).map((cidade, i) => ({ cidade, uf: (perfil.cidadesUf || [])[i] || null, raio: 0 }));
+  // No modelo antigo, a UF de cada cidade também contava como estado: mantém esse comportamento.
+  [...(perfil.estados || []), ...(perfil.cidadesUf || [])].filter(Boolean).forEach((uf) => { if (!locais.some((l) => l.raio === 'estado' && l.uf === uf)) locais.push({ uf, raio: 'estado' }); });
+  return locais;
+}
+
+// Distância em linha reta entre dois pontos (fórmula de haversine, raio médio da Terra 6371 km).
+export function distanciaKm(a, b) {
+  const rad = (g) => (g * Math.PI) / 180;
+  const dLat = rad(b[0] - a[0]); const dLon = rad(b[1] - a[1]);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLon / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+
+// geo: { coord(cidade, uf) -> [lat, lon] | null }, montado a partir de data/municipios.json (IBGE).
+export function criarGeo(municipios) {
+  const mapa = new Map();
+  for (const [uf, lista] of Object.entries(municipios?.ufs || {})) for (const m of lista) if (m.length >= 3) mapa.set(uf + '|' + normalizar(m[0]), [m[1], m[2]]);
+  return { coord: (cidade, uf) => mapa.get((uf || '') + '|' + normalizar(cidade)) || null, cidades: (uf) => (municipios?.ufs?.[uf] || []).map((m) => m[0]) };
+}
+
+// Melhor encaixe do show na região do usuário: cidade > raio > estado > estado vizinho.
+export function avaliarRegiao(show, perfil, geo = null) {
+  const locais = locaisDoPerfil(perfil);
+  if (!locais.length) return null;
+  const cidadeShow = normalizar(show.cidade);
+  const naCidade = locais.find((l) => l.cidade && normalizar(l.cidade) === cidadeShow && (!l.uf || !show.uf || l.uf === show.uf));
+  if (naCidade) return { pontos: 40, motivo: `Na sua cidade (${show.cidade})`, tipo: 'cidade' };
+  const pShow = geo && show.cidade ? geo.coord(show.cidade, show.uf) : null;
+  if (pShow) {
+    let melhor = null;
+    for (const l of locais) {
+      if (!l.cidade || !(Number(l.raio) > 0)) continue;
+      const pL = geo.coord(l.cidade, l.uf); if (!pL) continue;
+      const km = distanciaKm(pL, pShow);
+      if (km <= Number(l.raio) && (!melhor || km < melhor.km)) melhor = { km, l };
+    }
+    if (melhor) return { pontos: 35, motivo: `A ${Math.round(melhor.km)} km de ${melhor.l.cidade} (seu raio: ${melhor.l.raio} km)`, tipo: 'raio' };
+  }
+  const estados = locais.filter((l) => l.raio === 'estado').map((l) => l.uf);
+  if (estados.includes(show.uf)) return { pontos: 25, motivo: `No seu estado (${show.uf})`, tipo: 'estado' };
+  if (estados.some((uf) => (VIZINHOS[uf] || []).includes(show.uf))) return { pontos: 10, motivo: `Perto: estado vizinho (${show.uf})`, tipo: 'vizinho' };
+  return null;
+}
+
 // Próximo momento de venda relevante (aberta agora ou a próxima a abrir).
 export function proximaVenda(show, perfil = {}, agora = new Date()) {
   const vendas = (show.vendas || []).map((v) => ({ ...v, situacao: situacaoVenda(v, agora), meu: temParceiro(perfil, v.parceiro) }));
@@ -73,7 +124,7 @@ export function ehIdolo(show, perfil) {
   });
 }
 
-export function pontuar(show, perfil = {}, agora = new Date()) {
+export function pontuar(show, perfil = {}, agora = new Date(), geo = null) {
   let pontos = 0;
   const motivos = [];
 
@@ -83,12 +134,8 @@ export function pontuar(show, perfil = {}, agora = new Date()) {
   const estilos = (show.generos || []).filter((g) => (perfil.estilos || []).includes(g));
   if (estilos.length) { pontos += Math.min(40, 20 * estilos.length); motivos.push(`Estilo: ${estilos.join(', ')}`); }
 
-  const cidades = (perfil.cidades || []).map(normalizar);
-  const estados = new Set(perfil.estados || []);
-  (perfil.cidadesUf || []).forEach((uf) => estados.add(uf));
-  if (cidades.includes(normalizar(show.cidade))) { pontos += 40; motivos.push(`Na sua cidade (${show.cidade})`); }
-  else if (estados.has(show.uf)) { pontos += 25; motivos.push(`No seu estado (${show.uf})`); }
-  else if ([...estados].some((uf) => (VIZINHOS[uf] || []).includes(show.uf))) { pontos += 10; motivos.push(`Perto: estado vizinho (${show.uf})`); }
+  const regiao = avaliarRegiao(show, perfil, geo);
+  if (regiao) { pontos += regiao.pontos; motivos.push(regiao.motivo); }
 
   const prox = proximaVenda(show, perfil, agora);
   if (prox) {
@@ -103,10 +150,10 @@ export function pontuar(show, perfil = {}, agora = new Date()) {
   return { pontos, motivos, idolo: idolos.length > 0 };
 }
 
-export function recomendar(shows, perfil, agora = new Date()) {
+export function recomendar(shows, perfil, agora = new Date(), geo = null) {
   return shows
     .filter((s) => !showPassou(s, agora) && s.situacao !== 'cancelado')
-    .map((s) => ({ show: s, ...pontuar(s, perfil, agora) }))
+    .map((s) => ({ show: s, ...pontuar(s, perfil, agora, geo) }))
     .sort((a, b) => b.pontos - a.pontos || a.show.data.localeCompare(b.show.data));
 }
 

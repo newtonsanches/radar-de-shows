@@ -1,6 +1,6 @@
 // Service worker: funciona offline. Trocar VERSAO a cada publicação.
-const VERSAO = 'radar-de-shows-1.0.0';
-const ARQUIVOS = ['./', 'index.html', 'estilo.css', 'js/app.js', 'js/recomendar.js', 'js/agenda.js', 'js/analise.js', 'js/ia.js', 'js/nuvem.js', 'js/spotify.js', 'manifest.webmanifest', 'icones/icone.svg'];
+const VERSAO = 'radar-de-shows-1.1.0';
+const ARQUIVOS = ['./', 'index.html', 'estilo.css', 'js/app.js', 'js/recomendar.js', 'js/agenda.js', 'js/analise.js', 'js/ia.js', 'js/nuvem.js', 'js/spotify.js', 'js/sugestoes.js', 'data/municipios.json', 'manifest.webmanifest', 'icones/icone.svg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
@@ -12,8 +12,8 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   if (url.pathname.startsWith('/__/') || url.pathname.startsWith('/api/') || url.pathname.startsWith('/oauth/')) return;
-  // Lista de shows: rede primeiro (dados frescos), cache se offline.
-  if (url.pathname.endsWith('data/shows.json')) {
+  // Dados que mudam a cada varredura: rede primeiro (dados frescos), cache se offline.
+  if (/data\/(shows|noticias|relatorio-varredura|fontes)\.json$/.test(url.pathname)) {
     e.respondWith(fetch(e.request).then((r) => { const c = r.clone(); caches.open(VERSAO).then((k) => k.put(e.request, c)); return r; }).catch(() => caches.match(e.request)));
     return;
   }

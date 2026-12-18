@@ -56,17 +56,19 @@ export const CIDADE_UF = {
 };
 export const ufDaCidade = (cidade) => CIDADE_UF[normalizar(cidade)] || null;
 
-export async function buscarTexto(url, { timeoutMs = 25000 } = {}) {
+// seguir=false: lê o corpo da própria resposta 3xx (a Billboard Brasil manda o feed assim).
+export async function buscarTexto(url, { timeoutMs = 25000, seguir = true } = {}) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    const r = await fetch(url, { signal: ctrl.signal, redirect: 'follow', headers: {
+    const r = await fetch(url, { signal: ctrl.signal, redirect: seguir ? 'follow' : 'manual', headers: {
       'User-Agent': 'RadarDeShows/0.2 (+leitor de feeds; uso pessoal)',
       Accept: 'text/html,application/xhtml+xml,application/rss+xml,application/xml;q=0.9,*/*;q=0.8',
       'Accept-Language': 'pt-BR,pt;q=0.9'
     } });
     const texto = await r.text();
-    return { ok: r.ok, status: r.status, texto, bloqueado: r.status === 403 || r.status === 429 || /"response"\s*:\s*"block"/.test(texto.slice(0, 200)) };
+    const ok = r.ok || (!seguir && r.status >= 300 && r.status < 400 && /<rss\b|<feed\b/i.test(texto.slice(0, 2000)));
+    return { ok, status: r.status, texto, bloqueado: r.status === 403 || r.status === 429 || /"response"\s*:\s*"block"/.test(texto.slice(0, 200)) };
   } catch (e) {
     return { ok: false, status: 0, texto: '', erro: e.name === 'AbortError' ? 'tempo esgotado' : e.message, bloqueado: false };
   } finally { clearTimeout(t); }
