@@ -1,7 +1,7 @@
 {
  "execucoes": [
   {
-   "em": "2026-12-18T15:44:18.440Z",
+   "em": "2026-12-19T00:26:52.926Z",
    "ia": null,
    "artigos_lidos_com_ia": 0,
    "busca_idolos": {
@@ -33,6 +33,36 @@
    "avisos": [
     "Billboard Brasil: site bloqueou o robô"
    ]
+  },
+  {
+   "em": "2026-12-18T15:44:18.440Z",
+   "ia": null,
+   "artigos_lidos_com_ia": 0,
+   "busca_idolos": {
+    "idolos": 0,
+    "buscas": 0,
+    "artigos": 0,
+    "noticias_novas": 0,
+    "erros": 0
+   },
+   "fatos": 85,
+   "por_fonte": {
+    "igormiranda": 0,
+    "tenhomaisdiscos": 0,
+    "moodgate": 0,
+    "tododiaumrock": 0,
+    "lazcult": 0,
+    "sonoridade": 0,
+    "prevenda2027": 85,
+    "billboardbr": 0
+   },
+   "novos": [],
+   "atualizados": [],
+   "cancelados": [],
+   "alertas": [],
+   "links_oficiais": [],
+   "pendentes_novos": 0,
+   "aprendizado": []
   },
   {
    "em": "2026-12-18T00:30:42.939Z",
@@ -117,7 +147,7 @@
   }
  ],
  "ultima": {
-  "em": "2026-12-18T15:44:18.440Z",
+  "em": "2026-12-19T00:26:52.926Z",
   "ia": null,
   "artigos_lidos_com_ia": 0,
   "busca_idolos": {
