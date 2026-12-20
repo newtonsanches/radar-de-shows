@@ -156,13 +156,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 6,
-    "itens_lidos": 60,
-    "relevantes": 10,
+    "execucoes": 7,
+    "itens_lidos": 70,
+    "relevantes": 11,
     "fatos": 12,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-19T23:51:27.100Z",
+    "ultima_execucao": "2026-12-20T15:14:07.461Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -177,13 +177,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 6,
-    "itens_lidos": 60,
+    "execucoes": 7,
+    "itens_lidos": 70,
     "relevantes": 4,
     "fatos": 0,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-19T23:51:27.100Z",
+    "ultima_execucao": "2026-12-20T15:14:07.461Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -199,13 +199,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 6,
-    "itens_lidos": 60,
-    "relevantes": 31,
+    "execucoes": 7,
+    "itens_lidos": 70,
+    "relevantes": 35,
     "fatos": 4,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-19T23:51:27.100Z",
+    "ultima_execucao": "2026-12-20T15:14:07.461Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -220,14 +220,14 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 6,
+    "execucoes": 7,
     "itens_lidos": 50,
     "relevantes": 34,
     "fatos": 2,
     "confirmados": 0,
-    "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-19T23:51:27.100Z",
-    "ultimo_erro": null,
+    "erros_seguidos": 1,
+    "ultima_execucao": "2026-12-20T15:14:07.461Z",
+    "ultimo_erro": "fetch failed",
     "conflitos": 0
    },
    "confianca": 0.5,
@@ -242,14 +242,14 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 6,
+    "execucoes": 7,
     "itens_lidos": 60,
     "relevantes": 16,
     "fatos": 0,
     "confirmados": 0,
-    "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-19T23:51:27.100Z",
-    "ultimo_erro": null,
+    "erros_seguidos": 1,
+    "ultima_execucao": "2026-12-20T15:14:07.461Z",
+    "ultimo_erro": "fetch failed",
     "conflitos": 0
    },
    "confianca": 0.5,
@@ -264,14 +264,14 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 6,
+    "execucoes": 7,
     "itens_lidos": 50,
     "relevantes": 33,
     "fatos": 0,
     "confirmados": 0,
-    "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-19T23:51:27.100Z",
-    "ultimo_erro": null,
+    "erros_seguidos": 1,
+    "ultima_execucao": "2026-12-20T15:14:07.461Z",
+    "ultimo_erro": "fetch failed",
     "conflitos": 0
    },
    "confianca": 0.5,
@@ -301,13 +301,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 6,
-    "itens_lidos": 510,
-    "relevantes": 510,
-    "fatos": 510,
+    "execucoes": 7,
+    "itens_lidos": 595,
+    "relevantes": 595,
+    "fatos": 595,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-19T23:51:27.100Z",
+    "ultima_execucao": "2026-12-20T15:14:07.461Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -321,19 +321,20 @@
    "url": "https://billboard.com.br/feed/",
    "busca": true,
    "feed_em_redirecionamento": true,
-   "situacao": "em_teste",
+   "situacao": "pausada",
    "origem": "cadastrada em 2026-12-18: cobre MPB, pop e sertanejo (as fontes iniciais eram quase só rock)",
    "estatisticas": {
-    "execucoes": 4,
+    "execucoes": 5,
     "itens_lidos": 0,
     "relevantes": 0,
     "fatos": 0,
     "confirmados": 0,
-    "erros_seguidos": 4,
-    "ultima_execucao": "2026-12-19T23:51:27.100Z",
+    "erros_seguidos": 5,
+    "ultima_execucao": "2026-12-20T15:14:07.461Z",
     "ultimo_erro": "site bloqueou o robô"
    },
-   "confianca": 0.5
+   "confianca": 0.5,
+   "motivo_pausa": "5 erros seguidos (site bloqueou o robô)"
   }
  ],
  "candidatas": [
@@ -379,7 +380,7 @@
   {
    "dominio": "buyticketbrasil.com",
    "tipo": "ticketeira",
-   "mencoes": 16,
+   "mencoes": 18,
    "citado_por": [
     "moodgate"
    ],
@@ -405,7 +406,7 @@
   {
    "dominio": "setlist.fm",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "igormiranda"
    ],
