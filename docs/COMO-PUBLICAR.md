@@ -28,6 +28,7 @@ Endereço: https://codex-radar-de-shows.web.app (mesmo projeto Google do Cofre e
 ### 2. Dizer ao GitHub quem é o dono
 Abra https://github.com/newtonsanches/radar-de-shows/settings/variables/actions/new
 - Name: `DONO_EMAIL` · Value: o seu e-mail do Google (o mesmo do login). Toque em **Add variable**.
+- Situação: variável criada pelo Newton em 20/12/2026.
 
 ### 3. Publicar
 Abra https://github.com/newtonsanches/radar-de-shows/actions/workflows/publicar.yml e toque em **Run workflow**.
