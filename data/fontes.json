@@ -156,13 +156,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 7,
-    "itens_lidos": 70,
-    "relevantes": 11,
+    "execucoes": 8,
+    "itens_lidos": 80,
+    "relevantes": 12,
     "fatos": 12,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-20T15:14:07.461Z",
+    "ultima_execucao": "2026-12-20T18:39:08.999Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -177,13 +177,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 7,
-    "itens_lidos": 70,
+    "execucoes": 8,
+    "itens_lidos": 80,
     "relevantes": 4,
     "fatos": 0,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-20T15:14:07.461Z",
+    "ultima_execucao": "2026-12-20T18:39:08.999Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -199,17 +199,17 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 7,
-    "itens_lidos": 70,
-    "relevantes": 35,
-    "fatos": 4,
-    "confirmados": 0,
+    "execucoes": 8,
+    "itens_lidos": 80,
+    "relevantes": 40,
+    "fatos": 10,
+    "confirmados": 1,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-20T15:14:07.461Z",
+    "ultima_execucao": "2026-12-20T18:39:08.999Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
-   "confianca": 0.5
+   "confianca": 0.67
   },
   {
    "id": "tododiaumrock",
@@ -220,14 +220,14 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 7,
-    "itens_lidos": 50,
-    "relevantes": 34,
-    "fatos": 2,
+    "execucoes": 8,
+    "itens_lidos": 60,
+    "relevantes": 40,
+    "fatos": 8,
     "confirmados": 0,
-    "erros_seguidos": 1,
-    "ultima_execucao": "2026-12-20T15:14:07.461Z",
-    "ultimo_erro": "fetch failed",
+    "erros_seguidos": 0,
+    "ultima_execucao": "2026-12-20T18:39:08.999Z",
+    "ultimo_erro": null,
     "conflitos": 0
    },
    "confianca": 0.5,
@@ -242,14 +242,14 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 7,
-    "itens_lidos": 60,
-    "relevantes": 16,
-    "fatos": 0,
+    "execucoes": 8,
+    "itens_lidos": 72,
+    "relevantes": 19,
+    "fatos": 2,
     "confirmados": 0,
-    "erros_seguidos": 1,
-    "ultima_execucao": "2026-12-20T15:14:07.461Z",
-    "ultimo_erro": "fetch failed",
+    "erros_seguidos": 0,
+    "ultima_execucao": "2026-12-20T18:39:08.999Z",
+    "ultimo_erro": null,
     "conflitos": 0
    },
    "confianca": 0.5,
@@ -264,14 +264,14 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 7,
-    "itens_lidos": 50,
-    "relevantes": 33,
-    "fatos": 0,
+    "execucoes": 8,
+    "itens_lidos": 60,
+    "relevantes": 39,
+    "fatos": 1,
     "confirmados": 0,
-    "erros_seguidos": 1,
-    "ultima_execucao": "2026-12-20T15:14:07.461Z",
-    "ultimo_erro": "fetch failed",
+    "erros_seguidos": 0,
+    "ultima_execucao": "2026-12-20T18:39:08.999Z",
+    "ultimo_erro": null,
     "conflitos": 0
    },
    "confianca": 0.5,
@@ -301,13 +301,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 7,
-    "itens_lidos": 595,
-    "relevantes": 595,
-    "fatos": 595,
+    "execucoes": 8,
+    "itens_lidos": 680,
+    "relevantes": 680,
+    "fatos": 680,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-20T15:14:07.461Z",
+    "ultima_execucao": "2026-12-20T18:39:08.999Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -380,7 +380,7 @@
   {
    "dominio": "buyticketbrasil.com",
    "tipo": "ticketeira",
-   "mencoes": 18,
+   "mencoes": 19,
    "citado_por": [
     "moodgate"
    ],
@@ -406,7 +406,7 @@
   {
    "dominio": "setlist.fm",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],

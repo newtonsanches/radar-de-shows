@@ -1,4 +1,45 @@
 {
  "explicacao": "Shows achados sem dados mínimos (cidade, UF ou data). Entram na base quando outra fonte completar.",
- "pendentes": []
+ "pendentes": [
+  {
+   "chave": "four-tet|?|sao-paulo",
+   "tipo": "show",
+   "artista": "Four Tet",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": null,
+   "data": null,
+   "data_fim": null,
+   "generos": [
+    "Eletrônica"
+   ],
+   "ticketeira": null,
+   "url_oficial": null,
+   "situacao": "em-breve",
+   "trecho": "Lollapalooza Brasil 2027 anuncia shows de Four Tet e TOMORA em SP",
+   "vendas": [],
+   "fonte": "lazcult",
+   "fonte_url": "https://lazcult.com.br/2026/12/16/lollapalooza-brasil-2027-four-tet-tomora-sideshow/",
+   "em": "2026-12-20T18:39:08.999Z"
+  },
+  {
+   "chave": "tomora|?|sao-paulo",
+   "tipo": "show",
+   "artista": "TOMORA",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Terra",
+   "data": null,
+   "data_fim": null,
+   "generos": [],
+   "ticketeira": null,
+   "url_oficial": null,
+   "situacao": "em-breve",
+   "trecho": "Projeto musical de AURORA e Tom Rowlands, do The Chemical Brothers, fará sua estreia no Brasil em apresentação no Terra",
+   "vendas": [],
+   "fonte": "lazcult",
+   "fonte_url": "https://lazcult.com.br/2026/12/16/lollapalooza-brasil-2027-four-tet-tomora-sideshow/",
+   "em": "2026-12-20T18:39:08.999Z"
+  }
+ ]
 }

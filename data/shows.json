@@ -46,6 +46,36 @@
  },
  "shows": [
   {
+   "id": "carol-biazin-sao-paulo-2026-12-20",
+   "artista": "Carol Biazin",
+   "generos": [
+    "Pop"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Espaço Unimed",
+   "data": "2026-12-20",
+   "situacao": "esgotado",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "moodgate"
+   ],
+   "referencias": [
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/18/carol-biazin-setlist-espaco-unimed/?utm_source=rss&utm_medium=rss&utm_campaign=carol-biazin-setlist-espaco-unimed",
+     "em": "2026-12-20T18:39:08.999Z"
+    }
+   ],
+   "descoberto_em": "2026-12-20T18:39:08.999Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
    "id": "dominguinho-floripa-2027-01-09",
    "artista": "Dominguinho (João Gomes, Mestrinho e Jota.pê)",
    "generos": [
@@ -173,31 +203,81 @@
   {
    "id": "system-of-a-down-rio-de-janeiro-2027-01-15",
    "artista": "System of a Down",
-   "generos": [],
+   "generos": [
+    "Rock",
+    "Metal"
+   ],
    "cidade": "Rio de Janeiro",
    "uf": "RJ",
    "local": "Estádio do Maracanã",
    "data": "2027-01-15",
    "situacao": "a-venda",
-   "ticketeira": null,
+   "ticketeira": "Eventim",
    "url_compra": null,
    "url_compra_tipo": null,
    "url_compra_origem": null,
    "vendas": [],
    "vendas_texto": "Pré-venda terça 18/08/2026 10h — encerrada",
    "fontes": [
-    "prevenda2027"
+    "prevenda2027",
+    "moodgate"
    ],
    "referencias": [
     {
      "fonte": "prevenda2027",
      "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
      "em": "2026-12-17T19:05:45.456Z"
+    },
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/20/faith-no-more-volta-aos-palcos-maracana/?utm_source=rss&utm_medium=rss&utm_campaign=faith-no-more-volta-aos-palcos-maracana",
+     "em": "2026-12-20T18:39:08.999Z"
     }
    ],
    "descoberto_em": "2026-12-17T19:05:45.456Z",
    "automatico": true,
-   "confianca": "agregador"
+   "confianca": "confirmado",
+   "historico": [
+    {
+     "em": "2026-12-20T18:39:08.999Z",
+     "campo": "ticketeira",
+     "de": null,
+     "para": "Eventim",
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/20/faith-no-more-volta-aos-palcos-maracana/?utm_source=rss&utm_medium=rss&utm_campaign=faith-no-more-volta-aos-palcos-maracana"
+    }
+   ]
+  },
+  {
+   "id": "faith-no-more-rio-de-janeiro-2027-01-15",
+   "artista": "Faith No More",
+   "generos": [
+    "Rock",
+    "Metal"
+   ],
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "local": "Maracanã",
+   "data": "2027-01-15",
+   "situacao": "a-confirmar",
+   "ticketeira": "Eventim",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "moodgate"
+   ],
+   "referencias": [
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/20/faith-no-more-volta-aos-palcos-maracana/?utm_source=rss&utm_medium=rss&utm_campaign=faith-no-more-volta-aos-palcos-maracana",
+     "em": "2026-12-20T18:39:08.999Z"
+    }
+   ],
+   "descoberto_em": "2026-12-20T18:39:08.999Z",
+   "automatico": true,
+   "confianca": "imprensa"
   },
   {
    "id": "anitta-bh-2027-01-16",
@@ -919,6 +999,43 @@
    "confianca": "agregador"
   },
   {
+   "id": "marina-sena-rio-de-janeiro-2027-02-13",
+   "artista": "Marina Sena",
+   "generos": [
+    "Pop",
+    "MPB"
+   ],
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "local": "Museu de Arte Moderna do Rio de Janeiro (MAM)",
+   "data": "2027-02-13",
+   "situacao": "em-breve",
+   "ticketeira": "Ingresse",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [
+    {
+     "tipo": "geral",
+     "parceiro": null,
+     "publico": null
+    }
+   ],
+   "fontes": [
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/marina-sena-anuncia-marinada-sua-festa-de-verao-em-sao-paulo-e-no-rio-de-janeiro/shows/",
+     "em": "2026-12-20T18:39:08.999Z"
+    }
+   ],
+   "descoberto_em": "2026-12-20T18:39:08.999Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
    "id": "jack-johnson-rj-2027-02-16",
    "artista": "Jack Johnson",
    "generos": [
@@ -1276,6 +1393,43 @@
    "confianca": "agregador"
   },
   {
+   "id": "marina-sena-sao-paulo-2027-02-27",
+   "artista": "Marina Sena",
+   "generos": [
+    "Pop",
+    "MPB"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Parque Villa-Lobos (Mirante)",
+   "data": "2027-02-27",
+   "situacao": "em-breve",
+   "ticketeira": "Ingresse",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [
+    {
+     "tipo": "geral",
+     "parceiro": null,
+     "publico": null
+    }
+   ],
+   "fontes": [
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/marina-sena-anuncia-marinada-sua-festa-de-verao-em-sao-paulo-e-no-rio-de-janeiro/shows/",
+     "em": "2026-12-20T18:39:08.999Z"
+    }
+   ],
+   "descoberto_em": "2026-12-20T18:39:08.999Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
    "id": "placebo-porto-alegre-2027-02-28",
    "artista": "Placebo",
    "generos": [
@@ -1511,6 +1665,43 @@
     }
    ],
    "confianca": "agregador"
+  },
+  {
+   "id": "festival-polifonia-rio-de-janeiro-2027-03-14",
+   "artista": "Festival Polifonia",
+   "generos": [
+    "Festival",
+    "Rock"
+   ],
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "local": "Qualistage",
+   "data": "2027-03-14",
+   "situacao": "a-venda",
+   "ticketeira": "Sympla",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [
+    {
+     "tipo": "geral",
+     "parceiro": null,
+     "publico": null
+    }
+   ],
+   "fontes": [
+    "moodgate"
+   ],
+   "referencias": [
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/18/festival-polifonia-2027-reune-fresno-rodox-braza-e-dead-fish-no-rio/?utm_source=rss&utm_medium=rss&utm_campaign=festival-polifonia-2027-reune-fresno-rodox-braza-e-dead-fish-no-rio",
+     "em": "2026-12-20T18:39:08.999Z"
+    }
+   ],
+   "descoberto_em": "2026-12-20T18:39:08.999Z",
+   "automatico": true,
+   "confianca": "imprensa"
   },
   {
    "id": "lollapalooza-2027",
@@ -1866,6 +2057,103 @@
    "confianca": "agregador"
   },
   {
+   "id": "pain-of-salvation-sao-paulo-2027-04-22",
+   "artista": "Pain of Salvation",
+   "generos": [
+    "Metal"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Audio",
+   "data": "2027-04-22",
+   "situacao": "em-breve",
+   "ticketeira": "Clube do Ingresso",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/pain-of-salvation-e-soen-anunciam-show-conjunto-em-sao-paulo/shows/",
+     "em": "2026-12-20T18:39:08.999Z"
+    }
+   ],
+   "descoberto_em": "2026-12-20T18:39:08.999Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
+   "id": "soen-sao-paulo-2027-04-22",
+   "artista": "Soen",
+   "generos": [
+    "Metal"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Audio",
+   "data": "2027-04-22",
+   "situacao": "em-breve",
+   "ticketeira": "Clube do Ingresso",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/pain-of-salvation-e-soen-anunciam-show-conjunto-em-sao-paulo/shows/",
+     "em": "2026-12-20T18:39:08.999Z"
+    }
+   ],
+   "descoberto_em": "2026-12-20T18:39:08.999Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
+   "id": "revisiting-creedence-sao-paulo-2027-04-22",
+   "artista": "Revisiting Creedence",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Espaço Unimed",
+   "data": "2027-04-22",
+   "situacao": "em-breve",
+   "ticketeira": "Ticket360",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [
+    {
+     "tipo": "geral",
+     "parceiro": null,
+     "publico": null,
+     "inicio": "2026-12-20T19:00:00-03:00"
+    }
+   ],
+   "fontes": [
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/revisiting-creedence-anuncia-show-em-sao-paulo-para-abril-de-2027/shows/",
+     "em": "2026-12-20T18:39:08.999Z"
+    }
+   ],
+   "descoberto_em": "2026-12-20T18:39:08.999Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
    "id": "criolo-curitiba-2027-04-23",
    "artista": "Criolo",
    "generos": [
@@ -2209,6 +2497,51 @@
     }
    ],
    "descoberto_em": "2026-12-18",
+   "confianca": "imprensa"
+  },
+  {
+   "id": "c6-fest-sao-paulo-2027-05-20",
+   "artista": "C6 Fest",
+   "generos": [
+    "Festival"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Parque Ibirapuera",
+   "data": "2027-05-20",
+   "data_fim": "2027-05-23",
+   "situacao": "pre-venda",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "C6 Bank",
+     "publico": "Clientes do C6 Bank",
+     "desconto_pct": 20,
+     "desconto_regra": "20% de desconto nos ingressos mediante pagamento com o cartão de crédito do C6 Bank"
+    },
+    {
+     "tipo": "geral",
+     "parceiro": null,
+     "publico": "Público geral",
+     "inicio": "2026-12-20T12:00:00-03:00"
+    }
+   ],
+   "fontes": [
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/c6-fest-2027-anuncia-alabama-shakes-justice-caroline-polachek-big-thief-e-mais-atracoes/shows/",
+     "em": "2026-12-20T18:39:08.999Z"
+    }
+   ],
+   "descoberto_em": "2026-12-20T18:39:08.999Z",
+   "automatico": true,
    "confianca": "imprensa"
   },
   {
@@ -2602,6 +2935,98 @@
     }
    ],
    "confianca": "agregador"
+  },
+  {
+   "id": "omnium-gatherum-sao-paulo-2027-09-26",
+   "artista": "Omnium Gatherum",
+   "generos": [
+    "Metal"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Manifesto",
+   "data": "2027-09-26",
+   "situacao": "a-confirmar",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "sonoridade"
+   ],
+   "referencias": [
+    {
+     "fonte": "sonoridade",
+     "url": "https://sonoridadeunderground.com.br/2026/12/18/omnium-gatherum-nome-historico-do-death-metal-melodico-finlandes-estreia-no-brasil-em-2027/?utm_source=rss&utm_medium=rss&utm_campaign=omnium-gatherum-nome-historico-do-death-metal-melodico-finlandes-estreia-no-brasil-em-2027",
+     "em": "2026-12-20T18:39:08.999Z"
+    }
+   ],
+   "descoberto_em": "2026-12-20T18:39:08.999Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
+   "id": "faith-no-more-sao-paulo-2027-10-29",
+   "artista": "Faith No More",
+   "generos": [
+    "Rock",
+    "Metal"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Nubank Parque",
+   "data": "2027-10-29",
+   "situacao": "a-confirmar",
+   "ticketeira": "Eventim",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "moodgate"
+   ],
+   "referencias": [
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/20/faith-no-more-volta-aos-palcos-maracana/?utm_source=rss&utm_medium=rss&utm_campaign=faith-no-more-volta-aos-palcos-maracana",
+     "em": "2026-12-20T18:39:08.999Z"
+    }
+   ],
+   "descoberto_em": "2026-12-20T18:39:08.999Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
+   "id": "faith-no-more-curitiba-2027-10-31",
+   "artista": "Faith No More",
+   "generos": [
+    "Rock",
+    "Metal"
+   ],
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "local": "Arena da Baixada",
+   "data": "2027-10-31",
+   "situacao": "a-confirmar",
+   "ticketeira": "Eventim",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "moodgate"
+   ],
+   "referencias": [
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/20/faith-no-more-volta-aos-palcos-maracana/?utm_source=rss&utm_medium=rss&utm_campaign=faith-no-more-volta-aos-palcos-maracana",
+     "em": "2026-12-20T18:39:08.999Z"
+    }
+   ],
+   "descoberto_em": "2026-12-20T18:39:08.999Z",
+   "automatico": true,
+   "confianca": "imprensa"
   },
   {
    "artista": "Alanis Morissette",

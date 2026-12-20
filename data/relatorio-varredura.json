@@ -1,6 +1,54 @@
 {
  "execucoes": [
   {
+   "em": "2026-12-20T18:39:08.999Z",
+   "ia": "gemini",
+   "artigos_lidos_com_ia": 20,
+   "busca_idolos": {
+    "idolos": 0,
+    "buscas": 0,
+    "artigos": 0,
+    "noticias_novas": 0,
+    "erros": 0
+   },
+   "fatos": 100,
+   "por_fonte": {
+    "igormiranda": 0,
+    "tenhomaisdiscos": 0,
+    "moodgate": 6,
+    "tododiaumrock": 6,
+    "lazcult": 2,
+    "sonoridade": 1,
+    "prevenda2027": 85
+   },
+   "novos": [
+    "faith-no-more-rio-de-janeiro-2027-01-15",
+    "faith-no-more-sao-paulo-2027-10-29",
+    "faith-no-more-curitiba-2027-10-31",
+    "festival-polifonia-rio-de-janeiro-2027-03-14",
+    "carol-biazin-sao-paulo-2026-12-20",
+    "marina-sena-rio-de-janeiro-2027-02-13",
+    "marina-sena-sao-paulo-2027-02-27",
+    "c6-fest-sao-paulo-2027-05-20",
+    "pain-of-salvation-sao-paulo-2027-04-22",
+    "soen-sao-paulo-2027-04-22",
+    "revisiting-creedence-sao-paulo-2027-04-22",
+    "omnium-gatherum-sao-paulo-2027-09-26"
+   ],
+   "atualizados": [
+    "system-of-a-down-rio-de-janeiro-2027-01-15"
+   ],
+   "cancelados": [],
+   "alertas": [],
+   "links_oficiais": [],
+   "conflitos": [],
+   "pendentes_novos": 2,
+   "aprendizado": [],
+   "avisos": [
+    "Texto cortado em 20 mil caracteres: https://tododiaumrock.com.br/dos-grandes-retornos-as-ultimas-despedidas-o-que-marcou-o-rock-em-2026/shows/"
+   ]
+  },
+  {
    "em": "2026-12-20T15:14:07.461Z",
    "ia": null,
    "artigos_lidos_com_ia": 0,
@@ -27,16 +75,9 @@
    "cancelados": [],
    "alertas": [],
    "links_oficiais": [],
-   "conflitos": [],
    "pendentes_novos": 0,
    "aprendizado": [
     "Fonte pausada: Billboard Brasil (5 erros seguidos (site bloqueou o robô))"
-   ],
-   "avisos": [
-    "Todo Dia Um Rock: fetch failed",
-    "LazCult: fetch failed",
-    "Sonoridade Underground: fetch failed",
-    "Billboard Brasil: site bloqueou o robô"
    ]
   },
   {
@@ -242,9 +283,9 @@
   }
  ],
  "ultima": {
-  "em": "2026-12-20T15:14:07.461Z",
-  "ia": null,
-  "artigos_lidos_com_ia": 0,
+  "em": "2026-12-20T18:39:08.999Z",
+  "ia": "gemini",
+  "artigos_lidos_com_ia": 20,
   "busca_idolos": {
    "idolos": 0,
    "buscas": 0,
@@ -252,32 +293,41 @@
    "noticias_novas": 0,
    "erros": 0
   },
-  "fatos": 85,
+  "fatos": 100,
   "por_fonte": {
    "igormiranda": 0,
    "tenhomaisdiscos": 0,
-   "moodgate": 0,
-   "tododiaumrock": 0,
-   "lazcult": 0,
-   "sonoridade": 0,
-   "prevenda2027": 85,
-   "billboardbr": 0
+   "moodgate": 6,
+   "tododiaumrock": 6,
+   "lazcult": 2,
+   "sonoridade": 1,
+   "prevenda2027": 85
   },
-  "novos": [],
-  "atualizados": [],
+  "novos": [
+   "faith-no-more-rio-de-janeiro-2027-01-15",
+   "faith-no-more-sao-paulo-2027-10-29",
+   "faith-no-more-curitiba-2027-10-31",
+   "festival-polifonia-rio-de-janeiro-2027-03-14",
+   "carol-biazin-sao-paulo-2026-12-20",
+   "marina-sena-rio-de-janeiro-2027-02-13",
+   "marina-sena-sao-paulo-2027-02-27",
+   "c6-fest-sao-paulo-2027-05-20",
+   "pain-of-salvation-sao-paulo-2027-04-22",
+   "soen-sao-paulo-2027-04-22",
+   "revisiting-creedence-sao-paulo-2027-04-22",
+   "omnium-gatherum-sao-paulo-2027-09-26"
+  ],
+  "atualizados": [
+   "system-of-a-down-rio-de-janeiro-2027-01-15"
+  ],
   "cancelados": [],
   "alertas": [],
   "links_oficiais": [],
   "conflitos": [],
-  "pendentes_novos": 0,
-  "aprendizado": [
-   "Fonte pausada: Billboard Brasil (5 erros seguidos (site bloqueou o robô))"
-  ],
+  "pendentes_novos": 2,
+  "aprendizado": [],
   "avisos": [
-   "Todo Dia Um Rock: fetch failed",
-   "LazCult: fetch failed",
-   "Sonoridade Underground: fetch failed",
-   "Billboard Brasil: site bloqueou o robô"
+   "Texto cortado em 20 mil caracteres: https://tododiaumrock.com.br/dos-grandes-retornos-as-ultimas-despedidas-o-que-marcou-o-rock-em-2026/shows/"
   ]
  }
 }
