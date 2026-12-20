@@ -45,7 +45,7 @@ gcloud iam workload-identity-pools describe github --location=global >/dev/null 
   gcloud iam workload-identity-pools create github --location=global --display-name="GitHub" --quiet
 gcloud iam workload-identity-pools providers describe radar-de-shows --location=global --workload-identity-pool=github >/dev/null 2>&1 || \
   gcloud iam workload-identity-pools providers create-oidc radar-de-shows --location=global --workload-identity-pool=github \
-    --display-name="GitHub newtonsanches/radar-de-shows" --issuer-uri="https://token.actions.githubusercontent.com" \
+    --display-name="GitHub radar-de-shows" --issuer-uri="https://token.actions.githubusercontent.com" \
     --attribute-mapping="google.subject=assertion.sub,attribute.repository=assertion.repository,attribute.ref=assertion.ref" \
     --attribute-condition="assertion.repository=='$REPO' && assertion.ref=='refs/heads/main'" --quiet
 tenta gcloud iam service-accounts add-iam-policy-binding "$DEPLOY" --role=roles/iam.workloadIdentityUser \
