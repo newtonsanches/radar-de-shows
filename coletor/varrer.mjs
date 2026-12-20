@@ -2,6 +2,8 @@
 // Uso: node coletor/varrer.mjs   (com ANTHROPIC_API_KEY, lê notícias com IA; sem a chave, só o modo básico)
 // Variáveis opcionais: MAX_ARTIGOS_IA (padrão 20), MAX_BUSCAS_LINK (padrão 5), RADAR_MODELO.
 import { readFile, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { buscarTexto, dominio, dominioNaLista } from './util.mjs';
 import { lerRss, artigoRelevante, fatosHeuristicos, lerTabelaAgregador, descobrirDominios, feedDaPagina } from './leitores.mjs';
 import { fundir } from './fundir.mjs';
@@ -101,9 +103,8 @@ export async function varrer({ agora = new Date().toISOString(), log = console.l
   // 1º) Busca pelo nome de cada ídolo nas fontes com busca (antes do feed do dia, para a IA ler primeiro o que mais importa).
   let arquivoIdolos = '';
   if (process.env.RADAR_IDOLOS_ARQUIVO) { try { arquivoIdolos = await readFile(process.env.RADAR_IDOLOS_ARQUIVO, 'utf8'); } catch { avisos.push('Arquivo de ídolos da nuvem não encontrado'); } }
-  const idolos = lerIdolos([process.env.RADAR_IDOLOS || '', arquivoIdolos].join('\n'));
-  const noticias = await ler('noticias.json', { artistas: {} });
-  noticias.artistas ||= {};
+  const idolos = lerIdolos(arquivoIdolos); // só os ídolos cadastrados no app (lidos do banco na hora)
+  const noticias = { artistas: {} }; // privado: nunca vai para data/
   const buscaIdolos = { idolos: idolos.length, buscas: 0, artigos: 0, noticias_novas: 0, erros: 0 };
   const comBusca = registro.fontes.filter((f) => f.busca && f.situacao !== 'pausada');
   for (const idolo of idolos) {
@@ -204,7 +205,9 @@ export async function varrer({ agora = new Date().toISOString(), log = console.l
   base.shows.sort((a, b) => a.data.localeCompare(b.data));
   await gravar('shows.json', base);
   await gravar('fontes.json', registro);
-  await gravar('noticias.json', { explicacao: 'Notícias recentes de shows por artista, achadas na busca por ídolo. Só título, link e fonte: notícia nunca vira link de compra.', atualizado_em: agora.slice(0, 10), artistas: arrumarNoticias(noticias, new Date(agora)).artistas });
+  // Notícias por ídolo: arquivo temporário, fora do repositório; coletor/enviar-noticias.mjs leva ao banco.
+  const arquivoNoticias = process.env.RADAR_NOTICIAS_ARQUIVO || join(tmpdir(), 'radar-noticias.json');
+  await writeFile(arquivoNoticias, JSON.stringify({ em: agora, artistas: Object.values(arrumarNoticias(noticias, new Date(agora)).artistas) }));
   await gravar('pendentes.json', { explicacao: 'Shows achados sem dados mínimos (cidade, UF ou data). Entram na base quando outra fonte completar.', pendentes: pendentes.slice(-300) });
   const vistos = Object.entries(memoria.vistos).sort((a, b) => b[1].localeCompare(a[1])).slice(0, 3000);
   await gravar('aprendizado.json', { ...memoria, vistos: Object.fromEntries(vistos) });

@@ -155,6 +155,11 @@ test('HTTP: MCP exige token; só o dono autoriza o conector; ferramentas e API r
 
     r = await fetch(url + '/api/config');
     assert.equal((await r.json()).vapid, 'CHAVE-PUBLICA');
+    for (const [tok, esperado] of [['tok-dono', true], ['tok-outro', false]]) {
+      const e = await fetch(url + '/api/eu', { method: 'POST', headers: { authorization: 'Bearer ' + tok } });
+      assert.equal(e.status, 200); assert.equal((await e.json()).dono, esperado);
+    }
+    assert.equal((await fetch(url + '/api/eu', { method: 'POST' })).status, 403);
     r = await fetch(url + '/api/agente', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer tok-outro' }, body: '{}' });
     assert.equal(r.status, 403);
     r = await fetch(url + '/api/agente', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer tok-dono' }, body: '{}' });

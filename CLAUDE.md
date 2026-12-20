@@ -12,7 +12,8 @@ Limites fixos (não mudar sem o Newton pedir):
 9. Link de compra (`url_compra`) só de domínio oficial (lista em `data/fontes.json`). Agregador e imprensa nunca viram link de compra.
 10. Chave de IA (Gemini, Claude, ChatGPT) do app fica só no aparelho de quem cadastrou (pedido do Newton em 17/12/2026). Nunca vai para o repositório, para a cópia de segurança ou para sincronização. Na varredura, chave só como segredo do GitHub.
 11. Instruções do agente de análise ficam no app (`js/ia.js`) e valem para qualquer IA. O que a IA disser é opinião: nunca substitui preço, data ou link oficial.
+12. O app é público (amigos usam), mas o **agente de compra é só do Newton** (conta `DONO_EMAIL`, pedido de 20/12/2026). Para os outros, o app não mostra nem aceita pedido de compra. Notícias por ídolo ficam no banco, nunca no repositório.
 
-Estrutura: `index.html`, `autorizar.html`, `estilo.css`, `js/` (app, recomendar, agenda, analise, ia, nuvem, spotify), `coletor/` (varredura), `data/` (shows, fontes, aprendizado, relatório), `servidor/` (Cloud Functions: conector MCP, avisos, agente), `firestore.rules` + `testes-regras/`, `infra/`, `testes/`, `docs/` (inclui ROTINA_COMPRA).
+Estrutura: `index.html`, `autorizar.html`, `estilo.css`, `js/` (app, recomendar, agenda, analise, ia, nuvem, spotify), `coletor/` (varredura), `data/` (shows, fontes, aprendizado, relatório; notícias por ídolo ficam no banco), `servidor/` (Cloud Functions: conector MCP, avisos, agente), `firestore.rules` + `testes-regras/`, `infra/`, `testes/`, `docs/` (inclui ROTINA_COMPRA).
 O publicado na `main` vai para o ar (Pages e, com DONO_EMAIL, a nuvem). Trabalhe em ramo e peça o ok do Newton antes de juntar à `main`.
 Ao publicar: trocar `VERSAO` em `sw.js`. Testes: `npm test` (raiz) e `cd servidor && npm test`.

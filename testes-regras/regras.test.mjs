@@ -1,6 +1,6 @@
 // Testes das regras do banco radar-de-shows no emulador (rodam no GitHub antes de publicar).
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
-import { doc, setDoc, getDoc, deleteDoc } from 'firebase/firestore';
+import { doc, setDoc, getDoc, getDocs, collection, deleteDoc } from 'firebase/firestore';
 import { readFileSync } from 'node:fs';
 
 const regras = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
@@ -15,6 +15,7 @@ await env.withSecurityRulesDisabled(async (c) => {
   const db = c.firestore();
   await setDoc(doc(db, 'compras/u-eu__alanis'), { uid: 'u-eu', estado: 'carrinho' });
   await setDoc(doc(db, 'compras/u-outro__alanis'), { uid: 'u-outro', estado: 'carrinho' });
+  await setDoc(doc(db, 'noticias/abc123'), { nome: 'Gilberto Gil', json: '[]', atualizadoEm: '2026-12-20' });
   await setDoc(doc(db, 'oauth_tokens/x'), { tipo: 'acesso' });
   await setDoc(doc(db, 'avisos/u-eu'), { enviados: {} });
 });
@@ -42,6 +43,10 @@ await caso('apaga o próprio celular', () => assertSucceeds(deleteDoc(doc(eu, 'p
 await caso('lê as próprias compras', () => assertSucceeds(getDoc(doc(eu, 'compras/u-eu__alanis'))));
 await caso('não lê compras de outro', () => assertFails(getDoc(doc(eu, 'compras/u-outro__alanis'))));
 await caso('não grava compras (só o servidor)', () => assertFails(setDoc(doc(eu, 'compras/u-eu__alanis'), { uid: 'u-eu', estado: 'comprado' })));
+await caso('lê notícia de um ídolo pelo id', () => assertSucceeds(getDoc(doc(outro, 'noticias/abc123'))));
+await caso('não lista as notícias (não revela ídolos)', () => assertFails(getDocs(collection(eu, 'noticias'))));
+await caso('anônimo não lê notícias', () => assertFails(getDoc(doc(anonimo, 'noticias/abc123'))));
+await caso('não grava notícias (só a varredura)', () => assertFails(setDoc(doc(eu, 'noticias/abc123'), { nome: 'x', json: '[]' })));
 await caso('OAuth fechado', () => assertFails(getDoc(doc(eu, 'oauth_tokens/x'))));
 await caso('estado dos avisos fechado', () => assertFails(getDoc(doc(eu, 'avisos/u-eu'))));
 

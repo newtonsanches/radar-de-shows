@@ -82,6 +82,13 @@ export function criarApp(deps) {
   // API do app
   app.get('/api/config', envolver(async (req, res) => res.json({ vapid: deps.vapidPublica ? deps.vapidPublica() : null, agente: agente.configurado(), conector: base + '/mcp' })));
   app.post('/api/agente', envolver(async (req, res) => responder(res, await agente.rodar(req.get('authorization'), req.body || {}))));
+  // Diz ao app se quem entrou é o dono (só o dono vê o agente de compra).
+  app.post('/api/eu', envolver(async (req, res) => {
+    const u = await usuario(req.get('authorization'));
+    if (!u) return res.status(403).json({ erro: 'sem_acesso' });
+    const dono = String(deps.dono || '').trim().toLowerCase();
+    res.json({ dono: !!dono && String(u.email || '').toLowerCase() === dono });
+  }));
   app.post('/api/push-teste', envolver(async (req, res) => {
     const u = await usuario(req.get('authorization'));
     if (!u) return res.status(403).json({ erro: 'sem_acesso' });

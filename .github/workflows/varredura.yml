@@ -2,8 +2,8 @@
 # Fica ativa quando o app estiver no repositório próprio (radar-de-shows), na pasta .github/workflows da raiz.
 # Segredos opcionais (um basta): GEMINI_API_KEY (grátis), ANTHROPIC_API_KEY (também busca o link oficial) ou OPENAI_API_KEY.
 # Variável opcional RADAR_IA (claude, gemini ou openai) escolhe uma quando houver mais de uma.
-# Variável opcional RADAR_IDOLOS (nomes separados por vírgula): ídolos procurados pelo nome nas fontes com busca.
-# Com a nuvem ligada (DONO_EMAIL), os ídolos cadastrados no app entram sozinhos.
+# Com a nuvem ligada (DONO_EMAIL), os ídolos cadastrados no app (de todos) são procurados pelo nome;
+# as notícias achadas vão para o banco, nunca para o repositório.
 name: Varredura de shows
 
 on:
@@ -58,10 +58,16 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           RADAR_IA: ${{ vars.RADAR_IA }}
           RADAR_MODELO: ${{ vars.RADAR_MODELO }}
-          RADAR_IDOLOS: ${{ vars.RADAR_IDOLOS }}
+          RADAR_NOTICIAS_ARQUIVO: ${{ runner.temp }}/noticias.json
           MAX_ARTIGOS_IA: '20'
           MAX_BUSCAS_LINK: '5'
         run: node coletor/varrer.mjs
+      - name: Levar as notícias por ídolo ao banco (privado, fora do repositório)
+        if: steps.google.outcome == 'success'
+        continue-on-error: true
+        env:
+          RADAR_NOTICIAS_ARQUIVO: ${{ runner.temp }}/noticias.json
+        run: RADAR_TOKEN_GOOGLE=$(gcloud auth print-access-token) node coletor/enviar-noticias.mjs
       - name: Conferir dados e gravar
         id: gravar
         run: |

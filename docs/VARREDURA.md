@@ -69,8 +69,8 @@ Para gastar menos, defina a variável `RADAR_MODELO=claude-haiku-5-5` (US$ 0,10 
 ## Busca por ídolo (18/12/2026)
 O feed normal de cada site traz só as últimas matérias, e as fontes iniciais eram quase só de rock. Por isso o Gilberto Gil não aparecia, mesmo com 3 festivais anunciados para 2027.
 Agora, antes do feed do dia, a varredura procura **cada ídolo pelo nome** nas fontes que têm busca (feed de busca do WordPress: `/?s=nome&feed=rss2`): Tenho Mais Discos Que Amigos, Todo Dia Um Rock, LazCult, Sonoridade Underground e Billboard Brasil (nova fonte, cobre MPB, pop e sertanejo).
-- **De onde vêm os ídolos:** variável `RADAR_IDOLOS` do repositório (nomes separados por vírgula) e, com a nuvem ligada, os ídolos cadastrados no app (só os nomes, lidos do banco na hora; não ficam no repositório).
+- **De onde vêm os ídolos:** só dos cadastrados no app, com a nuvem ligada (os nomes são lidos do banco na hora e não ficam no repositório). Não há lista fixa. Limite: 80 ídolos por varredura.
 - **Com IA:** a IA lê esses artigos primeiro e transforma em shows com data, local e venda (com fonte).
-- **Sem IA:** a matéria vira uma notícia em `data/noticias.json` (título, link e fonte) e aparece no app em "Ídolos sem show na base". Notícia nunca vira link de compra.
+- **Notícias:** cada matéria vira uma notícia (título, link e fonte) no banco, em `noticias/{id}`, e aparece no app em "Ídolos sem show na base" para quem tem aquele ídolo e está logado. Notícia nunca vira link de compra.
 - Exemplo real (18/12/2026, sem IA): 1 ídolo, 5 buscas, 7 notícias do Gilberto Gil (Planeta Brasil, Nômade, ARVO, AFROPUNK e participação em BH).
-- Privacidade: `data/noticias.json` é público, então mostra quais artistas têm notícias buscadas.
+- **Privacidade (20/12/2026):** as notícias saíram do repositório (o antigo `data/noticias.json` mostrava a todos quais ídolos eram buscados). Agora o id de cada documento é o SHA-256 do nome (só letras e números), o documento não tem o nome, e as regras do banco deixam ler um por vez, só logado: o app pede só os ídolos de quem está usando, e ninguém consegue listar os ídolos dos outros. O log da varredura (público) mostra só contagens, nunca nomes.

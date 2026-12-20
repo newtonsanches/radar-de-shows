@@ -18,7 +18,9 @@ const PERFIL_PADRAO = {
 let estado = carregar();
 let dados = { shows: [], fontes: {} };
 let geo = null;            // municípios do IBGE (para cidade por estado e raio em km)
-let noticias = null;       // notícias recentes por artista (varredura), para ídolos sem show na base
+let noticias = {};         // notícias por ídolo, vindas do banco (só com login): chave compacta → lista, ou 'buscando'
+let ehDono = false;        // só a conta dona vê o agente de compra (o app público não compra)
+const chaveIdolo = (n) => normalizar(n).replace(/[^a-z0-9]/g, '');
 let sugestoesIdolo = [];
 let ufEscolhida = null;
 let aba = 'descobrir';
@@ -136,7 +138,7 @@ function card(r) {
       <button data-acao="interesse" data-id="${esc(s.id)}" class="${e.interesse ? 'on' : ''}"><span>${e.interesse ? '♥' : '♡'}</span>Interesse</button>
       <button data-acao="agenda" data-id="${esc(s.id)}" class="${e.agenda ? 'on' : ''}"><span>🗓</span>Agenda</button>
       <button data-acao="analisar" data-id="${esc(s.id)}" class="${e.analisar ? 'on' : ''}"><span>📊</span>Analisar</button>
-      <button data-acao="agente" data-id="${esc(s.id)}" class="${e.preparar || e.comprar ? 'on' : ''}"><span>🤖</span>Agente</button>
+      ${ehDono ? `<button data-acao="agente" data-id="${esc(s.id)}" class="${e.preparar || e.comprar ? 'on' : ''}"><span>🤖</span>Agente</button>` : ''}
     </div>
   </article>`;
 }
@@ -228,13 +230,13 @@ function detalhe(id, foco) {
       ${opcao('interesse', e, 'Tenho interesse', 'Fica nos salvos e pesa nas próximas recomendações.')}
       ${opcao('agenda', e, 'Lembrar na agenda', 'Avisa no celular antes de cada abertura de venda e no dia do show.')}
       ${opcao('analisar', e, 'Analisar as melhores condições', 'Compara setores, descontos de parceiros e o custo real.')}
-      ${opcao('preparar', e, 'No dia da venda, o agente inicia a compra', 'Entra no site oficial com seu acesso do Cofre, escolhe o setor e monta o carrinho. Fila virtual e "não sou robô" ficam com você.')}
-      ${opcao('comprar', e, 'O agente pode concluir a compra', 'Só paga depois da sua aprovação no Cofre, e nunca acima do teto abaixo.')}
+      ${ehDono ? opcao('preparar', e, 'No dia da venda, o agente inicia a compra', 'Entra no site oficial com seu acesso do Cofre, escolhe o setor e monta o carrinho. Fila virtual e "não sou robô" ficam com você.')
+        + opcao('comprar', e, 'O agente pode concluir a compra', 'Só paga depois da sua aprovação no Cofre, e nunca acima do teto abaixo.') : ''}
       <div class="campos">
         <div class="campo"><label>Quantidade</label><input type="number" min="1" max="8" data-campo="qtd" data-id="${esc(id)}" value="${esc(e.qtd || p.quantidade || 2)}"></div>
-        <div class="campo"><label>Teto total (R$)</label><input type="number" min="0" step="50" data-campo="teto" data-id="${esc(id)}" value="${esc(e.teto || '')}" placeholder="ex.: 1500"></div>
+        <div class="campo"><label>${ehDono ? 'Teto total (R$)' : 'Quanto quer gastar no total (R$)'}</label><input type="number" min="0" step="50" data-campo="teto" data-id="${esc(id)}" value="${esc(e.teto || '')}" placeholder="ex.: 1500"></div>
         <div class="campo" style="grid-column:1/-1"><label>Setor preferido</label>
-          <select data-campo="setor" data-id="${esc(id)}"><option value="">${setoresOpc ? 'Deixar o agente escolher pela análise' : 'Setores ainda não publicados'}</option>${setoresOpc}</select></div>
+          <select data-campo="setor" data-id="${esc(id)}"><option value="">${setoresOpc ? (ehDono ? 'Deixar o agente escolher pela análise' : 'Sem preferência') : 'Setores ainda não publicados'}</option>${setoresOpc}</select></div>
       </div>
     </div>
 
@@ -393,7 +395,7 @@ async function testarIA(prov) {
 }
 
 function editorConta() {
-  if (!nuvem) return `<p class="suave">Este endereço funciona só neste aparelho. Login com Google, sincronização entre aparelhos, avisos no celular e o agente de compra ficam no endereço novo:</p>
+  if (!nuvem) return `<p class="suave">Este endereço funciona só neste aparelho. Login com Google, sincronização entre aparelhos, avisos no celular e as notícias dos seus ídolos ficam no endereço novo:</p>
     <p><a class="btn prim" href="${ENDERECO_NUVEM}">Abrir ${ENDERECO_NUVEM.replace('https://', '').replace(/\/$/, '')}</a></p>
     <p class="suave pequeno">Leve seus dados: "Baixar cópia" aqui e "Restaurar cópia" lá (ou entre com o Google lá e refaça o cadastro).</p>`;
   if (!conta) return `<p class="suave">Entre com a sua conta Google para levar perfil, escolhas e memória do app para outros aparelhos e para receber avisos no celular. As chaves de IA continuam só neste aparelho.</p>
@@ -433,11 +435,16 @@ function fecharFolha() { $('#folha').hidden = true; document.body.style.overflow
 // ---------- Agenda ----------
 function folhaAgenda(id) {
   const s = dados.shows.find((x) => x.id === id);
-  const e = escolha(id); e.agenda = true; e.interesse = true; salvar();
+  const e = escolha(id); e.agenda = true; e.interesse = true;
+  // Dono: show salvo na agenda vira pedido para o agente preparar a compra na abertura (só prepara; pagar exige teto e o sim no Cofre).
+  const agentePrepara = ehDono && !e.preparar && !e.comprado;
+  if (agentePrepara) e.preparar = true;
+  salvar();
   const evs = eventosDoShow(s, { soMeusParceiros: true, temParceiro: ehMeu });
   $('#folha-conteudo').innerHTML = `
     <div class="bloco" style="padding-top:22px">
       <h2>Salvo na sua agenda do app ✓</h2>
+      ${ehDono && e.preparar ? `<div class="alerta-box">🤖 O agente vai preparar a compra na abertura da venda (site oficial, acesso do Cofre).${e.comprar && e.teto ? '' : ' Para ele poder concluir, abra o show e marque "O agente pode concluir a compra" com um teto.'}</div>` : ''}
       <p class="suave">Agora coloque os lembretes na agenda do celular. Os avisos tocam 1 dia, 1 hora e 10 minutos antes de cada abertura de venda.</p>
       <button class="btn prim cheio" data-baixar-ics="${esc(id)}">📲 Adicionar à agenda do celular (.ics)</button>
       <p class="suave pequeno">iPhone: toque em "Adicionar todos". Android: abra o arquivo baixado e escolha a sua agenda.</p>
@@ -557,11 +564,18 @@ function idolosSemShow(lista) {
   return `<div class="cartao"><h2>Ídolos sem show na base</h2>
     <p class="suave pequeno">A varredura ainda não achou data com fonte confirmada para estes. Ela procura pelo nome de cada ídolo nas fontes de notícias 2 vezes por dia.</p>
     ${sem.map((i) => {
-      const ns = (noticias?.artistas?.[normalizar(i)] || []).slice(0, 3);
+      const k = chaveIdolo(i);
+      if (nuvem && conta && noticias[k] === undefined) {
+        noticias[k] = 'buscando';
+        nuvem.noticias(i).then((l) => { noticias[k] = l; render(); }).catch(() => { noticias[k] = []; });
+      }
+      const ns = Array.isArray(noticias[k]) ? noticias[k].slice(0, 3) : [];
       const busca = `https://news.google.com/search?q=${encodeURIComponent(`"${i}" show ingressos`)}&hl=pt-BR&gl=BR&ceid=BR:pt-419`;
       return `<div style="margin-top:10px"><b>★ ${esc(i)}</b>
         ${ns.length ? `<ul class="pequeno">${ns.map((n) => `<li><a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.titulo)}</a> <span class="suave">· ${esc(n.fonte)} · ${esc(new Date(n.publicado).toLocaleDateString('pt-BR'))}</span></li>`).join('')}</ul>
-          <p class="pequeno suave">Notícias não são link de compra: a data entra no Radar quando a varredura confirmar com fonte.</p>` : '<div class="pequeno suave">Nenhuma notícia recente nas fontes do Radar.</div>'}
+          <p class="pequeno suave">Notícias não são link de compra: a data entra no Radar quando a varredura confirmar com fonte.</p>`
+          : !(nuvem && conta) ? '<div class="pequeno suave">Entre com o Google (em Perfil) para ver as notícias que a varredura achou deste ídolo.</div>'
+          : noticias[k] === 'buscando' ? '<div class="pequeno suave">Buscando notícias…</div>' : '<div class="pequeno suave">Nenhuma notícia recente nas fontes do Radar.</div>'}
         <a class="pequeno" href="${esc(busca)}" target="_blank" rel="noopener">🔎 Procurar notícias de shows de ${esc(i)} ↗</a></div>`;
     }).join('')}</div>`;
 }
@@ -675,7 +689,7 @@ function telaPerfil() {
       <label class="btn">⬆ Restaurar cópia<input type="file" id="importar" accept="application/json" hidden></label>
       <button class="btn" id="refazer">Refazer cadastro</button></div></div>
     <div class="cartao" id="painel-varredura"><h2>Varredura automática</h2>${painelVarredura()}</div>
-    <p class="suave pequeno" style="text-align:center">Radar de Shows · versão 1.1.0</p>`;
+    <p class="suave pequeno" style="text-align:center">Radar de Shows · versão 1.2.0</p>`;
 }
 
 let varredura = null; // { relatorio, fontes } carregados sob demanda
@@ -702,6 +716,8 @@ function painelVarredura() {
 function render() {
   const tela = $('#tela');
   document.querySelector('.abas').hidden = !estado.cadastroFeito;
+  const abaAgente = document.querySelector('.abas [data-aba="agente"]'); if (abaAgente) abaAgente.hidden = !ehDono;
+  if (aba === 'agente' && !ehDono) aba = 'descobrir';
   if (!estado.cadastroFeito) { tela.innerHTML = telaCadastro(); return; }
   document.querySelectorAll('.abas button').forEach((b) => b.classList.toggle('ativa', b.dataset.aba === aba));
   tela.innerHTML = { descobrir: telaDescobrir, agenda: telaAgenda, agente: telaAgente, perfil: telaPerfil }[aba]();
@@ -863,7 +879,6 @@ async function iniciar() {
   }
   render();
   fetch('data/municipios.json').then((r) => r.json()).then((m) => { geo = criarGeo(m); render(); }).catch(() => {});
-  fetch('data/noticias.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((n) => { if (n) { noticias = n; render(); } }).catch(() => {});
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   voltaDoSpotify().then((lista) => {
     if (!lista) return;
@@ -873,7 +888,8 @@ async function iniciar() {
   }).catch((e) => avisar(e.message));
   nuvem = await iniciarNuvem({
     aoEntrar: (u, remoto, enviar) => {
-      conta = u;
+      conta = u; noticias = {}; ehDono = false;
+      if (u) nuvem?.souDono().then((v) => { ehDono = v; render(); });
       if (u) {
         if (remoto && (!estado.cadastroFeito || (remoto.atualizadoEm || '') > (estado.atualizadoEm || ''))) adotar(remoto);
         else enviar(estado).catch((e) => avisar('Nuvem: ' + e.message));
@@ -885,6 +901,7 @@ async function iniciar() {
     aoCompras: (c) => { compras = c; if (aba === 'agente') render(); },
     aoErro: (e) => avisar('Nuvem: ' + (e.code || e.message))
   }).catch(() => null);
+  if (nuvem && conta) nuvem.souDono().then((v) => { ehDono = v; render(); });
   render();
 }
 iniciar();

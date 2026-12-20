@@ -102,6 +102,17 @@ export async function iniciarNuvem({ aoEntrar, aoDadosRemotos, aoCompras, aoErro
       return Boolean(await reg.pushManager.getSubscription());
     },
     testarAviso: () => api('/api/push-teste'),
+    // Só a conta dona (DONO_EMAIL no servidor) vê o agente de compra.
+    souDono: () => (usuario ? api('/api/eu').then((j) => Boolean(j.dono)).catch(() => false) : Promise.resolve(false)),
+    // Notícias de um ídolo (a varredura grava em noticias/{SHA-256 do nome só com letras e números}).
+    async noticias(nome) {
+      if (!usuario) return [];
+      const chave = String(nome || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(chave));
+      const id = [...new Uint8Array(h)].map((x) => x.toString(16).padStart(2, '0')).join('');
+      const snap = await F.getDoc(F.doc(db, 'noticias', id));
+      try { return snap.exists() ? JSON.parse(snap.data().json || '[]') : []; } catch { return []; }
+    },
     chamarAgente: (texto) => api('/api/agente', { texto })
   };
 }

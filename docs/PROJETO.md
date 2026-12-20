@@ -2,14 +2,17 @@
 
 Pedido do Newton em 17/12/2026. Construção por fases, conferindo cada uma antes de seguir.
 
+## Para quem é (20/12/2026)
+App **público**: qualquer pessoa (os amigos do Newton) entra com o Google, cadastra gostos, recebe recomendações da varredura com IA, vê notícias dos próprios ídolos e salva shows na agenda. O **agente de compra é só do Newton** (conta `DONO_EMAIL`): para ele, salvar um show na agenda já vira pedido para o agente preparar a compra na abertura. Agente por pessoa ficou fora do escopo.
+
 ## O que o app faz (visão completa)
 1. **Cadastro inicial**: estilos, ídolos (prioridade máxima), cidades e estados, tipos de ingresso preferidos (pista, pista VIP, cadeira, camarote, bebida liberada, all inclusive...), meia-entrada, gasto médio com bebida/comida, prioridades (preço, visão, conforto, experiência) e parceiros (bancos, cartões, operadoras, fã-clubes).
 2. **Busca de shows** em várias fontes, sempre com a fonte visível.
 3. **Recomendação**: ídolo > estilo; cidade > estado > estado vizinho; venda abrindo logo; pré-venda de parceiro seu.
-4. **Card** com ações: Interesse, Agenda, Analisar, Agente.
+4. **Card** com ações: Interesse, Agenda, Analisar e, só para o dono, Agente.
 5. **Agenda**: no app e na agenda do celular (.ics e Google Agenda), com aviso 1 dia, 1 h e 10 min antes de cada abertura.
 6. **Análise de ingressos**: custo real (preço + bebida/comida não inclusas), desconto do parceiro, meia, notas de visão/conforto, melhor escolha, mais barato, custo-benefício, melhor dentro do teto.
-7. **Agente de compra**: no dia, entra no site oficial com o acesso do Cofre, escolhe o setor, monta o carrinho e pede aprovação antes de pagar.
+7. **Agente de compra (só o dono)**: no dia, entra no site oficial com o acesso do Cofre, escolhe o setor, monta o carrinho e pede aprovação antes de pagar.
 
 ## Fases
 | Fase | Entrega | Situação |

@@ -1,15 +1,20 @@
 // Busca por ídolo: além de ler o feed do dia, a varredura procura cada ídolo pelo nome nas fontes que têm busca
 // (feed de busca do WordPress: /?s=nome&feed=rss2). Assim acha anúncios antigos que já saíram do feed normal,
 // e cobre estilos que as fontes de rock não cobrem (ex.: MPB).
-// As notícias achadas vão para data/noticias.json (só título, link e fonte; nunca viram link de compra).
-import { normalizar } from './util.mjs';
+// As notícias achadas NÃO vão para o repositório (revelariam os ídolos de quem usa): vão para um arquivo
+// temporário e depois para o banco (noticias/{id}, id = idNoticia(nome)). Só título, link e fonte; nunca viram link de compra.
+import { createHash } from 'node:crypto';
+import { normalizar, compacto } from './util.mjs';
 import { artigoRelevante } from './leitores.mjs';
 
-export const LIMITE_IDOLOS = 40;
+export const LIMITE_IDOLOS = 80;
+export const MAX_NOTICIAS = 8;
+
+// Id do documento no banco: SHA-256 do nome só com letras e números (o app calcula igual em js/nuvem.js).
+export const idNoticia = (nome) => createHash('sha256').update(compacto(nome)).digest('hex');
 export const DIAS_NOTICIA = 365;
 
-// Ídolos a procurar: variável RADAR_IDOLOS (separados por vírgula, ponto e vírgula ou linha)
-// e o arquivo RADAR_IDOLOS_ARQUIVO (gerado pela varredura a partir do banco da nuvem, nunca gravado no repositório).
+// Ídolos a procurar: os cadastrados no app, no arquivo RADAR_IDOLOS_ARQUIVO (um por linha, vírgula ou ponto e vírgula), (gerado pela varredura a partir do banco da nuvem, nunca gravado no repositório).
 export function lerIdolos(texto = '') {
   const vistos = new Map();
   for (const bruto of String(texto).split(/[,;\n]/)) {
@@ -35,18 +40,28 @@ export function artigoDoIdolo(item, idolo, agora = new Date()) {
 }
 
 export function registrarNoticia(noticias, idolo, item, fonteNome) {
-  const k = normalizar(idolo);
-  const lista = (noticias.artistas[k] ||= []);
-  if (lista.some((x) => x.link === item.link || normalizar(x.titulo) === normalizar(item.titulo))) return false; // a mesma matéria às vezes sai com 2 links
-  lista.push({ titulo: item.titulo.slice(0, 200), link: item.link, fonte: fonteNome, publicado: item.publicado });
+  const k = compacto(idolo);
+  const a = (noticias.artistas[k] ||= { nome: idolo, itens: [] });
+  if (a.itens.some((x) => x.link === item.link || normalizar(x.titulo) === normalizar(item.titulo))) return false; // a mesma matéria às vezes sai com 2 links
+  a.itens.push({ titulo: item.titulo.slice(0, 200), link: item.link, fonte: fonteNome, publicado: item.publicado });
   return true;
 }
 
+// Junta as listas (a do banco com a nova), sem repetir, tira as velhas e fica com as mais novas.
+export function juntarItens(antigos, novos, agora = new Date()) {
+  const lista = [];
+  for (const x of [...(novos || []), ...(antigos || [])]) {
+    if (!x || !x.link || lista.some((y) => y.link === x.link || normalizar(y.titulo) === normalizar(x.titulo))) continue;
+    if (x.publicado && (agora - new Date(x.publicado)) / 864e5 > DIAS_NOTICIA) continue;
+    lista.push(x);
+  }
+  return lista.sort((a, b) => String(b.publicado).localeCompare(String(a.publicado))).slice(0, MAX_NOTICIAS);
+}
+
 export function arrumarNoticias(noticias, agora = new Date()) {
-  for (const [k, lista] of Object.entries(noticias.artistas)) {
-    const boas = lista.filter((x) => !x.publicado || (agora - new Date(x.publicado)) / 864e5 <= DIAS_NOTICIA)
-      .sort((a, b) => String(b.publicado).localeCompare(String(a.publicado))).slice(0, 8);
-    if (boas.length) noticias.artistas[k] = boas; else delete noticias.artistas[k];
+  for (const [k, a] of Object.entries(noticias.artistas)) {
+    a.itens = juntarItens([], a.itens, agora);
+    if (!a.itens.length) delete noticias.artistas[k];
   }
   return noticias;
 }

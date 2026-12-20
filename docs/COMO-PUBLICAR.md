@@ -12,7 +12,7 @@ Escolher UMA IA e salvar a chave como segredo em https://github.com/newtonsanche
 - Com mais de uma, a ordem é Claude, Gemini, OpenAI. Para forçar uma: variável `RADAR_IA` (claude, gemini ou openai) em https://github.com/newtonsanches/radar-de-shows/settings/variables/actions/new
 
 ## Ídolos que a varredura procura pelo nome
-Crie a variável `RADAR_IDOLOS` em https://github.com/newtonsanches/radar-de-shows/settings/variables/actions/new com os nomes separados por vírgula (ex.: `Gilberto Gil, Caetano Veloso`). Com a nuvem ligada, os ídolos cadastrados no app entram sozinhos.
+Não há lista fixa: com a nuvem ligada (variável `DONO_EMAIL`), a varredura lê na hora os ídolos que cada pessoa cadastrou no app. Sem a nuvem, não há busca por ídolo.
 
 ## Nuvem (login, sincronização, avisos no celular e agente) — Fases 2b e 3
 Endereço: https://codex-radar-de-shows.web.app (mesmo projeto Google do Cofre e dos Painéis, `codex-51797`, com banco e contas próprios).

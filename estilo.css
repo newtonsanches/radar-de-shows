@@ -22,12 +22,13 @@ h2 { font-size: 1.25rem; }
 
 main { padding: 4px 16px 24px; max-width: 720px; margin: 0 auto; }
 
-.abas { position: fixed; bottom: 0; left: 0; right: 0; z-index: 6; display: grid; grid-template-columns: repeat(4, 1fr);
+.abas { position: fixed; bottom: 0; left: 0; right: 0; z-index: 6; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
   background: rgba(15,15,24,.96); border-top: 1px solid var(--linha); padding-bottom: env(safe-area-inset-bottom); backdrop-filter: blur(12px); }
 .abas button { background: none; border: 0; padding: 8px 0 10px; font-size: .72rem; color: var(--suave); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .abas button span { font-size: 1.25rem; }
 .abas button.ativa { color: var(--texto); }
 .abas button.ativa span { filter: drop-shadow(0 0 6px var(--acento)); }
+.abas button[hidden] { display: none; }
 
 /* Chips e filtros */
 .chips { display: flex; gap: 8px; overflow-x: auto; padding: 6px 0 10px; scrollbar-width: none; }

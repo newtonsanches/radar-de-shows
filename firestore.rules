@@ -34,6 +34,12 @@ service cloud.firestore {
       allow read: if logado() && resource.data.uid == request.auth.uid;
     }
 
+    // Notícias por ídolo (a varredura grava pelo servidor). O id é o SHA-256 do nome normalizado:
+    // quem está logado lê só o ídolo que já conhece pelo nome; não dá para listar quais ídolos existem.
+    match /noticias/{id} {
+      allow get: if logado();
+    }
+
     // OAuth do conector, estado dos avisos, configuração: fechado para o app.
     match /{documento=**} { allow read, write: if false; }
   }
