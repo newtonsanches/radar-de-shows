@@ -156,13 +156,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 8,
-    "itens_lidos": 80,
-    "relevantes": 12,
+    "execucoes": 9,
+    "itens_lidos": 90,
+    "relevantes": 14,
     "fatos": 12,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-20T18:39:08.999Z",
+    "ultima_execucao": "2026-12-21T00:22:59.638Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -177,13 +177,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 8,
-    "itens_lidos": 80,
+    "execucoes": 9,
+    "itens_lidos": 90,
     "relevantes": 4,
     "fatos": 0,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-20T18:39:08.999Z",
+    "ultima_execucao": "2026-12-21T00:22:59.638Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -199,13 +199,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 8,
-    "itens_lidos": 80,
-    "relevantes": 40,
+    "execucoes": 9,
+    "itens_lidos": 90,
+    "relevantes": 45,
     "fatos": 10,
     "confirmados": 1,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-20T18:39:08.999Z",
+    "ultima_execucao": "2026-12-21T00:22:59.638Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -220,13 +220,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 8,
-    "itens_lidos": 60,
-    "relevantes": 40,
+    "execucoes": 9,
+    "itens_lidos": 70,
+    "relevantes": 46,
     "fatos": 8,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-20T18:39:08.999Z",
+    "ultima_execucao": "2026-12-21T00:22:59.638Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -242,13 +242,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 8,
-    "itens_lidos": 72,
-    "relevantes": 19,
+    "execucoes": 9,
+    "itens_lidos": 84,
+    "relevantes": 22,
     "fatos": 2,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-20T18:39:08.999Z",
+    "ultima_execucao": "2026-12-21T00:22:59.638Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -264,13 +264,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 8,
-    "itens_lidos": 60,
-    "relevantes": 39,
+    "execucoes": 9,
+    "itens_lidos": 70,
+    "relevantes": 45,
     "fatos": 1,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-20T18:39:08.999Z",
+    "ultima_execucao": "2026-12-21T00:22:59.638Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -301,13 +301,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 8,
-    "itens_lidos": 680,
-    "relevantes": 680,
-    "fatos": 680,
+    "execucoes": 9,
+    "itens_lidos": 765,
+    "relevantes": 765,
+    "fatos": 765,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-20T18:39:08.999Z",
+    "ultima_execucao": "2026-12-21T00:22:59.638Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -406,7 +406,7 @@
   {
    "dominio": "setlist.fm",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "igormiranda"
    ],
@@ -414,6 +414,47 @@
     "https://www.setlist.fm/setlist/faith-no-more/2026/fox-theater-oakland-ca-3b7ba058.html"
    ],
    "primeira_vez": "2026-12-19T23:51:27.100Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "101tickets.com.br",
+   "tipo": "ticketeira",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://101tickets.com.br/"
+   ],
+   "primeira_vez": "2026-12-21T00:22:59.638Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "tenhomaisdiscosqueamigos.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.tenhomaisdiscosqueamigos.com/2018/07/24/dustin-kensrue-thrice-entrevista/"
+   ],
+   "primeira_vez": "2026-12-21T00:22:59.638Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "email.cloud.secureclick.net",
+   "tipo": "ticketeira",
+   "mencoes": 3,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://email.cloud.secureclick.net/c/1711?id=1044987.52520.1.68bd13cb12a8eee3d638ff7bdb232998",
+    "https://email.cloud.secureclick.net/c/1711?id=1044987.52521.1.e2a88016956ce836da1d65a6561c989b",
+    "https://email.cloud.secureclick.net/c/1711?id=1044987.52522.1.fbc7c56f96c4502d528838376dda619f"
+   ],
+   "primeira_vez": "2026-12-21T00:22:59.638Z",
    "situacao": "observando"
   }
  ]
