@@ -2512,9 +2512,9 @@
    "data_fim": "2027-05-23",
    "situacao": "pre-venda",
    "ticketeira": null,
-   "url_compra": null,
-   "url_compra_tipo": null,
-   "url_compra_origem": null,
+   "url_compra": "https://www.eventim.com.br/campaign/c6fest",
+   "url_compra_tipo": "evento",
+   "url_compra_origem": "link citado em igormiranda",
    "vendas": [
     {
      "tipo": "pre-venda",
@@ -2531,18 +2531,34 @@
     }
    ],
    "fontes": [
-    "tododiaumrock"
+    "tododiaumrock",
+    "igormiranda"
    ],
    "referencias": [
     {
      "fonte": "tododiaumrock",
      "url": "https://tododiaumrock.com.br/c6-fest-2027-anuncia-alabama-shakes-justice-caroline-polachek-big-thief-e-mais-atracoes/shows/",
      "em": "2026-12-20T18:39:08.999Z"
+    },
+    {
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2026/12/c6-fest-2027-lineup/",
+     "em": "2026-12-21T18:54:27.375Z"
     }
    ],
    "descoberto_em": "2026-12-20T18:39:08.999Z",
    "automatico": true,
-   "confianca": "imprensa"
+   "confianca": "oficial",
+   "historico": [
+    {
+     "em": "2026-12-21T18:54:27.375Z",
+     "campo": "url_compra",
+     "de": null,
+     "para": "https://www.eventim.com.br/campaign/c6fest",
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2026/12/c6-fest-2027-lineup/"
+    }
+   ]
   },
   {
    "id": "tarja-sp-2027-05-29",

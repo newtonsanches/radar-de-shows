@@ -156,13 +156,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 9,
-    "itens_lidos": 90,
-    "relevantes": 14,
-    "fatos": 12,
+    "execucoes": 10,
+    "itens_lidos": 100,
+    "relevantes": 18,
+    "fatos": 13,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-21T00:22:59.638Z",
+    "ultima_execucao": "2026-12-21T18:54:27.375Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -177,13 +177,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 9,
-    "itens_lidos": 90,
-    "relevantes": 4,
+    "execucoes": 10,
+    "itens_lidos": 100,
+    "relevantes": 5,
     "fatos": 0,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-21T00:22:59.638Z",
+    "ultima_execucao": "2026-12-21T18:54:27.375Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -199,13 +199,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 9,
-    "itens_lidos": 90,
-    "relevantes": 45,
+    "execucoes": 10,
+    "itens_lidos": 100,
+    "relevantes": 49,
     "fatos": 10,
     "confirmados": 1,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-21T00:22:59.638Z",
+    "ultima_execucao": "2026-12-21T18:54:27.375Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -220,13 +220,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 9,
-    "itens_lidos": 70,
-    "relevantes": 46,
+    "execucoes": 10,
+    "itens_lidos": 80,
+    "relevantes": 51,
     "fatos": 8,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-21T00:22:59.638Z",
+    "ultima_execucao": "2026-12-21T18:54:27.375Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -242,13 +242,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 9,
-    "itens_lidos": 84,
-    "relevantes": 22,
+    "execucoes": 10,
+    "itens_lidos": 96,
+    "relevantes": 25,
     "fatos": 2,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-21T00:22:59.638Z",
+    "ultima_execucao": "2026-12-21T18:54:27.375Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -264,13 +264,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 9,
-    "itens_lidos": 70,
-    "relevantes": 45,
+    "execucoes": 10,
+    "itens_lidos": 80,
+    "relevantes": 50,
     "fatos": 1,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-21T00:22:59.638Z",
+    "ultima_execucao": "2026-12-21T18:54:27.375Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -301,13 +301,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 9,
-    "itens_lidos": 765,
-    "relevantes": 765,
-    "fatos": 765,
+    "execucoes": 10,
+    "itens_lidos": 850,
+    "relevantes": 850,
+    "fatos": 850,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-21T00:22:59.638Z",
+    "ultima_execucao": "2026-12-21T18:54:27.375Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -406,7 +406,7 @@
   {
    "dominio": "setlist.fm",
    "tipo": "imprensa",
-   "mencoes": 4,
+   "mencoes": 5,
    "citado_por": [
     "igormiranda"
    ],
@@ -419,7 +419,7 @@
   {
    "dominio": "101tickets.com.br",
    "tipo": "ticketeira",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "igormiranda"
    ],
@@ -432,12 +432,13 @@
   {
    "dominio": "tenhomaisdiscosqueamigos.com",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],
    "exemplos": [
-    "https://www.tenhomaisdiscosqueamigos.com/2018/07/24/dustin-kensrue-thrice-entrevista/"
+    "https://www.tenhomaisdiscosqueamigos.com/2018/07/24/dustin-kensrue-thrice-entrevista/",
+    "https://www.tenhomaisdiscosqueamigos.com/2020/06/24/roger-waters-criticado-judeu/"
    ],
    "primeira_vez": "2026-12-21T00:22:59.638Z",
    "situacao": "observando"
@@ -445,7 +446,7 @@
   {
    "dominio": "email.cloud.secureclick.net",
    "tipo": "ticketeira",
-   "mencoes": 3,
+   "mencoes": 6,
    "citado_por": [
     "igormiranda"
    ],
@@ -455,6 +456,188 @@
     "https://email.cloud.secureclick.net/c/1711?id=1044987.52522.1.fbc7c56f96c4502d528838376dda619f"
    ],
    "primeira_vez": "2026-12-21T00:22:59.638Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "cnnbrasil.com.br",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.cnnbrasil.com.br/politica/justica-cobra-detalhes-sobre-show-de-roger-waters-na-posse-de-lula/"
+   ],
+   "primeira_vez": "2026-12-21T18:54:27.375Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "poder360.com.br",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.poder360.com.br/poder-justica/justica-manda-governo-detalhar-show-de-roger-waters-na-posse-de-lula/"
+   ],
+   "primeira_vez": "2026-12-21T18:54:27.375Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "conib.org.br",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.conib.org.br/noticias/todas-as-noticias/41467-conib-lamenta-convite-a-roger-waters-para-a-posse-presidencial.html"
+   ],
+   "primeira_vez": "2026-12-21T18:54:27.375Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "www1.folha.uol.com.br",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www1.folha.uol.com.br/colunas/monicabergamo/2026/12/roger-waters-vira-a-posse-de-lula-com-cantora-palestina-mona-miari.shtml"
+   ],
+   "primeira_vez": "2026-12-21T18:54:27.375Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "metropoles.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.metropoles.com/entretenimento/roger-waters-esta-confirmado-na-posse-de-lula-bad-bunny-nao"
+   ],
+   "primeira_vez": "2026-12-21T18:54:27.375Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "billboard.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.billboard.com/music/music-news/rogers-waters-defends-use-of-religious-symbolism-5812317/"
+   ],
+   "primeira_vez": "2026-12-21T18:54:27.375Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "theguardian.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.theguardian.com/commentisfree/2011/mar/11/cultural-boycott-west-bank-wall"
+   ],
+   "primeira_vez": "2026-12-21T18:54:27.375Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "bdsmovement.net",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://bdsmovement.net/pt"
+   ],
+   "primeira_vez": "2026-12-21T18:54:27.375Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "haaretz.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.haaretz.com/israel-news/culture/2013-12-09/ty-article/waters-israeli-policy-like-nazi-germany/0000017f-e10c-d38f-a57f-e75ec9700000"
+   ],
+   "primeira_vez": "2026-12-21T18:54:27.375Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "dailymail.co.uk",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.dailymail.co.uk/news/article-2384843/Pink-Floyd-bassist-Roger-Waters-called-antisemitic-Rabbi-race-row.html"
+   ],
+   "primeira_vez": "2026-12-21T18:54:27.375Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "jpost.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.jpost.com/bds-threat/roger-waters-compares-israel-to-nazi-germany-in-facebook-q-and-a-499851"
+   ],
+   "primeira_vez": "2026-12-21T18:54:27.375Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "thedailybeast.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.thedailybeast.com/pink-floyd-co-founder-roger-waters-accuses-sheldon-adelson-of-being-trumps-puppet-master"
+   ],
+   "primeira_vez": "2026-12-21T18:54:27.375Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "faroutmagazine.co.uk",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://faroutmagazine.co.uk/roger-waters-blames-israel-george-floyd-death/"
+   ],
+   "primeira_vez": "2026-12-21T18:54:27.375Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "rogerwaters.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://rogerwaters.com/just-to-be-clear/"
+   ],
+   "primeira_vez": "2026-12-21T18:54:27.375Z",
    "situacao": "observando"
   }
  ]
