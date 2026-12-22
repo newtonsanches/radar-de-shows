@@ -156,13 +156,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 10,
-    "itens_lidos": 100,
-    "relevantes": 18,
-    "fatos": 13,
+    "execucoes": 11,
+    "itens_lidos": 110,
+    "relevantes": 22,
+    "fatos": 14,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-21T18:54:27.375Z",
+    "ultima_execucao": "2026-12-22T02:40:31.715Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -177,17 +177,17 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 10,
-    "itens_lidos": 100,
-    "relevantes": 5,
-    "fatos": 0,
-    "confirmados": 0,
+    "execucoes": 11,
+    "itens_lidos": 110,
+    "relevantes": 7,
+    "fatos": 2,
+    "confirmados": 2,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-21T18:54:27.375Z",
+    "ultima_execucao": "2026-12-22T02:40:31.715Z",
     "ultimo_erro": null,
-    "conflitos": 0
+    "conflitos": 1
    },
-   "confianca": 0.5,
+   "confianca": 0.6,
    "busca": true
   },
   {
@@ -199,13 +199,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 10,
-    "itens_lidos": 100,
-    "relevantes": 49,
+    "execucoes": 11,
+    "itens_lidos": 110,
+    "relevantes": 52,
     "fatos": 10,
     "confirmados": 1,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-21T18:54:27.375Z",
+    "ultima_execucao": "2026-12-22T02:40:31.715Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -220,13 +220,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 10,
-    "itens_lidos": 80,
-    "relevantes": 51,
-    "fatos": 8,
+    "execucoes": 11,
+    "itens_lidos": 90,
+    "relevantes": 53,
+    "fatos": 13,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-21T18:54:27.375Z",
+    "ultima_execucao": "2026-12-22T02:40:31.715Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -242,13 +242,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 10,
-    "itens_lidos": 96,
-    "relevantes": 25,
+    "execucoes": 11,
+    "itens_lidos": 108,
+    "relevantes": 28,
     "fatos": 2,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-21T18:54:27.375Z",
+    "ultima_execucao": "2026-12-22T02:40:31.715Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -264,13 +264,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 10,
-    "itens_lidos": 80,
-    "relevantes": 50,
+    "execucoes": 11,
+    "itens_lidos": 90,
+    "relevantes": 54,
     "fatos": 1,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-21T18:54:27.375Z",
+    "ultima_execucao": "2026-12-22T02:40:31.715Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -301,13 +301,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 10,
-    "itens_lidos": 850,
-    "relevantes": 850,
-    "fatos": 850,
+    "execucoes": 11,
+    "itens_lidos": 935,
+    "relevantes": 935,
+    "fatos": 935,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-21T18:54:27.375Z",
+    "ultima_execucao": "2026-12-22T02:40:31.715Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -406,7 +406,7 @@
   {
    "dominio": "setlist.fm",
    "tipo": "imprensa",
-   "mencoes": 5,
+   "mencoes": 6,
    "citado_por": [
     "igormiranda"
    ],
@@ -419,7 +419,7 @@
   {
    "dominio": "101tickets.com.br",
    "tipo": "ticketeira",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],
@@ -432,7 +432,7 @@
   {
    "dominio": "tenhomaisdiscosqueamigos.com",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 5,
    "citado_por": [
     "igormiranda"
    ],
@@ -446,7 +446,7 @@
   {
    "dominio": "email.cloud.secureclick.net",
    "tipo": "ticketeira",
-   "mencoes": 6,
+   "mencoes": 9,
    "citado_por": [
     "igormiranda"
    ],
@@ -461,7 +461,7 @@
   {
    "dominio": "cnnbrasil.com.br",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "igormiranda"
    ],
@@ -474,7 +474,7 @@
   {
    "dominio": "poder360.com.br",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "igormiranda"
    ],
@@ -487,7 +487,7 @@
   {
    "dominio": "conib.org.br",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "igormiranda"
    ],
@@ -500,7 +500,7 @@
   {
    "dominio": "www1.folha.uol.com.br",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "igormiranda"
    ],
@@ -513,7 +513,7 @@
   {
    "dominio": "metropoles.com",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "igormiranda"
    ],
@@ -526,7 +526,7 @@
   {
    "dominio": "billboard.com",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "igormiranda"
    ],
@@ -539,7 +539,7 @@
   {
    "dominio": "theguardian.com",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "igormiranda"
    ],
@@ -552,7 +552,7 @@
   {
    "dominio": "bdsmovement.net",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "igormiranda"
    ],
@@ -565,7 +565,7 @@
   {
    "dominio": "haaretz.com",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "igormiranda"
    ],
@@ -578,7 +578,7 @@
   {
    "dominio": "dailymail.co.uk",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "igormiranda"
    ],
@@ -591,7 +591,7 @@
   {
    "dominio": "jpost.com",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "igormiranda"
    ],
@@ -604,7 +604,7 @@
   {
    "dominio": "thedailybeast.com",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "igormiranda"
    ],
@@ -617,7 +617,7 @@
   {
    "dominio": "faroutmagazine.co.uk",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "igormiranda"
    ],
@@ -630,7 +630,7 @@
   {
    "dominio": "rogerwaters.com",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "igormiranda"
    ],

@@ -40,6 +40,27 @@
    "fonte": "lazcult",
    "fonte_url": "https://lazcult.com.br/2026/12/16/lollapalooza-brasil-2027-four-tet-tomora-sideshow/",
    "em": "2026-12-20T18:39:08.999Z"
+  },
+  {
+   "chave": "alesso|2027-01-30|",
+   "tipo": "show",
+   "artista": "Alesso",
+   "cidade": null,
+   "uf": null,
+   "local": null,
+   "data": "2027-01-30",
+   "data_fim": null,
+   "generos": [
+    "Eletrônica"
+   ],
+   "ticketeira": null,
+   "url_oficial": null,
+   "situacao": "em-breve",
+   "trecho": "A primeira apresentação está marcada para 30 de janeiro, em um local que será divulgado posteriormente.",
+   "vendas": [],
+   "fonte": "tododiaumrock",
+   "fonte_url": "https://tododiaumrock.com.br/alesso-anuncia-turne-de-carnaval-pelo-brasil-com-cinco-shows-em-2027/shows/",
+   "em": "2026-12-22T02:40:31.715Z"
   }
  ]
 }

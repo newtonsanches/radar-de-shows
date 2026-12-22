@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-21",
+ "atualizado_em": "2026-12-22",
  "aviso": "Dados reunidos de fontes públicas em 17/12/2026. Sempre confira no site oficial da venda antes de comprar.",
  "fontes": {
   "igormiranda": {
@@ -962,6 +962,126 @@
    "confianca": "confirmado"
   },
   {
+   "id": "alesso-florianopolis-2027-02-06",
+   "artista": "Alesso",
+   "generos": [
+    "Eletrônica"
+   ],
+   "cidade": "Florianópolis",
+   "uf": "SC",
+   "local": "P12",
+   "data": "2027-02-06",
+   "situacao": "em-breve",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/alesso-anuncia-turne-de-carnaval-pelo-brasil-com-cinco-shows-em-2027/shows/",
+     "em": "2026-12-22T02:40:31.715Z"
+    }
+   ],
+   "descoberto_em": "2026-12-22T02:40:31.715Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
+   "id": "alesso-valinhos-2027-02-06",
+   "artista": "Alesso",
+   "generos": [
+    "Eletrônica"
+   ],
+   "cidade": "Valinhos",
+   "uf": "SP",
+   "local": "Laroc Club",
+   "data": "2027-02-06",
+   "situacao": "em-breve",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/alesso-anuncia-turne-de-carnaval-pelo-brasil-com-cinco-shows-em-2027/shows/",
+     "em": "2026-12-22T02:40:31.715Z"
+    }
+   ],
+   "descoberto_em": "2026-12-22T02:40:31.715Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
+   "id": "alesso-salvador-2027-02-08",
+   "artista": "Alesso",
+   "generos": [
+    "Eletrônica"
+   ],
+   "cidade": "Salvador",
+   "uf": "BA",
+   "local": "Camarote Salvador",
+   "data": "2027-02-08",
+   "situacao": "em-breve",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/alesso-anuncia-turne-de-carnaval-pelo-brasil-com-cinco-shows-em-2027/shows/",
+     "em": "2026-12-22T02:40:31.715Z"
+    }
+   ],
+   "descoberto_em": "2026-12-22T02:40:31.715Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
+   "id": "alesso-rio-de-janeiro-2027-02-09",
+   "artista": "Alesso",
+   "generos": [
+    "Eletrônica"
+   ],
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "local": "Camarote Atmosfera",
+   "data": "2027-02-09",
+   "situacao": "em-breve",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/alesso-anuncia-turne-de-carnaval-pelo-brasil-com-cinco-shows-em-2027/shows/",
+     "em": "2026-12-22T02:40:31.715Z"
+    }
+   ],
+   "descoberto_em": "2026-12-22T02:40:31.715Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
    "id": "karol-g-sp-2027-02-12",
    "artista": "Karol G",
    "generos": [
@@ -1011,9 +1131,9 @@
    "data": "2027-02-13",
    "situacao": "em-breve",
    "ticketeira": "Ingresse",
-   "url_compra": null,
-   "url_compra_tipo": null,
-   "url_compra_origem": null,
+   "url_compra": "https://marinada.ingresse.com/",
+   "url_compra_tipo": "pagina_inicial",
+   "url_compra_origem": "link citado em tenhomaisdiscos",
    "vendas": [
     {
      "tipo": "geral",
@@ -1022,18 +1142,48 @@
     }
    ],
    "fontes": [
-    "tododiaumrock"
+    "tododiaumrock",
+    "tenhomaisdiscos"
    ],
    "referencias": [
     {
      "fonte": "tododiaumrock",
      "url": "https://tododiaumrock.com.br/marina-sena-anuncia-marinada-sua-festa-de-verao-em-sao-paulo-e-no-rio-de-janeiro/shows/",
      "em": "2026-12-20T18:39:08.999Z"
+    },
+    {
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/21/marina-sena-marinada-informacoes/",
+     "em": "2026-12-22T02:40:31.715Z"
     }
    ],
    "descoberto_em": "2026-12-20T18:39:08.999Z",
    "automatico": true,
-   "confianca": "imprensa"
+   "confianca": "confirmado",
+   "historico": [
+    {
+     "em": "2026-12-22T02:40:31.715Z",
+     "campo": "vendas",
+     "de": null,
+     "para": [
+      {
+       "tipo": "geral",
+       "parceiro": null,
+       "publico": null
+      }
+     ],
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/21/marina-sena-marinada-informacoes/"
+    },
+    {
+     "em": "2026-12-22T02:40:31.715Z",
+     "campo": "url_compra",
+     "de": null,
+     "para": "https://marinada.ingresse.com/",
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/21/marina-sena-marinada-informacoes/"
+    }
+   ]
   },
   {
    "id": "jack-johnson-rj-2027-02-16",
@@ -1405,9 +1555,9 @@
    "data": "2027-02-27",
    "situacao": "em-breve",
    "ticketeira": "Ingresse",
-   "url_compra": null,
-   "url_compra_tipo": null,
-   "url_compra_origem": null,
+   "url_compra": "https://marinada.ingresse.com/",
+   "url_compra_tipo": "pagina_inicial",
+   "url_compra_origem": "link citado em tenhomaisdiscos",
    "vendas": [
     {
      "tipo": "geral",
@@ -1416,18 +1566,48 @@
     }
    ],
    "fontes": [
-    "tododiaumrock"
+    "tododiaumrock",
+    "tenhomaisdiscos"
    ],
    "referencias": [
     {
      "fonte": "tododiaumrock",
      "url": "https://tododiaumrock.com.br/marina-sena-anuncia-marinada-sua-festa-de-verao-em-sao-paulo-e-no-rio-de-janeiro/shows/",
      "em": "2026-12-20T18:39:08.999Z"
+    },
+    {
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/21/marina-sena-marinada-informacoes/",
+     "em": "2026-12-22T02:40:31.715Z"
     }
    ],
    "descoberto_em": "2026-12-20T18:39:08.999Z",
    "automatico": true,
-   "confianca": "imprensa"
+   "confianca": "confirmado",
+   "historico": [
+    {
+     "em": "2026-12-22T02:40:31.715Z",
+     "campo": "vendas",
+     "de": null,
+     "para": [
+      {
+       "tipo": "geral",
+       "parceiro": null,
+       "publico": null
+      }
+     ],
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/21/marina-sena-marinada-informacoes/"
+    },
+    {
+     "em": "2026-12-22T02:40:31.715Z",
+     "campo": "url_compra",
+     "de": null,
+     "para": "https://marinada.ingresse.com/",
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/21/marina-sena-marinada-informacoes/"
+    }
+   ]
   },
   {
    "id": "placebo-porto-alegre-2027-02-28",
