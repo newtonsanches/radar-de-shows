@@ -156,13 +156,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 11,
-    "itens_lidos": 110,
-    "relevantes": 22,
-    "fatos": 14,
+    "execucoes": 12,
+    "itens_lidos": 120,
+    "relevantes": 25,
+    "fatos": 15,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-22T02:40:31.715Z",
+    "ultima_execucao": "2026-12-22T16:42:34.035Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -177,13 +177,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 11,
-    "itens_lidos": 110,
-    "relevantes": 7,
+    "execucoes": 12,
+    "itens_lidos": 120,
+    "relevantes": 10,
     "fatos": 2,
     "confirmados": 2,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-22T02:40:31.715Z",
+    "ultima_execucao": "2026-12-22T16:42:34.035Z",
     "ultimo_erro": null,
     "conflitos": 1
    },
@@ -199,13 +199,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 11,
-    "itens_lidos": 110,
-    "relevantes": 52,
+    "execucoes": 12,
+    "itens_lidos": 120,
+    "relevantes": 55,
     "fatos": 10,
     "confirmados": 1,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-22T02:40:31.715Z",
+    "ultima_execucao": "2026-12-22T16:42:34.035Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -220,13 +220,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 11,
-    "itens_lidos": 90,
-    "relevantes": 53,
+    "execucoes": 12,
+    "itens_lidos": 100,
+    "relevantes": 55,
     "fatos": 13,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-22T02:40:31.715Z",
+    "ultima_execucao": "2026-12-22T16:42:34.035Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -242,13 +242,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 11,
-    "itens_lidos": 108,
-    "relevantes": 28,
+    "execucoes": 12,
+    "itens_lidos": 120,
+    "relevantes": 31,
     "fatos": 2,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-22T02:40:31.715Z",
+    "ultima_execucao": "2026-12-22T16:42:34.035Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -264,13 +264,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 11,
-    "itens_lidos": 90,
-    "relevantes": 54,
+    "execucoes": 12,
+    "itens_lidos": 100,
+    "relevantes": 57,
     "fatos": 1,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-22T02:40:31.715Z",
+    "ultima_execucao": "2026-12-22T16:42:34.035Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -301,13 +301,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 11,
-    "itens_lidos": 935,
-    "relevantes": 935,
-    "fatos": 935,
+    "execucoes": 12,
+    "itens_lidos": 1020,
+    "relevantes": 1020,
+    "fatos": 1020,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-22T02:40:31.715Z",
+    "ultima_execucao": "2026-12-22T16:42:34.035Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -353,13 +353,14 @@
   },
   {
    "dominio": "tmd.qa",
-   "tipo": "imprensa",
-   "mencoes": 3,
+   "tipo": "ticketeira",
+   "mencoes": 4,
    "citado_por": [
     "tenhomaisdiscos"
    ],
    "exemplos": [
-    "https://tmd.qa/planetabrasil27"
+    "https://tmd.qa/planetabrasil27",
+    "https://tmd.qa/Faith-No-More-Ingressos-Banners"
    ],
    "primeira_vez": "2026-12-17T19:05:45.456Z",
    "situacao": "observando"
@@ -432,7 +433,7 @@
   {
    "dominio": "tenhomaisdiscosqueamigos.com",
    "tipo": "imprensa",
-   "mencoes": 5,
+   "mencoes": 6,
    "citado_por": [
     "igormiranda"
    ],
@@ -461,7 +462,7 @@
   {
    "dominio": "cnnbrasil.com.br",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],
@@ -474,7 +475,7 @@
   {
    "dominio": "poder360.com.br",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],
@@ -487,7 +488,7 @@
   {
    "dominio": "conib.org.br",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],
@@ -500,7 +501,7 @@
   {
    "dominio": "www1.folha.uol.com.br",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],
@@ -513,7 +514,7 @@
   {
    "dominio": "metropoles.com",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],
@@ -526,7 +527,7 @@
   {
    "dominio": "billboard.com",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],
@@ -539,7 +540,7 @@
   {
    "dominio": "theguardian.com",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],
@@ -552,7 +553,7 @@
   {
    "dominio": "bdsmovement.net",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],
@@ -565,7 +566,7 @@
   {
    "dominio": "haaretz.com",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],
@@ -578,7 +579,7 @@
   {
    "dominio": "dailymail.co.uk",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],
@@ -591,7 +592,7 @@
   {
    "dominio": "jpost.com",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],
@@ -604,7 +605,7 @@
   {
    "dominio": "thedailybeast.com",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],
@@ -617,7 +618,7 @@
   {
    "dominio": "faroutmagazine.co.uk",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],
@@ -630,7 +631,7 @@
   {
    "dominio": "rogerwaters.com",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],
@@ -638,6 +639,32 @@
     "https://rogerwaters.com/just-to-be-clear/"
    ],
    "primeira_vez": "2026-12-21T18:54:27.375Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "us.list-manage.com",
+   "tipo": "ticketeira",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://us.list-manage.com/hFsNLSNTlWT?e=f4f9373fc5&c2id=709504965f5891b05511f3c2162c3afd"
+   ],
+   "primeira_vez": "2026-12-22T16:42:34.035Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "loudersound.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "tenhomaisdiscos"
+   ],
+   "exemplos": [
+    "https://www.loudersound.com/bands-artists/live-performances/faith-no-more-setlist-first-show-in-10-years"
+   ],
+   "primeira_vez": "2026-12-22T16:42:34.035Z",
    "situacao": "observando"
   }
  ]

@@ -1,6 +1,37 @@
 {
  "execucoes": [
   {
+   "em": "2026-12-22T16:42:34.035Z",
+   "ia": "gemini",
+   "artigos_lidos_com_ia": 5,
+   "busca_idolos": {
+    "idolos": 0,
+    "buscas": 0,
+    "artigos": 0,
+    "noticias_novas": 0,
+    "erros": 0
+   },
+   "fatos": 86,
+   "por_fonte": {
+    "igormiranda": 1,
+    "tenhomaisdiscos": 0,
+    "moodgate": 0,
+    "tododiaumrock": 0,
+    "lazcult": 0,
+    "sonoridade": 0,
+    "prevenda2027": 85
+   },
+   "novos": [],
+   "atualizados": [],
+   "cancelados": [],
+   "alertas": [],
+   "links_oficiais": [],
+   "conflitos": [],
+   "pendentes_novos": 0,
+   "aprendizado": [],
+   "avisos": []
+  },
+  {
    "em": "2026-12-22T02:40:31.715Z",
    "ia": "gemini",
    "artigos_lidos_com_ia": 2,
@@ -37,18 +68,8 @@
     "marina-sena-rio-de-janeiro-2027-02-13",
     "marina-sena-sao-paulo-2027-02-27"
    ],
-   "conflitos": [
-    {
-     "id": "marina-sena-rio-de-janeiro-2027-02-13",
-     "campo": "local",
-     "atual": "Museu de Arte Moderna do Rio de Janeiro (MAM)",
-     "fonte": "tenhomaisdiscos",
-     "diz": "Jardins do Museu de Arte Moderna"
-    }
-   ],
    "pendentes_novos": 1,
-   "aprendizado": [],
-   "avisos": []
+   "aprendizado": []
   },
   {
    "em": "2026-12-21T18:54:27.375Z",
@@ -391,9 +412,9 @@
   }
  ],
  "ultima": {
-  "em": "2026-12-22T02:40:31.715Z",
+  "em": "2026-12-22T16:42:34.035Z",
   "ia": "gemini",
-  "artigos_lidos_com_ia": 2,
+  "artigos_lidos_com_ia": 5,
   "busca_idolos": {
    "idolos": 0,
    "buscas": 0,
@@ -401,42 +422,23 @@
    "noticias_novas": 0,
    "erros": 0
   },
-  "fatos": 93,
+  "fatos": 86,
   "por_fonte": {
    "igormiranda": 1,
-   "tenhomaisdiscos": 2,
+   "tenhomaisdiscos": 0,
    "moodgate": 0,
-   "tododiaumrock": 5,
+   "tododiaumrock": 0,
    "lazcult": 0,
    "sonoridade": 0,
    "prevenda2027": 85
   },
-  "novos": [
-   "alesso-florianopolis-2027-02-06",
-   "alesso-valinhos-2027-02-06",
-   "alesso-salvador-2027-02-08",
-   "alesso-rio-de-janeiro-2027-02-09"
-  ],
-  "atualizados": [
-   "marina-sena-rio-de-janeiro-2027-02-13",
-   "marina-sena-sao-paulo-2027-02-27"
-  ],
+  "novos": [],
+  "atualizados": [],
   "cancelados": [],
   "alertas": [],
-  "links_oficiais": [
-   "marina-sena-rio-de-janeiro-2027-02-13",
-   "marina-sena-sao-paulo-2027-02-27"
-  ],
-  "conflitos": [
-   {
-    "id": "marina-sena-rio-de-janeiro-2027-02-13",
-    "campo": "local",
-    "atual": "Museu de Arte Moderna do Rio de Janeiro (MAM)",
-    "fonte": "tenhomaisdiscos",
-    "diz": "Jardins do Museu de Arte Moderna"
-   }
-  ],
-  "pendentes_novos": 1,
+  "links_oficiais": [],
+  "conflitos": [],
+  "pendentes_novos": 0,
   "aprendizado": [],
   "avisos": []
  }
