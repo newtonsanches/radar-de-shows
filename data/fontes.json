@@ -156,13 +156,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 13,
-    "itens_lidos": 130,
-    "relevantes": 28,
+    "execucoes": 14,
+    "itens_lidos": 140,
+    "relevantes": 31,
     "fatos": 16,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-23T01:21:03.811Z",
+    "ultima_execucao": "2026-12-23T16:35:00.750Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -177,13 +177,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 13,
-    "itens_lidos": 130,
-    "relevantes": 14,
+    "execucoes": 14,
+    "itens_lidos": 140,
+    "relevantes": 17,
     "fatos": 3,
     "confirmados": 2,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-23T01:21:03.811Z",
+    "ultima_execucao": "2026-12-23T16:35:00.750Z",
     "ultimo_erro": null,
     "conflitos": 1
    },
@@ -199,13 +199,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 13,
-    "itens_lidos": 130,
-    "relevantes": 57,
+    "execucoes": 14,
+    "itens_lidos": 140,
+    "relevantes": 60,
     "fatos": 16,
     "confirmados": 7,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-23T01:21:03.811Z",
+    "ultima_execucao": "2026-12-23T16:35:00.750Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -220,13 +220,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 13,
-    "itens_lidos": 110,
-    "relevantes": 57,
+    "execucoes": 14,
+    "itens_lidos": 120,
+    "relevantes": 59,
     "fatos": 13,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-23T01:21:03.811Z",
+    "ultima_execucao": "2026-12-23T16:35:00.750Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -242,13 +242,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 13,
-    "itens_lidos": 132,
-    "relevantes": 34,
+    "execucoes": 14,
+    "itens_lidos": 144,
+    "relevantes": 37,
     "fatos": 2,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-23T01:21:03.811Z",
+    "ultima_execucao": "2026-12-23T16:35:00.750Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -264,13 +264,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 13,
-    "itens_lidos": 110,
-    "relevantes": 60,
+    "execucoes": 14,
+    "itens_lidos": 120,
+    "relevantes": 62,
     "fatos": 4,
     "confirmados": 2,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-23T01:21:03.811Z",
+    "ultima_execucao": "2026-12-23T16:35:00.750Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -301,13 +301,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 13,
-    "itens_lidos": 1105,
-    "relevantes": 1105,
-    "fatos": 1105,
+    "execucoes": 14,
+    "itens_lidos": 1190,
+    "relevantes": 1190,
+    "fatos": 1190,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-23T01:21:03.811Z",
+    "ultima_execucao": "2026-12-23T16:35:00.750Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -335,6 +335,26 @@
    },
    "confianca": 0.5,
    "motivo_pausa": "5 erros seguidos (site bloqueou o robô)"
+  },
+  {
+   "id": "loudersoundcom",
+   "nome": "loudersound.com",
+   "tipo": "imprensa",
+   "metodo": "rss",
+   "url": "https://www.loudersound.com/feeds.xml",
+   "situacao": "em_teste",
+   "origem": "aprendida em 2026-12-23 (citada 3x)",
+   "estatisticas": {
+    "execucoes": 0,
+    "itens_lidos": 0,
+    "relevantes": 0,
+    "fatos": 0,
+    "confirmados": 0,
+    "erros_seguidos": 0,
+    "ultima_execucao": null,
+    "ultimo_erro": null
+   },
+   "confianca": 0.5
   }
  ],
  "candidatas": [
@@ -354,7 +374,7 @@
   {
    "dominio": "tmd.qa",
    "tipo": "ticketeira",
-   "mencoes": 6,
+   "mencoes": 7,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -382,7 +402,7 @@
   {
    "dominio": "buyticketbrasil.com",
    "tipo": "ticketeira",
-   "mencoes": 20,
+   "mencoes": 21,
    "citado_por": [
     "moodgate"
    ],
@@ -645,7 +665,7 @@
   {
    "dominio": "us.list-manage.com",
    "tipo": "ticketeira",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],
@@ -658,14 +678,55 @@
   {
    "dominio": "loudersound.com",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
-    "tenhomaisdiscos"
+    "tenhomaisdiscos",
+    "igormiranda"
    ],
    "exemplos": [
-    "https://www.loudersound.com/bands-artists/live-performances/faith-no-more-setlist-first-show-in-10-years"
+    "https://www.loudersound.com/bands-artists/live-performances/faith-no-more-setlist-first-show-in-10-years",
+    "https://www.loudersound.com/bands-artists/i-think-theyre-great-i-love-them-rush-star-geddy-lee-is-addicted-to-fellow-canadians-angine-de-poitrine"
    ],
    "primeira_vez": "2026-12-22T16:42:34.035Z",
+   "situacao": "promovida"
+  },
+  {
+   "dominio": "meaple.com.br",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://meaple.com.br/johnbullfloripa/jelusick-south-america-tour-2027"
+   ],
+   "primeira_vez": "2026-12-23T16:35:00.750Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "futuro.cl",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.futuro.cl/"
+   ],
+   "primeira_vez": "2026-12-23T16:35:00.750Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "cultmtl.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://cultmtl.com/2026/04/throw-up-your-triangles-for-microtonal-rock-stars-and-masters-of-the-internet-angine-de-poitrine/"
+   ],
+   "primeira_vez": "2026-12-23T16:35:00.750Z",
    "situacao": "observando"
   }
  ]

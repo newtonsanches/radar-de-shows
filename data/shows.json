@@ -42,6 +42,11 @@
    "nome": "Billboard Brasil",
    "url": "https://billboard.com.br/feed/",
    "tipo": "imprensa"
+  },
+  "loudersoundcom": {
+   "nome": "loudersound.com",
+   "url": "https://www.loudersound.com/feeds.xml",
+   "tipo": "imprensa"
   }
  },
  "shows": [
