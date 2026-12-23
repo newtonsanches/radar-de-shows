@@ -61,6 +61,27 @@
    "fonte": "tododiaumrock",
    "fonte_url": "https://tododiaumrock.com.br/alesso-anuncia-turne-de-carnaval-pelo-brasil-com-cinco-shows-em-2027/shows/",
    "em": "2026-12-22T02:40:31.715Z"
+  },
+  {
+   "chave": "lebanon-hanover|2027-02-13|",
+   "tipo": "show",
+   "artista": "Lebanon Hanover",
+   "cidade": null,
+   "uf": null,
+   "local": "VIP Station",
+   "data": "2027-02-13",
+   "data_fim": null,
+   "generos": [
+    "Indie/Alternativo"
+   ],
+   "ticketeira": null,
+   "url_oficial": null,
+   "situacao": null,
+   "trecho": "mais uma apresentação, marcada para o dia 13 de fevereiro de 2027, no VIP Station",
+   "vendas": [],
+   "fonte": "sonoridade",
+   "fonte_url": "https://sonoridadeunderground.com.br/2026/12/21/o-que-esperar-do-show-do-lebanon-hanover-no-brasil-em-2027/?utm_source=rss&utm_medium=rss&utm_campaign=o-que-esperar-do-show-do-lebanon-hanover-no-brasil-em-2027",
+   "em": "2026-12-23T01:21:03.811Z"
   }
  ]
 }

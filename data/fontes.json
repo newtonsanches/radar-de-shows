@@ -156,13 +156,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 12,
-    "itens_lidos": 120,
-    "relevantes": 25,
-    "fatos": 15,
+    "execucoes": 13,
+    "itens_lidos": 130,
+    "relevantes": 28,
+    "fatos": 16,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-22T16:42:34.035Z",
+    "ultima_execucao": "2026-12-23T01:21:03.811Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -177,13 +177,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 12,
-    "itens_lidos": 120,
-    "relevantes": 10,
-    "fatos": 2,
+    "execucoes": 13,
+    "itens_lidos": 130,
+    "relevantes": 14,
+    "fatos": 3,
     "confirmados": 2,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-22T16:42:34.035Z",
+    "ultima_execucao": "2026-12-23T01:21:03.811Z",
     "ultimo_erro": null,
     "conflitos": 1
    },
@@ -199,17 +199,17 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 12,
-    "itens_lidos": 120,
-    "relevantes": 55,
-    "fatos": 10,
-    "confirmados": 1,
+    "execucoes": 13,
+    "itens_lidos": 130,
+    "relevantes": 57,
+    "fatos": 16,
+    "confirmados": 7,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-22T16:42:34.035Z",
+    "ultima_execucao": "2026-12-23T01:21:03.811Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
-   "confianca": 0.67
+   "confianca": 0.89
   },
   {
    "id": "tododiaumrock",
@@ -220,13 +220,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 12,
-    "itens_lidos": 100,
-    "relevantes": 55,
+    "execucoes": 13,
+    "itens_lidos": 110,
+    "relevantes": 57,
     "fatos": 13,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-22T16:42:34.035Z",
+    "ultima_execucao": "2026-12-23T01:21:03.811Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -242,13 +242,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 12,
-    "itens_lidos": 120,
-    "relevantes": 31,
+    "execucoes": 13,
+    "itens_lidos": 132,
+    "relevantes": 34,
     "fatos": 2,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-22T16:42:34.035Z",
+    "ultima_execucao": "2026-12-23T01:21:03.811Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -264,17 +264,17 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 12,
-    "itens_lidos": 100,
-    "relevantes": 57,
-    "fatos": 1,
-    "confirmados": 0,
+    "execucoes": 13,
+    "itens_lidos": 110,
+    "relevantes": 60,
+    "fatos": 4,
+    "confirmados": 2,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-22T16:42:34.035Z",
+    "ultima_execucao": "2026-12-23T01:21:03.811Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
-   "confianca": 0.5,
+   "confianca": 0.75,
    "busca": true
   },
   {
@@ -301,13 +301,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 12,
-    "itens_lidos": 1020,
-    "relevantes": 1020,
-    "fatos": 1020,
+    "execucoes": 13,
+    "itens_lidos": 1105,
+    "relevantes": 1105,
+    "fatos": 1105,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-22T16:42:34.035Z",
+    "ultima_execucao": "2026-12-23T01:21:03.811Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -354,13 +354,14 @@
   {
    "dominio": "tmd.qa",
    "tipo": "ticketeira",
-   "mencoes": 4,
+   "mencoes": 6,
    "citado_por": [
     "tenhomaisdiscos"
    ],
    "exemplos": [
     "https://tmd.qa/planetabrasil27",
-    "https://tmd.qa/Faith-No-More-Ingressos-Banners"
+    "https://tmd.qa/Faith-No-More-Ingressos-Banners",
+    "https://tmd.qa/Levitation-Brasil-Site"
    ],
    "primeira_vez": "2026-12-17T19:05:45.456Z",
    "situacao": "observando"
@@ -381,7 +382,7 @@
   {
    "dominio": "buyticketbrasil.com",
    "tipo": "ticketeira",
-   "mencoes": 19,
+   "mencoes": 20,
    "citado_por": [
     "moodgate"
    ],
@@ -433,7 +434,7 @@
   {
    "dominio": "tenhomaisdiscosqueamigos.com",
    "tipo": "imprensa",
-   "mencoes": 6,
+   "mencoes": 7,
    "citado_por": [
     "igormiranda"
    ],
@@ -462,7 +463,7 @@
   {
    "dominio": "cnnbrasil.com.br",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "igormiranda"
    ],
@@ -475,7 +476,7 @@
   {
    "dominio": "poder360.com.br",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "igormiranda"
    ],
@@ -488,7 +489,7 @@
   {
    "dominio": "conib.org.br",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "igormiranda"
    ],
@@ -501,7 +502,7 @@
   {
    "dominio": "www1.folha.uol.com.br",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "igormiranda"
    ],
@@ -514,7 +515,7 @@
   {
    "dominio": "metropoles.com",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "igormiranda"
    ],
@@ -527,7 +528,7 @@
   {
    "dominio": "billboard.com",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "igormiranda"
    ],
@@ -540,7 +541,7 @@
   {
    "dominio": "theguardian.com",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "igormiranda"
    ],
@@ -553,7 +554,7 @@
   {
    "dominio": "bdsmovement.net",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "igormiranda"
    ],
@@ -566,7 +567,7 @@
   {
    "dominio": "haaretz.com",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "igormiranda"
    ],
@@ -579,7 +580,7 @@
   {
    "dominio": "dailymail.co.uk",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "igormiranda"
    ],
@@ -592,7 +593,7 @@
   {
    "dominio": "jpost.com",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "igormiranda"
    ],
@@ -605,7 +606,7 @@
   {
    "dominio": "thedailybeast.com",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "igormiranda"
    ],
@@ -618,7 +619,7 @@
   {
    "dominio": "faroutmagazine.co.uk",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "igormiranda"
    ],
@@ -631,7 +632,7 @@
   {
    "dominio": "rogerwaters.com",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "igormiranda"
    ],
@@ -644,7 +645,7 @@
   {
    "dominio": "us.list-manage.com",
    "tipo": "ticketeira",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "igormiranda"
    ],
@@ -657,7 +658,7 @@
   {
    "dominio": "loudersound.com",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "tenhomaisdiscos"
    ],

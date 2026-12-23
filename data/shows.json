@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-22",
+ "atualizado_em": "2026-12-23",
  "aviso": "Dados reunidos de fontes públicas em 17/12/2026. Sempre confira no site oficial da venda antes de comprar.",
  "fontes": {
   "igormiranda": {
@@ -461,7 +461,8 @@
     }
    ],
    "fontes": [
-    "prevenda2027"
+    "prevenda2027",
+    "moodgate"
    ],
    "referencias": [
     {
@@ -473,9 +474,14 @@
      "fonte": "prevenda2027",
      "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
      "em": "2026-12-17T19:05:45.456Z"
+    },
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/22/rush-sao-paulo-fifty-something-tour/?utm_source=rss&utm_medium=rss&utm_campaign=rush-sao-paulo-fifty-something-tour",
+     "em": "2026-12-23T01:21:03.811Z"
     }
    ],
-   "confianca": "agregador"
+   "confianca": "confirmado"
   },
   {
    "id": "dominguinho-bsb-2027-01-23",
@@ -509,6 +515,43 @@
    "confianca": "agregador"
   },
   {
+   "id": "melvins-sao-paulo-2027-01-23",
+   "artista": "Melvins",
+   "generos": [
+    "Rock",
+    "Metal"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Komplexo Tempo",
+   "data": "2027-01-23",
+   "situacao": "a-venda",
+   "ticketeira": "Fastix",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [
+    {
+     "tipo": "geral",
+     "parceiro": null,
+     "publico": null
+    }
+   ],
+   "fontes": [
+    "tenhomaisdiscos"
+   ],
+   "referencias": [
+    {
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/22/buzz-osborne-dura-revelacao-morte-kurt-cobain/",
+     "em": "2026-12-23T01:21:03.811Z"
+    }
+   ],
+   "descoberto_em": "2026-12-23T01:21:03.811Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
    "id": "rush-sp-2027-01-24",
    "artista": "Rush",
    "generos": [
@@ -518,7 +561,7 @@
    "uf": "SP",
    "local": "Nubank Parque",
    "data": "2027-01-24",
-   "situacao": "a-venda",
+   "situacao": "esgotado",
    "ticketeira": "Eventim",
    "vendas": [
     {
@@ -529,7 +572,8 @@
     }
    ],
    "fontes": [
-    "prevenda2027"
+    "prevenda2027",
+    "moodgate"
    ],
    "referencias": [
     {
@@ -541,9 +585,24 @@
      "fonte": "prevenda2027",
      "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
      "em": "2026-12-17T19:05:45.456Z"
+    },
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/22/rush-sao-paulo-fifty-something-tour/?utm_source=rss&utm_medium=rss&utm_campaign=rush-sao-paulo-fifty-something-tour",
+     "em": "2026-12-23T01:21:03.811Z"
     }
    ],
-   "confianca": "agregador"
+   "confianca": "confirmado",
+   "historico": [
+    {
+     "em": "2026-12-23T01:21:03.811Z",
+     "campo": "situacao",
+     "de": "a-venda",
+     "para": "esgotado",
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/22/rush-sao-paulo-fifty-something-tour/?utm_source=rss&utm_medium=rss&utm_campaign=rush-sao-paulo-fifty-something-tour"
+    }
+   ]
   },
   {
    "id": "anitta-rio-de-janeiro-2027-01-24",
@@ -598,7 +657,8 @@
     }
    ],
    "fontes": [
-    "prevenda2027"
+    "prevenda2027",
+    "moodgate"
    ],
    "referencias": [
     {
@@ -610,9 +670,14 @@
      "fonte": "prevenda2027",
      "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
      "em": "2026-12-17T19:05:45.456Z"
+    },
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/22/rush-sao-paulo-fifty-something-tour/?utm_source=rss&utm_medium=rss&utm_campaign=rush-sao-paulo-fifty-something-tour",
+     "em": "2026-12-23T01:21:03.811Z"
     }
    ],
-   "confianca": "agregador"
+   "confianca": "confirmado"
   },
   {
    "id": "freya-skye-sao-paulo-2027-01-27",
@@ -664,7 +729,8 @@
     }
    ],
    "fontes": [
-    "prevenda2027"
+    "prevenda2027",
+    "moodgate"
    ],
    "referencias": [
     {
@@ -676,9 +742,14 @@
      "fonte": "prevenda2027",
      "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
      "em": "2026-12-17T19:05:45.456Z"
+    },
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/22/rush-sao-paulo-fifty-something-tour/?utm_source=rss&utm_medium=rss&utm_campaign=rush-sao-paulo-fifty-something-tour",
+     "em": "2026-12-23T01:21:03.811Z"
     }
    ],
-   "confianca": "agregador"
+   "confianca": "confirmado"
   },
   {
    "id": "ney-sp-2027-01-30",
@@ -868,7 +939,8 @@
    ],
    "fontes": [
     "prevenda2027",
-    "igormiranda"
+    "igormiranda",
+    "moodgate"
    ],
    "referencias": [
     {
@@ -885,6 +957,11 @@
      "fonte": "prevenda2027",
      "url": "https://prevenda2027.com/br/calendario-2027/fevereiro/",
      "em": "2026-12-17T19:05:45.456Z"
+    },
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/22/rush-sao-paulo-fifty-something-tour/?utm_source=rss&utm_medium=rss&utm_campaign=rush-sao-paulo-fifty-something-tour",
+     "em": "2026-12-23T01:21:03.811Z"
     }
    ],
    "alertas": [
@@ -921,7 +998,8 @@
    ],
    "fontes": [
     "prevenda2027",
-    "igormiranda"
+    "igormiranda",
+    "moodgate"
    ],
    "referencias": [
     {
@@ -938,6 +1016,11 @@
      "fonte": "prevenda2027",
      "url": "https://prevenda2027.com/br/calendario-2027/fevereiro/",
      "em": "2026-12-17T19:05:45.456Z"
+    },
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/22/rush-sao-paulo-fifty-something-tour/?utm_source=rss&utm_medium=rss&utm_campaign=rush-sao-paulo-fifty-something-tour",
+     "em": "2026-12-23T01:21:03.811Z"
     }
    ],
    "historico": [
@@ -2253,18 +2336,24 @@
    "url_compra_origem": null,
    "vendas": [],
    "fontes": [
-    "tododiaumrock"
+    "tododiaumrock",
+    "sonoridade"
    ],
    "referencias": [
     {
      "fonte": "tododiaumrock",
      "url": "https://tododiaumrock.com.br/pain-of-salvation-e-soen-anunciam-show-conjunto-em-sao-paulo/shows/",
      "em": "2026-12-20T18:39:08.999Z"
+    },
+    {
+     "fonte": "sonoridade",
+     "url": "https://sonoridadeunderground.com.br/2026/12/22/pain-of-salvation-e-soen-farao-side-show-especial-em-sao-paulo/?utm_source=rss&utm_medium=rss&utm_campaign=pain-of-salvation-e-soen-farao-side-show-especial-em-sao-paulo",
+     "em": "2026-12-23T01:21:03.811Z"
     }
    ],
    "descoberto_em": "2026-12-20T18:39:08.999Z",
    "automatico": true,
-   "confianca": "imprensa"
+   "confianca": "confirmado"
   },
   {
    "id": "soen-sao-paulo-2027-04-22",
@@ -2283,18 +2372,24 @@
    "url_compra_origem": null,
    "vendas": [],
    "fontes": [
-    "tododiaumrock"
+    "tododiaumrock",
+    "sonoridade"
    ],
    "referencias": [
     {
      "fonte": "tododiaumrock",
      "url": "https://tododiaumrock.com.br/pain-of-salvation-e-soen-anunciam-show-conjunto-em-sao-paulo/shows/",
      "em": "2026-12-20T18:39:08.999Z"
+    },
+    {
+     "fonte": "sonoridade",
+     "url": "https://sonoridadeunderground.com.br/2026/12/22/pain-of-salvation-e-soen-farao-side-show-especial-em-sao-paulo/?utm_source=rss&utm_medium=rss&utm_campaign=pain-of-salvation-e-soen-farao-side-show-especial-em-sao-paulo",
+     "em": "2026-12-23T01:21:03.811Z"
     }
    ],
    "descoberto_em": "2026-12-20T18:39:08.999Z",
    "automatico": true,
-   "confianca": "imprensa"
+   "confianca": "confirmado"
   },
   {
    "id": "revisiting-creedence-sao-paulo-2027-04-22",

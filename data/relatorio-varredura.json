@@ -1,6 +1,41 @@
 {
  "execucoes": [
   {
+   "em": "2026-12-23T01:21:03.811Z",
+   "ia": "gemini",
+   "artigos_lidos_com_ia": 6,
+   "busca_idolos": {
+    "idolos": 0,
+    "buscas": 0,
+    "artigos": 0,
+    "noticias_novas": 0,
+    "erros": 0
+   },
+   "fatos": 96,
+   "por_fonte": {
+    "igormiranda": 1,
+    "tenhomaisdiscos": 1,
+    "moodgate": 6,
+    "tododiaumrock": 0,
+    "lazcult": 0,
+    "sonoridade": 3,
+    "prevenda2027": 85
+   },
+   "novos": [
+    "melvins-sao-paulo-2027-01-23"
+   ],
+   "atualizados": [
+    "rush-sp-2027-01-24"
+   ],
+   "cancelados": [],
+   "alertas": [],
+   "links_oficiais": [],
+   "conflitos": [],
+   "pendentes_novos": 1,
+   "aprendizado": [],
+   "avisos": []
+  },
+  {
    "em": "2026-12-22T16:42:34.035Z",
    "ia": "gemini",
    "artigos_lidos_com_ia": 5,
@@ -26,10 +61,8 @@
    "cancelados": [],
    "alertas": [],
    "links_oficiais": [],
-   "conflitos": [],
    "pendentes_novos": 0,
-   "aprendizado": [],
-   "avisos": []
+   "aprendizado": []
   },
   {
    "em": "2026-12-22T02:40:31.715Z",
@@ -412,9 +445,9 @@
   }
  ],
  "ultima": {
-  "em": "2026-12-22T16:42:34.035Z",
+  "em": "2026-12-23T01:21:03.811Z",
   "ia": "gemini",
-  "artigos_lidos_com_ia": 5,
+  "artigos_lidos_com_ia": 6,
   "busca_idolos": {
    "idolos": 0,
    "buscas": 0,
@@ -422,23 +455,27 @@
    "noticias_novas": 0,
    "erros": 0
   },
-  "fatos": 86,
+  "fatos": 96,
   "por_fonte": {
    "igormiranda": 1,
-   "tenhomaisdiscos": 0,
-   "moodgate": 0,
+   "tenhomaisdiscos": 1,
+   "moodgate": 6,
    "tododiaumrock": 0,
    "lazcult": 0,
-   "sonoridade": 0,
+   "sonoridade": 3,
    "prevenda2027": 85
   },
-  "novos": [],
-  "atualizados": [],
+  "novos": [
+   "melvins-sao-paulo-2027-01-23"
+  ],
+  "atualizados": [
+   "rush-sp-2027-01-24"
+  ],
   "cancelados": [],
   "alertas": [],
   "links_oficiais": [],
   "conflitos": [],
-  "pendentes_novos": 0,
+  "pendentes_novos": 1,
   "aprendizado": [],
   "avisos": []
  }
