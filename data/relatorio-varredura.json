@@ -1,6 +1,49 @@
 {
  "execucoes": [
   {
+   "em": "2026-12-24T01:25:03.859Z",
+   "ia": "gemini",
+   "artigos_lidos_com_ia": 20,
+   "busca_idolos": {
+    "idolos": 22,
+    "buscas": 88,
+    "artigos": 78,
+    "noticias_novas": 78,
+    "erros": 0
+   },
+   "fatos": 91,
+   "por_fonte": {
+    "igormiranda": 0,
+    "tenhomaisdiscos": 0,
+    "moodgate": 0,
+    "tododiaumrock": 0,
+    "lazcult": 0,
+    "sonoridade": 0,
+    "prevenda2027": 85,
+    "loudersoundcom": 0
+   },
+   "novos": [
+    "festival-coolritiba-curitiba-2027-05-22",
+    "spotify-superfans-experience-sfx-sao-paulo-2027-01-22",
+    "gilberto-gil-belo-horizonte-2027-05-15",
+    "afropunk-brasil-salvador-2026-11-07",
+    "zeca-pagodinho-alcione-e-jorge-aragao-belo-horizonte-2026-11-28",
+    "zeca-pagodinho-alcione-e-jorge-aragao-salvador-2026-12-19"
+   ],
+   "atualizados": [
+    "zeca-pagodinho-alcione-e-jorge-aragao-salvador-2026-12-19"
+   ],
+   "cancelados": [],
+   "alertas": [],
+   "links_oficiais": [
+    "zeca-pagodinho-alcione-e-jorge-aragao-salvador-2026-12-19"
+   ],
+   "conflitos": [],
+   "pendentes_novos": 0,
+   "aprendizado": [],
+   "avisos": []
+  },
+  {
    "em": "2026-12-23T16:35:00.750Z",
    "ia": "gemini",
    "artigos_lidos_com_ia": 4,
@@ -26,12 +69,10 @@
    "cancelados": [],
    "alertas": [],
    "links_oficiais": [],
-   "conflitos": [],
    "pendentes_novos": 0,
    "aprendizado": [
     "Nova fonte de notícias em teste: loudersound.com"
-   ],
-   "avisos": []
+   ]
   },
   {
    "em": "2026-12-23T01:21:03.811Z",
@@ -476,17 +517,17 @@
   }
  ],
  "ultima": {
-  "em": "2026-12-23T16:35:00.750Z",
+  "em": "2026-12-24T01:25:03.859Z",
   "ia": "gemini",
-  "artigos_lidos_com_ia": 4,
+  "artigos_lidos_com_ia": 20,
   "busca_idolos": {
-   "idolos": 0,
-   "buscas": 0,
-   "artigos": 0,
-   "noticias_novas": 0,
+   "idolos": 22,
+   "buscas": 88,
+   "artigos": 78,
+   "noticias_novas": 78,
    "erros": 0
   },
-  "fatos": 85,
+  "fatos": 91,
   "por_fonte": {
    "igormiranda": 0,
    "tenhomaisdiscos": 0,
@@ -494,18 +535,28 @@
    "tododiaumrock": 0,
    "lazcult": 0,
    "sonoridade": 0,
-   "prevenda2027": 85
+   "prevenda2027": 85,
+   "loudersoundcom": 0
   },
-  "novos": [],
-  "atualizados": [],
+  "novos": [
+   "festival-coolritiba-curitiba-2027-05-22",
+   "spotify-superfans-experience-sfx-sao-paulo-2027-01-22",
+   "gilberto-gil-belo-horizonte-2027-05-15",
+   "afropunk-brasil-salvador-2026-11-07",
+   "zeca-pagodinho-alcione-e-jorge-aragao-belo-horizonte-2026-11-28",
+   "zeca-pagodinho-alcione-e-jorge-aragao-salvador-2026-12-19"
+  ],
+  "atualizados": [
+   "zeca-pagodinho-alcione-e-jorge-aragao-salvador-2026-12-19"
+  ],
   "cancelados": [],
   "alertas": [],
-  "links_oficiais": [],
+  "links_oficiais": [
+   "zeca-pagodinho-alcione-e-jorge-aragao-salvador-2026-12-19"
+  ],
   "conflitos": [],
   "pendentes_novos": 0,
-  "aprendizado": [
-   "Nova fonte de notícias em teste: loudersound.com"
-  ],
+  "aprendizado": [],
   "avisos": []
  }
 }

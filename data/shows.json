@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-23",
+ "atualizado_em": "2026-12-24",
  "aviso": "Dados reunidos de fontes públicas em 17/12/2026. Sempre confira no site oficial da venda antes de comprar.",
  "fontes": {
   "igormiranda": {
@@ -50,6 +50,107 @@
   }
  },
  "shows": [
+  {
+   "id": "afropunk-brasil-salvador-2026-11-07",
+   "artista": "AFROPUNK Brasil",
+   "generos": [
+    "Festival",
+    "Rap/Hip-hop",
+    "MPB",
+    "Eletrônica",
+    "Pop"
+   ],
+   "cidade": "Salvador",
+   "uf": "BA",
+   "local": "Parque de Exposições de Salvador",
+   "data": "2026-11-07",
+   "data_fim": "2026-11-08",
+   "situacao": "a-venda",
+   "ticketeira": "IDW Tickets",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [
+    {
+     "tipo": "geral",
+     "parceiro": null,
+     "publico": null
+    }
+   ],
+   "fontes": [
+    "tenhomaisdiscos"
+   ],
+   "referencias": [
+    {
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/11/03/afropunk-brasil-salvador-jorja-smith-gilberto-gil-kehlani-emicida/",
+     "em": "2026-12-24T01:25:03.859Z"
+    }
+   ],
+   "descoberto_em": "2026-12-24T01:25:03.859Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
+   "id": "zeca-pagodinho-alcione-e-jorge-aragao-belo-horizonte-2026-11-28",
+   "artista": "Zeca Pagodinho, Alcione e Jorge Aragão",
+   "generos": [
+    "Samba/Pagode"
+   ],
+   "cidade": "Belo Horizonte",
+   "uf": "MG",
+   "local": "Estádio Mineirão",
+   "data": "2026-11-28",
+   "situacao": "a-venda",
+   "ticketeira": "Eventim",
+   "url_compra": "https://www.eventim.com.br/artist/o-maior-encontro-do-samba/zeca-alcione-aragao-o-maior-encontro-do-samba-4087805/",
+   "url_compra_tipo": "evento",
+   "url_compra_origem": "link citado em tododiaumrock",
+   "vendas": [],
+   "fontes": [
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/zeca-pagodinho-alcione-e-jorge-aragao-levam-o-maior-encontro-do-samba-a-belo-horizonte/shows/",
+     "em": "2026-12-24T01:25:03.859Z"
+    }
+   ],
+   "descoberto_em": "2026-12-24T01:25:03.859Z",
+   "automatico": true,
+   "confianca": "oficial"
+  },
+  {
+   "id": "zeca-pagodinho-alcione-e-jorge-aragao-salvador-2026-12-19",
+   "artista": "Zeca Pagodinho, Alcione e Jorge Aragão",
+   "generos": [
+    "Samba/Pagode"
+   ],
+   "cidade": "Salvador",
+   "uf": "BA",
+   "local": "Arena Acelen Fonte Nova",
+   "data": "2026-12-19",
+   "situacao": "a-confirmar",
+   "ticketeira": "Eventim",
+   "url_compra": "https://www.eventim.com.br/artist/o-maior-encontro-do-samba/zeca-alcione-aragao-o-maior-encontro-do-samba-4087805/",
+   "url_compra_tipo": "evento",
+   "url_compra_origem": "mesma turnê (Belo Horizonte)",
+   "vendas": [],
+   "fontes": [
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/zeca-pagodinho-alcione-e-jorge-aragao-levam-o-maior-encontro-do-samba-a-belo-horizonte/shows/",
+     "em": "2026-12-24T01:25:03.859Z"
+    }
+   ],
+   "descoberto_em": "2026-12-24T01:25:03.859Z",
+   "automatico": true,
+   "confianca": "oficial"
+  },
   {
    "id": "carol-biazin-sao-paulo-2026-12-20",
    "artista": "Carol Biazin",
@@ -487,6 +588,44 @@
     }
    ],
    "confianca": "confirmado"
+  },
+  {
+   "id": "spotify-superfans-experience-sfx-sao-paulo-2027-01-22",
+   "artista": "Spotify Superfans Experience (SFX)",
+   "generos": [
+    "Festival",
+    "Pop"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Distrito Anhembi",
+   "data": "2027-01-22",
+   "data_fim": "2027-01-24",
+   "situacao": "a-venda",
+   "ticketeira": "Mundo Ticket",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [
+    {
+     "tipo": "geral",
+     "parceiro": null,
+     "publico": null
+    }
+   ],
+   "fontes": [
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/sfx-2027-veja-os-espacos-artistas-ingressos-e-experiencias-do-evento-do-spotify/eventos/",
+     "em": "2026-12-24T01:25:03.859Z"
+    }
+   ],
+   "descoberto_em": "2026-12-24T01:25:03.859Z",
+   "automatico": true,
+   "confianca": "imprensa"
   },
   {
    "id": "dominguinho-bsb-2027-01-23",
@@ -2780,6 +2919,49 @@
    "confianca": "imprensa"
   },
   {
+   "id": "gilberto-gil-belo-horizonte-2027-05-15",
+   "artista": "Gilberto Gil",
+   "generos": [
+    "MPB",
+    "Festival"
+   ],
+   "cidade": "Belo Horizonte",
+   "uf": "MG",
+   "local": null,
+   "data": "2027-05-15",
+   "data_fim": "2027-05-16",
+   "situacao": "em-breve",
+   "ticketeira": "Ticketmaster",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [
+    {
+     "tipo": "pre-venda",
+     "parceiro": "Fã Clube do Planeta",
+     "publico": "membros do Fã Clube do Planeta"
+    },
+    {
+     "tipo": "geral",
+     "parceiro": null,
+     "publico": null
+    }
+   ],
+   "fontes": [
+    "tenhomaisdiscos"
+   ],
+   "referencias": [
+    {
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/04/gilberto-gil-planeta-brasil-2027/",
+     "em": "2026-12-24T01:25:03.859Z"
+    }
+   ],
+   "descoberto_em": "2026-12-24T01:25:03.859Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
    "id": "c6-fest-sao-paulo-2027-05-20",
    "artista": "C6 Fest",
    "generos": [
@@ -2839,6 +3021,47 @@
      "url": "https://igormiranda.com.br/2026/12/c6-fest-2027-lineup/"
     }
    ]
+  },
+  {
+   "id": "festival-coolritiba-curitiba-2027-05-22",
+   "artista": "Festival Coolritiba",
+   "generos": [
+    "Festival",
+    "Pop",
+    "MPB",
+    "Rap/Hip-hop",
+    "Rock"
+   ],
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "local": "Pedreira Paulo Leminski",
+   "data": "2027-05-22",
+   "data_fim": "2027-05-23",
+   "situacao": "a-venda",
+   "ticketeira": "Sympla",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [
+    {
+     "tipo": "geral",
+     "parceiro": null,
+     "publico": null
+    }
+   ],
+   "fontes": [
+    "tenhomaisdiscos"
+   ],
+   "referencias": [
+    {
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/18/ingressos-coolritiba-2027/",
+     "em": "2026-12-24T01:25:03.859Z"
+    }
+   ],
+   "descoberto_em": "2026-12-24T01:25:03.859Z",
+   "automatico": true,
+   "confianca": "imprensa"
   },
   {
    "id": "tarja-sp-2027-05-29",

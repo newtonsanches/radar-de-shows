@@ -156,13 +156,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 14,
-    "itens_lidos": 140,
-    "relevantes": 31,
+    "execucoes": 15,
+    "itens_lidos": 150,
+    "relevantes": 34,
     "fatos": 16,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-23T16:35:00.750Z",
+    "ultima_execucao": "2026-12-24T01:25:03.859Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -177,13 +177,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 14,
-    "itens_lidos": 140,
-    "relevantes": 17,
+    "execucoes": 15,
+    "itens_lidos": 150,
+    "relevantes": 19,
     "fatos": 3,
     "confirmados": 2,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-23T16:35:00.750Z",
+    "ultima_execucao": "2026-12-24T01:25:03.859Z",
     "ultimo_erro": null,
     "conflitos": 1
    },
@@ -199,13 +199,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 14,
-    "itens_lidos": 140,
-    "relevantes": 60,
+    "execucoes": 15,
+    "itens_lidos": 150,
+    "relevantes": 63,
     "fatos": 16,
     "confirmados": 7,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-23T16:35:00.750Z",
+    "ultima_execucao": "2026-12-24T01:25:03.859Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -220,13 +220,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 14,
-    "itens_lidos": 120,
-    "relevantes": 59,
+    "execucoes": 15,
+    "itens_lidos": 130,
+    "relevantes": 61,
     "fatos": 13,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-23T16:35:00.750Z",
+    "ultima_execucao": "2026-12-24T01:25:03.859Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -242,13 +242,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 14,
-    "itens_lidos": 144,
-    "relevantes": 37,
+    "execucoes": 15,
+    "itens_lidos": 156,
+    "relevantes": 40,
     "fatos": 2,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-23T16:35:00.750Z",
+    "ultima_execucao": "2026-12-24T01:25:03.859Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -264,13 +264,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 14,
-    "itens_lidos": 120,
-    "relevantes": 62,
+    "execucoes": 15,
+    "itens_lidos": 130,
+    "relevantes": 63,
     "fatos": 4,
     "confirmados": 2,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-23T16:35:00.750Z",
+    "ultima_execucao": "2026-12-24T01:25:03.859Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -301,13 +301,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 14,
-    "itens_lidos": 1190,
-    "relevantes": 1190,
-    "fatos": 1190,
+    "execucoes": 15,
+    "itens_lidos": 1275,
+    "relevantes": 1275,
+    "fatos": 1275,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-23T16:35:00.750Z",
+    "ultima_execucao": "2026-12-24T01:25:03.859Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -345,13 +345,13 @@
    "situacao": "em_teste",
    "origem": "aprendida em 2026-12-23 (citada 3x)",
    "estatisticas": {
-    "execucoes": 0,
-    "itens_lidos": 0,
-    "relevantes": 0,
+    "execucoes": 1,
+    "itens_lidos": 50,
+    "relevantes": 3,
     "fatos": 0,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": null,
+    "ultima_execucao": "2026-12-24T01:25:03.859Z",
     "ultimo_erro": null
    },
    "confianca": 0.5
@@ -374,7 +374,7 @@
   {
    "dominio": "tmd.qa",
    "tipo": "ticketeira",
-   "mencoes": 7,
+   "mencoes": 20,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -389,20 +389,21 @@
   {
    "dominio": "planetabrasil.site",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 5,
    "citado_por": [
-    "tenhomaisdiscos"
+    "tenhomaisdiscos",
+    "tododiaumrock"
    ],
    "exemplos": [
     "https://www.planetabrasil.site/"
    ],
    "primeira_vez": "2026-12-17T19:05:45.456Z",
-   "situacao": "observando"
+   "situacao": "testada"
   },
   {
    "dominio": "buyticketbrasil.com",
    "tipo": "ticketeira",
-   "mencoes": 21,
+   "mencoes": 22,
    "citado_por": [
     "moodgate"
    ],
@@ -665,7 +666,7 @@
   {
    "dominio": "us.list-manage.com",
    "tipo": "ticketeira",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "igormiranda"
    ],
@@ -678,14 +679,15 @@
   {
    "dominio": "loudersound.com",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 6,
    "citado_por": [
     "tenhomaisdiscos",
     "igormiranda"
    ],
    "exemplos": [
     "https://www.loudersound.com/bands-artists/live-performances/faith-no-more-setlist-first-show-in-10-years",
-    "https://www.loudersound.com/bands-artists/i-think-theyre-great-i-love-them-rush-star-geddy-lee-is-addicted-to-fellow-canadians-angine-de-poitrine"
+    "https://www.loudersound.com/bands-artists/i-think-theyre-great-i-love-them-rush-star-geddy-lee-is-addicted-to-fellow-canadians-angine-de-poitrine",
+    "https://www.loudersound.com/bands-artists/zakk-wylde-favorite-albums"
    ],
    "primeira_vez": "2026-12-22T16:42:34.035Z",
    "situacao": "promovida"
@@ -693,7 +695,7 @@
   {
    "dominio": "meaple.com.br",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "igormiranda"
    ],
@@ -706,7 +708,7 @@
   {
    "dominio": "futuro.cl",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "igormiranda"
    ],
@@ -719,7 +721,7 @@
   {
    "dominio": "cultmtl.com",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "igormiranda"
    ],
@@ -727,6 +729,204 @@
     "https://cultmtl.com/2026/04/throw-up-your-triangles-for-microtonal-rock-stars-and-masters-of-the-internet-angine-de-poitrine/"
    ],
    "primeira_vez": "2026-12-23T16:35:00.750Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "bit.ly",
+   "tipo": "ticketeira",
+   "mencoes": 1,
+   "citado_por": [
+    "tododiaumrock"
+   ],
+   "exemplos": [
+    "https://bit.ly/4jc6YAN?utm_source=chatgpt.com"
+   ],
+   "primeira_vez": "2026-12-24T01:25:03.859Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "idwtickets.byinti.com",
+   "tipo": "ticketeira",
+   "mencoes": 1,
+   "citado_por": [
+    "tenhomaisdiscos"
+   ],
+   "exemplos": [
+    "https://idwtickets.byinti.com/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaf1e6sa2AtCSscXA-_ZmgT7D5LC2IsZ8lzmDj2P7VbXsaEVzjPFC8z6MH9Jxg_aem_Kc24SXv7kz-XXE-WCrSEIg&utm_id=97760_v0_s00_e0_tv3_a1denngtexkm6h#/event/festivalafropunk26-oculto1-840-560"
+   ],
+   "primeira_vez": "2026-12-24T01:25:03.859Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "napraiafestival.r2.com.vc",
+   "tipo": "imprensa",
+   "mencoes": 2,
+   "citado_por": [
+    "tenhomaisdiscos"
+   ],
+   "exemplos": [
+    "https://napraiafestival.r2.com.vc"
+   ],
+   "primeira_vez": "2026-12-24T01:25:03.859Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "classicosdobrasilfestival.com.br",
+   "tipo": "imprensa",
+   "mencoes": 5,
+   "citado_por": [
+    "tododiaumrock"
+   ],
+   "exemplos": [
+    "https://classicosdobrasilfestival.com.br/rio-de-janeiro/"
+   ],
+   "primeira_vez": "2026-12-24T01:25:03.859Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "t.co",
+   "tipo": "imprensa",
+   "mencoes": 2,
+   "citado_por": [
+    "tenhomaisdiscos"
+   ],
+   "exemplos": [
+    "https://t.co/W0zdYeAd7z",
+    "https://t.co/WNho410aOq"
+   ],
+   "primeira_vez": "2026-12-24T01:25:03.859Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "backtothebeginning.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "tenhomaisdiscos"
+   ],
+   "exemplos": [
+    "https://www.backtothebeginning.com/"
+   ],
+   "primeira_vez": "2026-12-24T01:25:03.859Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "feverup.com",
+   "tipo": "imprensa",
+   "mencoes": 2,
+   "citado_por": [
+    "tenhomaisdiscos",
+    "tododiaumrock"
+   ],
+   "exemplos": [
+    "https://feverup.com/music/pt/artist/ef09a0d3-shakira?c=&tour_id=124a7ea5-dc0b-4e68-aa3a-8e0340762bc4",
+    "https://feverup.com/m/846955?utm_source=chatgpt.com"
+   ],
+   "primeira_vez": "2026-12-24T01:25:03.859Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "riotur.rio",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "tenhomaisdiscos"
+   ],
+   "exemplos": [
+    "https://riotur.rio/editorial/shakira-em-copacabana-pode-injetar-r-776-milhoes-na-economia-do-rio/"
+   ],
+   "primeira_vez": "2026-12-24T01:25:03.859Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "prefeitura.rio",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "tenhomaisdiscos"
+   ],
+   "exemplos": [
+    "https://prefeitura.rio/noticias/prefeitura-do-rio-apresenta-o-planejamento-operacional-para-o-show-da-cantora-shakira-em-copacabana/"
+   ],
+   "primeira_vez": "2026-12-24T01:25:03.859Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "cetrio.prefeitura.rio",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "tenhomaisdiscos"
+   ],
+   "exemplos": [
+    "https://cetrio.prefeitura.rio/noticias/cet-rio-monta-operacao-especial-de-transito-para-show-da-shakira-em-copacabana/"
+   ],
+   "primeira_vez": "2026-12-24T01:25:03.859Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "chavesnamao.com.br",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "tenhomaisdiscos"
+   ],
+   "exemplos": [
+    "https://www.chavesnamao.com.br/apartamentos-para-alugar/rj-rio-de-janeiro/"
+   ],
+   "primeira_vez": "2026-12-24T01:25:03.859Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "sales.ticketsforfun.com.br",
+   "tipo": "ticketeira",
+   "mencoes": 1,
+   "citado_por": [
+    "tododiaumrock"
+   ],
+   "exemplos": [
+    "https://sales.ticketsforfun.com.br/#/event/phonica-marisa-monte-orquestra-ultimo-show-da-turne"
+   ],
+   "primeira_vez": "2026-12-24T01:25:03.859Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "teatrofaap.showare.com.br",
+   "tipo": "imprensa",
+   "mencoes": 2,
+   "citado_por": [
+    "tenhomaisdiscos"
+   ],
+   "exemplos": [
+    "https://teatrofaap.showare.com.br/Default.aspx?EventId=210&sw_sc=internet&trk_eventId=210"
+   ],
+   "primeira_vez": "2026-12-24T01:25:03.859Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "ticketmaster.com",
+   "tipo": "ticketeira",
+   "mencoes": 1,
+   "citado_por": [
+    "loudersoundcom"
+   ],
+   "exemplos": [
+    "https://www.ticketmaster.com/rush-tickets/artist/807344"
+   ],
+   "primeira_vez": "2026-12-24T01:25:03.859Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "vennrecords.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "loudersoundcom"
+   ],
+   "exemplos": [
+    "https://vennrecords.com/"
+   ],
+   "primeira_vez": "2026-12-24T01:25:03.859Z",
    "situacao": "observando"
   }
  ]
