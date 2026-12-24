@@ -15,7 +15,7 @@ Escolher UMA IA e salvar a chave como segredo em https://github.com/newtonsanche
 Não há lista fixa: com a nuvem ligada (variável `DONO_EMAIL`), a varredura lê na hora os ídolos que cada pessoa cadastrou no app. Sem a nuvem, não há busca por ídolo.
 
 ## Nuvem (login, sincronização, avisos no celular e agente) — Fases 2b e 3
-Endereço: https://codex-radar-de-shows.web.app (mesmo projeto Google do Cofre e dos Painéis, `codex-51797`, com banco e contas próprios).
+Endereço: https://radardeshows.web.app (até 24/12/2026 era codex-radar-de-shows.web.app, que agora só redireciona; mesmo projeto Google do Cofre e dos Painéis, `codex-51797`, com banco e contas próprios).
 
 ### 1. Preparar o Google (uma vez, ~3 minutos)
 1. Abra o Cloud Shell já no projeto: https://shell.cloud.google.com/?show=terminal&project=codex-51797
@@ -32,12 +32,19 @@ Abra https://github.com/newtonsanches/radar-de-shows/settings/variables/actions/
 
 ### 3. Publicar
 Abra https://github.com/newtonsanches/radar-de-shows/actions/workflows/publicar.yml e toque em **Run workflow**.
-Quando ficar verde, abra https://codex-radar-de-shows.web.app, entre com o Google (Perfil → Conta) e ligue os avisos.
+Quando ficar verde, abra https://radardeshows.web.app, entre com o Google (Perfil → Conta) e ligue os avisos.
 No iPhone, os avisos só funcionam com o app na tela de início (Compartilhar → "Adicionar à Tela de Início"), iOS 16.4 ou mais novo.
+
+### Login pelo endereço do app (feito uma vez, antes da versão 1.2.2)
+O app faz o login do Google pelo próprio endereço (radardeshows.web.app). Para isso, o endereço de retorno precisa estar no cliente OAuth do projeto:
+1. Abra https://console.cloud.google.com/apis/credentials?project=codex-51797
+2. Em "IDs do cliente OAuth 2.0", abra **Web client (auto created by Google Service)**.
+3. Em **URIs de redirecionamento autorizados**, toque em **Adicionar URI** e cole `https://radardeshows.web.app/__/auth/handler`. Toque em **Salvar**.
+Sem isso o login falha com "redirect_uri_mismatch". Fonte: https://firebase.google.com/docs/auth/web/redirect-best-practices
 
 ### 4. Conector Radar de Shows no Claude
 1. Abra https://claude.ai/settings/connectors
-2. **Adicionar conector personalizado**. Nome: `Radar de Shows`. URL: `https://codex-radar-de-shows.web.app/mcp`. **Adicionar**.
+2. **Adicionar conector personalizado**. Nome: `Radar de Shows`. URL: `https://radardeshows.web.app/mcp`. **Adicionar**.
 3. **Conectar**: entre com o Google e toque em **Autorizar**. Só o e-mail de `DONO_EMAIL` consegue autorizar.
 
 ### 5. Rotina de compra

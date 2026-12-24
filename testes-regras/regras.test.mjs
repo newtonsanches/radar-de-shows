@@ -16,6 +16,7 @@ await env.withSecurityRulesDisabled(async (c) => {
   await setDoc(doc(db, 'compras/u-eu__alanis'), { uid: 'u-eu', estado: 'carrinho' });
   await setDoc(doc(db, 'compras/u-outro__alanis'), { uid: 'u-outro', estado: 'carrinho' });
   await setDoc(doc(db, 'noticias/abc123'), { nome: 'Gilberto Gil', json: '[]', atualizadoEm: '2026-12-20' });
+  await setDoc(doc(db, 'push/celular-do-outro'), { uid: 'u-outro', endpoint: 'https://push.example/outro', keys: { p256dh: 'a', auth: 'b' } });
   await setDoc(doc(db, 'oauth_tokens/x'), { tipo: 'acesso' });
   await setDoc(doc(db, 'avisos/u-eu'), { enviados: {} });
 });
@@ -40,6 +41,7 @@ await caso('não cadastra avisos em nome de outro', () => assertFails(setDoc(doc
 await caso('endpoint sem https é recusado', () => assertFails(setDoc(doc(eu, 'push/p3'), { ...sub, endpoint: 'http://x' })));
 await caso('outra conta não lê o celular', () => assertFails(getDoc(doc(outro, 'push/p1'))));
 await caso('apaga o próprio celular', () => assertSucceeds(deleteDoc(doc(eu, 'push/p1'))));
+await caso('não sobrescreve o celular de outra conta (mesmo sabendo o id)', () => assertFails(setDoc(doc(eu, 'push/celular-do-outro'), { ...sub })));
 await caso('lê as próprias compras', () => assertSucceeds(getDoc(doc(eu, 'compras/u-eu__alanis'))));
 await caso('não lê compras de outro', () => assertFails(getDoc(doc(eu, 'compras/u-outro__alanis'))));
 await caso('não grava compras (só o servidor)', () => assertFails(setDoc(doc(eu, 'compras/u-eu__alanis'), { uid: 'u-eu', estado: 'comprado' })));

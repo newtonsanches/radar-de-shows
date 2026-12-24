@@ -1,6 +1,6 @@
 name: Testar e publicar (nuvem)
 
-# Testes em todo envio e pull request; publicação na nuvem (codex-radar-de-shows.web.app) só na main.
+# Testes em todo envio e pull request; publicação na nuvem (radardeshows.web.app) só na main.
 # O GitHub Pages (newtonsanches.github.io/radar-de-shows) continua publicando sozinho, em modo local.
 on:
   workflow_dispatch:
@@ -20,7 +20,8 @@ env:
   PROJETO: codex-51797
   REGIAO: southamerica-east1
   BANCO: radar-de-shows
-  SITE: codex-radar-de-shows
+  SITE: radardeshows
+  SITE_ANTIGO: codex-radar-de-shows   # endereço de 20/12/2026: só redireciona para o novo
 
 jobs:
   testar:
@@ -77,11 +78,12 @@ jobs:
             || gcloud firestore databases create --database="$BANCO" --location="$REGIAO" --type=firestore-native --project "$PROJETO" --quiet
           gcloud firestore databases describe --database="$BANCO" --project "$PROJETO" --format='value(locationId,type)'
 
-      - name: Site próprio (codex-radar-de-shows.web.app)
+      - name: Site próprio (radardeshows.web.app)
         if: steps.dono.outputs.ok == 'sim' && !inputs.so_site
         run: |
           if ! npx -y firebase-tools@13 hosting:sites:list --project "$PROJETO" --json | grep -q "\"name\": *\"projects/[^\"]*/sites/$SITE\""; then
-            npx -y firebase-tools@13 hosting:sites:create "$SITE" --project "$PROJETO" --non-interactive
+            npx -y firebase-tools@13 hosting:sites:create "$SITE" --project "$PROJETO" --non-interactive \
+              || { echo "::error::Não consegui criar $SITE.web.app (o nome pode ser de outra pessoa no Firebase). Escolha outro nome."; exit 1; }
           fi
 
       - name: Login Google liberado no endereço do Radar (sem tirar os outros)
@@ -117,6 +119,32 @@ jobs:
         if: steps.dono.outputs.ok == 'sim' && !inputs.so_site
         run: gcloud run services update radarshows --region="$REGIAO" --project "$PROJETO" --no-invoker-iam-check --quiet
 
+      # Imagens que o deploy das funções deixa no Artifact Registry: mede e liga a limpeza automática (3 dias).
+      # Só o repositório gcf-artifacts de southamerica-east1; não apaga nada à mão. Falha aqui não derruba a publicação.
+      - name: Imagens das funções (medir e limpeza automática)
+        if: steps.dono.outputs.ok == 'sim' && !inputs.so_site
+        continue-on-error: true
+        run: |
+          echo "### Imagens das funções (Artifact Registry)" >> "$GITHUB_STEP_SUMMARY"
+          gcloud artifacts repositories list --project "$PROJETO" --format="csv[no-heading](name,location,sizeBytes)" > repos.csv || { echo "::warning::Não consegui listar os repositórios de imagens."; exit 0; }
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import csv
+          tot = 0
+          print('| repositório | região | tamanho |'); print('|---|---|---|')
+          for nome, local, tam in csv.reader(open('repos.csv')):
+              b = int(tam or 0); tot += b
+              print(f'| {nome.split("/")[-1]} | {local} | {b/1e9:.2f} GB |')
+          print(f'\nTotal do projeto: **{tot/1e9:.2f} GB**. Custo estimado: (total da conta de cobrança − 0,5 GB grátis) × US$ 0,10/GB/mês.')
+          PY
+          cat repos.csv
+          N=$(gcloud artifacts docker images list "$REGIAO-docker.pkg.dev/$PROJETO/gcf-artifacts" --format="value(package)" 2>/dev/null | wc -l)
+          echo "Imagens em $REGIAO/gcf-artifacts: $N" | tee -a "$GITHUB_STEP_SUMMARY"
+          TAM=$(awk -F, -v r="$REGIAO" '$1 ~ /\/gcf-artifacts$/ && $2==r {print $3}' repos.csv)
+          if [ -z "$TAM" ]; then echo "::warning::Repositório gcf-artifacts não está em $REGIAO: regra não ligada (avisar o Newton)."; exit 0; fi
+          if [ "$TAM" -gt 20000000000 ]; then echo "::warning::gcf-artifacts com mais de 20 GB: regra não ligada (avisar o Newton)."; exit 0; fi
+          npx -y firebase-tools@14 functions:artifacts:setpolicy --project "$PROJETO" --location "$REGIAO" --days 3 --force --non-interactive \
+            && echo "Limpeza automática ligada: imagens com mais de 3 dias são apagadas pelo Google." | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Montar a pasta do site
         if: steps.dono.outputs.ok == 'sim'
         run: |
@@ -126,13 +154,15 @@ jobs:
       - name: Publicar site e regras do banco
         if: steps.dono.outputs.ok == 'sim'
         run: |
-          ALVOS="hosting:radar"; [ "${{ inputs.so_site }}" = "true" ] || ALVOS="$ALVOS,firestore:$BANCO"
+          ALVOS="hosting:radar"; [ "${{ inputs.so_site }}" = "true" ] || ALVOS="$ALVOS,hosting:antigo,firestore:$BANCO"
           npx -y firebase-tools@13 deploy --only "$ALVOS" --project "$PROJETO" --non-interactive
 
       - name: Conferir o conector publicado
         if: steps.dono.outputs.ok == 'sim'
         run: |
-          curl -fsS "https://$SITE.web.app/.well-known/oauth-authorization-server" | head -c 300; echo
+          # site recém-criado pode levar alguns segundos para responder
+          for i in 1 2 3 4 5 6; do curl -fsS "https://$SITE.web.app/.well-known/oauth-authorization-server" -o metadados.json && break; sleep 10; done
+          head -c 300 metadados.json; echo
           CODIGO=$(curl -s -o /dev/null -w '%{http_code}' -X POST "https://$SITE.web.app/mcp" -H 'content-type: application/json' -d '{}')
           echo "MCP sem token respondeu $CODIGO (esperado 401)"; [ "$CODIGO" = "401" ]
           echo "Radar de Shows publicado em https://$SITE.web.app"

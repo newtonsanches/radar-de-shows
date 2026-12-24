@@ -5,7 +5,12 @@
   "targets": {
     "codex-51797": {
       "hosting": {
-        "radar": ["codex-radar-de-shows"]
+        "radar": [
+          "radardeshows"
+        ],
+        "antigo": [
+          "codex-radar-de-shows"
+        ]
       }
     }
   }

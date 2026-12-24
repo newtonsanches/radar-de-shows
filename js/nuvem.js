@@ -1,5 +1,5 @@
 // Nuvem do Radar de Shows (Fase 2b): login Google, sincronização entre aparelhos e avisos no celular.
-// Só funciona no endereço do Firebase (codex-radar-de-shows.web.app). No GitHub Pages o app segue em modo local.
+// Só funciona no endereço do Firebase (radardeshows.web.app). No GitHub Pages o app segue em modo local.
 // As chaves de IA NUNCA vão para a nuvem (CLAUDE.md, regra 10).
 const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
 const BANCO = 'radar-de-shows';
@@ -11,6 +11,11 @@ export async function iniciarNuvem({ aoEntrar, aoDadosRemotos, aoCompras, aoErro
     if (!r.ok) return null;
     config = await r.json();
   } catch { return null; }
+  // Login pelo próprio endereço do app (não codex-51797.firebaseapp.com): o Google mostra o nome certo e o
+  // iPhone não perde o login por bloquear armazenamento de outro domínio. Exige o endereço
+  // https://<este site>/__/auth/handler cadastrado no cliente OAuth (docs/COMO-PUBLICAR.md).
+  // Fonte: https://firebase.google.com/docs/auth/web/redirect-best-practices (opção 1)
+  if (/\.(web\.app|firebaseapp\.com)$/.test(location.hostname)) config.authDomain = location.hostname;
   const [{ initializeApp }, A, F] = await Promise.all([
     import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-firestore.js')
   ]);
@@ -37,6 +42,7 @@ export async function iniciarNuvem({ aoEntrar, aoDadosRemotos, aoCompras, aoErro
 
   A.onAuthStateChanged(auth, async (u) => {
     cancelar.forEach((f) => f()); cancelar = [];
+    clearTimeout(espera); // envio marcado antes do login não pode sobrescrever o perfil da conta
     usuario = u;
     if (!u) return aoEntrar(null);
     try {

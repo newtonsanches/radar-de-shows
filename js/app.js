@@ -43,7 +43,7 @@ let conta = null;         // usuário Google logado
 let compras = {};         // o que o agente registrou, por show
 let avisosOn = false;
 let spotifyArtistas = null;
-const ENDERECO_NUVEM = 'https://codex-radar-de-shows.web.app/';
+const ENDERECO_NUVEM = 'https://radardeshows.web.app/';
 function adotar(d) {
   estado = { ...estado, perfil: { ...PERFIL_PADRAO, ...d.perfil }, escolhas: d.escolhas || {}, memoria: d.memoria || [], cadastroFeito: Boolean(d.cadastroFeito), atualizadoEm: d.atualizadoEm };
   gravarLocal();
@@ -404,7 +404,7 @@ function editorConta() {
   const instalado = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   return `<p>Conectado como <b>${esc(conta.email)}</b> · sincronizado${estado.atualizadoEm ? ' em ' + esc(new Date(estado.atualizadoEm).toLocaleString('pt-BR', TZ)) : ''}</p>
     <h3>Avisos no celular</h3>
-    <p class="suave">Avisa 1 dia, 1 hora e 10 minutos antes de cada venda dos shows que você marcou, quando a venda abre, quando sai show novo de um ídolo, cancelamentos e quando o agente precisa de você.</p>
+    <p class="suave">Avisa 1 dia, 1 hora e 10 minutos antes de cada venda dos shows que você marcou, quando a venda abre, quando sai show novo de um ídolo e cancelamentos${ehDono ? ', e quando o agente precisa de você' : ''}.</p>
     ${!nuvem.pushSuportado() ? `<div class="alerta-box">${iphone && !instalado ? 'No iPhone, os avisos só funcionam com o app na tela de início: toque em Compartilhar → "Adicionar à Tela de Início", abra por lá e volte aqui (precisa do iOS 16.4 ou mais novo).' : 'Este navegador não aceita avisos.'}</div>`
       : avisosOn ? `<p style="color:var(--ok)">✓ Avisos ligados neste aparelho</p><div class="botoes"><button class="btn" id="testar-aviso">Mandar um aviso de teste</button><button class="btn" id="desligar-avisos">Desligar</button></div>`
       : '<button class="btn prim" id="ligar-avisos">🔔 Ligar avisos neste aparelho</button>'}
@@ -666,7 +666,8 @@ let passo = 0;
 function telaCadastro() {
   const [titulo, editor] = PASSOS[passo];
   return `<div class="boas-vindas">
-    ${passo === 0 ? '<p class="suave">Bem-vindo ao Radar de Shows. Em 6 passos rápidos o app aprende o seu gosto.</p>' : ''}
+    ${passo === 0 ? `<p class="suave">Bem-vindo ao Radar de Shows. Em 6 passos rápidos o app aprende o seu gosto.</p>
+      ${nuvem ? '<div class="alerta-box" style="margin-bottom:12px">Já usa o Radar em outro aparelho? <button class="btn" id="entrar" style="margin-top:8px">Entrar com Google e trazer meu perfil</button></div>' : ''}` : ''}
     <div class="passos">${PASSOS.map((_, i) => `<i class="${i <= passo ? 'on' : ''}"></i>`).join('')}</div>
     <h1>${titulo}</h1>
     ${editor(estado.perfil)}
@@ -684,12 +685,12 @@ function telaPerfil() {
     <div class="cartao" id="cartao-conta"><h2>☁️ Conta, sincronização e avisos</h2>${editorConta()}</div>
     <div class="cartao" id="cartao-spotify"><h2>🎧 Ídolos do Spotify</h2>${editorSpotify()}</div>
     <div class="cartao"><h2>Seus dados</h2>
-      <p class="suave">Tudo fica só neste aparelho. Faça uma cópia para levar a outro aparelho (a cópia leva a memória do app, mas não leva as chaves de IA).</p>
+      <p class="suave">${conta ? 'Perfil, escolhas e memória ficam neste aparelho e na sua conta Google (só você lê). As chaves de IA ficam só neste aparelho.' : 'Tudo fica só neste aparelho. Faça uma cópia para levar a outro aparelho (a cópia leva a memória do app, mas não leva as chaves de IA).'}</p>
       <div class="botoes"><button class="btn" id="exportar">⬇ Baixar cópia</button>
       <label class="btn">⬆ Restaurar cópia<input type="file" id="importar" accept="application/json" hidden></label>
       <button class="btn" id="refazer">Refazer cadastro</button></div></div>
     <div class="cartao" id="painel-varredura"><h2>Varredura automática</h2>${painelVarredura()}</div>
-    <p class="suave pequeno" style="text-align:center">Radar de Shows · versão 1.2.0</p>`;
+    <p class="suave pequeno" style="text-align:center">Radar de Shows · versão 1.2.2</p>`;
 }
 
 let varredura = null; // { relatorio, fontes } carregados sob demanda
@@ -825,7 +826,7 @@ document.addEventListener('click', (ev) => {
     if (!/^[0-9a-f]{32}$/i.test(id)) return avisar('Cole o Client ID do Spotify (32 letras e números).');
     estado.spotify = { clientId: id }; salvar(); conectarSpotify(id); return;
   }
-  if (t.id === 'exportar') return baixar('radar-de-shows-copia.json', JSON.stringify({ ...estado, ia: undefined, spotify: undefined }, null, 2), 'application/json');
+  if (t.id === 'exportar') return baixar('radar-de-shows-copia.json', JSON.stringify({ ...estado, ia: undefined, spotify: undefined, contaUid: undefined }, null, 2), 'application/json');
   if (t.id === 'refazer') { estado.cadastroFeito = false; passo = 0; salvar(); return render(); }
 });
 
@@ -891,8 +892,12 @@ async function iniciar() {
       conta = u; noticias = {}; ehDono = false;
       if (u) nuvem?.souDono().then((v) => { ehDono = v; render(); });
       if (u) {
-        if (remoto && (!estado.cadastroFeito || (remoto.atualizadoEm || '') > (estado.atualizadoEm || ''))) adotar(remoto);
-        else enviar(estado).catch((e) => avisar('Nuvem: ' + e.message));
+        // 1º login desta conta neste aparelho: a nuvem manda (o cadastro feito aqui antes do login não apaga o perfil da conta).
+        const primeiraVezAqui = estado.contaUid !== u.uid;
+        if (remoto && remoto.cadastroFeito && (primeiraVezAqui || !estado.cadastroFeito || (remoto.atualizadoEm || '') > (estado.atualizadoEm || ''))) {
+          adotar(remoto); if (primeiraVezAqui) avisar('Perfil trazido da sua conta ✓');
+        } else enviar(estado).catch((e) => avisar('Nuvem: ' + e.message));
+        if (primeiraVezAqui) { estado.contaUid = u.uid; gravarLocal(); }
         nuvem?.avisosLigados().then((v) => { avisosOn = v; render(); });
       }
       render();

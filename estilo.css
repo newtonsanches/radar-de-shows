@@ -28,7 +28,7 @@ main { padding: 4px 16px 24px; max-width: 720px; margin: 0 auto; }
 .abas button span { font-size: 1.25rem; }
 .abas button.ativa { color: var(--texto); }
 .abas button.ativa span { filter: drop-shadow(0 0 6px var(--acento)); }
-.abas button[hidden] { display: none; }
+.abas[hidden], .abas button[hidden] { display: none; }
 
 /* Chips e filtros */
 .chips { display: flex; gap: 8px; overflow-x: auto; padding: 6px 0 10px; scrollbar-width: none; }

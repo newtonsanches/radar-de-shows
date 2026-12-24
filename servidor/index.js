@@ -18,7 +18,7 @@ const VAPID = defineSecret('RADAR_VAPID'); // {"publicKey","privateKey"} criado 
 
 const adminApp = initializeApp();
 const db = getFirestore(adminApp, BANCO);
-const base = process.env.BASE_URL || 'https://codex-radar-de-shows.web.app';
+const base = process.env.BASE_URL || 'https://radardeshows.web.app';
 const dono = process.env.DONO_EMAIL;
 const rotina = { id: process.env.ROTINA_ID, token: process.env.ROTINA_TOKEN };
 

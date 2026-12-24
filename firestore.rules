@@ -23,7 +23,9 @@ service cloud.firestore {
     // Avisos no celular: uma assinatura por aparelho.
     match /push/{id} {
       allow read, delete: if logado() && resource.data.uid == request.auth.uid;
+      // Atualizar só o que já é seu: sem isso, quem soubesse o id trocaria o celular de outra pessoa.
       allow create, update: if logado() && request.resource.data.uid == request.auth.uid
+        && (resource == null || resource.data.uid == request.auth.uid)
         && request.resource.data.keys().hasOnly(['uid', 'endpoint', 'keys', 'criadoEm', 'aparelho'])
         && request.resource.data.endpoint is string && request.resource.data.endpoint.matches('^https://.*') && request.resource.data.endpoint.size() <= 1000
         && request.resource.data.keys is map;
