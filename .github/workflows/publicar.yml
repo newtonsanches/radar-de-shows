@@ -126,15 +126,18 @@ jobs:
         continue-on-error: true
         run: |
           echo "### Imagens das funções (Artifact Registry)" >> "$GITHUB_STEP_SUMMARY"
-          gcloud artifacts repositories list --project "$PROJETO" --format="csv[no-heading](name,location,sizeBytes)" > repos.csv || { echo "::warning::Não consegui listar os repositórios de imagens."; exit 0; }
+          gcloud artifacts repositories list --project "$PROJETO" --format=json > repos.json || { echo "::warning::Não consegui listar os repositórios de imagens."; exit 0; }
           python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
-          import csv
+          import json
           tot = 0
+          linhas = []
           print('| repositório | região | tamanho |'); print('|---|---|---|')
-          for nome, local, tam in csv.reader(open('repos.csv')):
-              b = int(tam or 0); tot += b
-              print(f'| {nome.split("/")[-1]} | {local} | {b/1e9:.2f} GB |')
-          print(f'\nTotal do projeto: **{tot/1e9:.2f} GB**. Custo estimado: (total da conta de cobrança − 0,5 GB grátis) × US$ 0,10/GB/mês.')
+          for r in json.load(open('repos.json')):
+              nome = r['name']; local = nome.split('/')[3]; b = int(float(r.get('sizeBytes') or 0)); tot += b
+              linhas.append(f'{nome},{local},{b}')
+              print(f'| {nome.split("/")[-1]} | {local} | {b/1e6:.1f} MB |')
+          open('repos.csv', 'w').write('\n'.join(linhas) + '\n')
+          print(f'\nTotal do projeto: **{tot/1e6:.1f} MB**. Custo estimado: (total da conta de cobrança − 0,5 GB grátis) × US$ 0,10/GB/mês.')
           PY
           cat repos.csv
           N=$(gcloud artifacts docker images list "$REGIAO-docker.pkg.dev/$PROJETO/gcf-artifacts" --format="value(package)" 2>/dev/null | wc -l)
