@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-24",
+ "atualizado_em": "2026-12-25",
  "aviso": "Dados reunidos de fontes públicas em 17/12/2026. Sempre confira no site oficial da venda antes de comprar.",
  "fontes": {
   "igormiranda": {
@@ -50,6 +50,37 @@
   }
  },
  "shows": [
+  {
+   "id": "shakira-rio-de-janeiro-2026-05-02",
+   "artista": "Shakira",
+   "generos": [
+    "Pop",
+    "Latino"
+   ],
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "local": "Praia de Copacabana",
+   "data": "2026-05-02",
+   "situacao": "a-confirmar",
+   "ticketeira": "Fever",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "tenhomaisdiscos"
+   ],
+   "referencias": [
+    {
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/05/04/shakira-falas-marcantes-em-copacabana/",
+     "em": "2026-12-25T01:17:22.269Z"
+    }
+   ],
+   "descoberto_em": "2026-12-25T01:17:22.269Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
   {
    "id": "afropunk-brasil-salvador-2026-11-07",
    "artista": "AFROPUNK Brasil",
@@ -122,6 +153,218 @@
    "confianca": "oficial"
   },
   {
+   "id": "the-lighters-sao-paulo-2026-12-01",
+   "artista": "The Lighters",
+   "generos": [
+    "Funk",
+    "Reggae"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Steel Bar by ImmerHouse",
+   "data": "2026-12-01",
+   "situacao": "a-confirmar",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/steel-bar-tera-especial-black-sabbath-e-ozzy-osbourne-na-programacao-de-dezembro/noticia/musica/",
+     "em": "2026-12-25T01:17:22.269Z"
+    }
+   ],
+   "descoberto_em": "2026-12-25T01:17:22.269Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
+   "id": "nina-guimaraes-steel-band-sao-paulo-2026-12-02",
+   "artista": "Nina Guimarães & Steel Band",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Steel Bar by ImmerHouse",
+   "data": "2026-12-02",
+   "situacao": "a-confirmar",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/steel-bar-tera-especial-black-sabbath-e-ozzy-osbourne-na-programacao-de-dezembro/noticia/musica/",
+     "em": "2026-12-25T01:17:22.269Z"
+    }
+   ],
+   "descoberto_em": "2026-12-25T01:17:22.269Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
+   "id": "especial-black-sabbath-ozzy-osbourne-sao-paulo-2026-12-03",
+   "artista": "Especial Black Sabbath & Ozzy Osbourne",
+   "generos": [
+    "Rock",
+    "Metal"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Steel Bar by ImmerHouse",
+   "data": "2026-12-03",
+   "situacao": "a-confirmar",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/steel-bar-tera-especial-black-sabbath-e-ozzy-osbourne-na-programacao-de-dezembro/noticia/musica/",
+     "em": "2026-12-25T01:17:22.269Z"
+    }
+   ],
+   "descoberto_em": "2026-12-25T01:17:22.269Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
+   "id": "mach-5-com-pri-borges-sao-paulo-2026-12-04",
+   "artista": "Mach 5 com Pri Borges",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Steel Bar by ImmerHouse",
+   "data": "2026-12-04",
+   "situacao": "a-confirmar",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/steel-bar-tera-especial-black-sabbath-e-ozzy-osbourne-na-programacao-de-dezembro/noticia/musica/",
+     "em": "2026-12-25T01:17:22.269Z"
+    }
+   ],
+   "descoberto_em": "2026-12-25T01:17:22.269Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
+   "id": "leo-duarte-duo-sao-paulo-2026-12-05",
+   "artista": "Leo Duarte Duo",
+   "generos": [
+    "Jazz/Blues"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Steel Bar by ImmerHouse",
+   "data": "2026-12-05",
+   "situacao": "a-confirmar",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/steel-bar-tera-especial-black-sabbath-e-ozzy-osbourne-na-programacao-de-dezembro/noticia/musica/",
+     "em": "2026-12-25T01:17:22.269Z"
+    }
+   ],
+   "descoberto_em": "2026-12-25T01:17:22.269Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
+   "id": "caaru-sao-paulo-2026-12-05",
+   "artista": "Caaru",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Steel Bar by ImmerHouse",
+   "data": "2026-12-05",
+   "situacao": "a-confirmar",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/steel-bar-tera-especial-black-sabbath-e-ozzy-osbourne-na-programacao-de-dezembro/noticia/musica/",
+     "em": "2026-12-25T01:17:22.269Z"
+    }
+   ],
+   "descoberto_em": "2026-12-25T01:17:22.269Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
+   "id": "steel-band-reunion-com-igor-godoi-sao-paulo-2026-12-06",
+   "artista": "Steel Band Reunion com Igor Godoi",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Steel Bar by ImmerHouse",
+   "data": "2026-12-06",
+   "situacao": "a-confirmar",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/steel-bar-tera-especial-black-sabbath-e-ozzy-osbourne-na-programacao-de-dezembro/noticia/musica/",
+     "em": "2026-12-25T01:17:22.269Z"
+    }
+   ],
+   "descoberto_em": "2026-12-25T01:17:22.269Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
    "id": "zeca-pagodinho-alcione-e-jorge-aragao-salvador-2026-12-19",
    "artista": "Zeca Pagodinho, Alcione e Jorge Aragão",
    "generos": [
@@ -180,6 +423,145 @@
    "descoberto_em": "2026-12-20T18:39:08.999Z",
    "automatico": true,
    "confianca": "imprensa"
+  },
+  {
+   "id": "shakira-balneario-camboriu-2026-12-31",
+   "artista": "Shakira",
+   "generos": [
+    "Pop",
+    "Latino"
+   ],
+   "cidade": "Balneário Camboriú",
+   "uf": "SC",
+   "local": "Praia Central",
+   "data": "2026-12-31",
+   "situacao": "a-venda",
+   "ticketeira": "Fever",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [
+    {
+     "tipo": "geral",
+     "parceiro": null,
+     "publico": null
+    }
+   ],
+   "fontes": [
+    "tenhomaisdiscos",
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/01/shakira-no-brasil-saiba-tudo-sobre-shows-reveillon-e-mais/",
+     "em": "2026-12-25T01:17:22.269Z"
+    },
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/shows-de-shakira-no-brasil-correm-risco-de-cancelamento-apos-crise-nos-bastidores/shows/",
+     "em": "2026-12-25T01:17:22.269Z"
+    }
+   ],
+   "descoberto_em": "2026-12-25T01:17:22.269Z",
+   "automatico": true,
+   "historico": [
+    {
+     "em": "2026-12-25T01:17:22.269Z",
+     "campo": "local",
+     "de": null,
+     "para": "Praia Central",
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/shows-de-shakira-no-brasil-correm-risco-de-cancelamento-apos-crise-nos-bastidores/shows/"
+    }
+   ],
+   "confianca": "confirmado"
+  },
+  {
+   "id": "shakira-cariacica-2027-01-03",
+   "artista": "Shakira",
+   "generos": [
+    "Pop",
+    "Latino"
+   ],
+   "cidade": "Cariacica",
+   "uf": "ES",
+   "local": "Estádio Estadual Kleber Andrade",
+   "data": "2027-01-03",
+   "situacao": "a-venda",
+   "ticketeira": "Fever",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [
+    {
+     "tipo": "geral",
+     "parceiro": null,
+     "publico": null
+    }
+   ],
+   "fontes": [
+    "tenhomaisdiscos",
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/01/shakira-no-brasil-saiba-tudo-sobre-shows-reveillon-e-mais/",
+     "em": "2026-12-25T01:17:22.269Z"
+    },
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/shows-de-shakira-no-brasil-correm-risco-de-cancelamento-apos-crise-nos-bastidores/shows/",
+     "em": "2026-12-25T01:17:22.269Z"
+    }
+   ],
+   "descoberto_em": "2026-12-25T01:17:22.269Z",
+   "automatico": true,
+   "confianca": "confirmado"
+  },
+  {
+   "id": "shakira-salvador-2027-01-06",
+   "artista": "Shakira",
+   "generos": [
+    "Pop",
+    "Latino"
+   ],
+   "cidade": "Salvador",
+   "uf": "BA",
+   "local": "Arena Fonte Nova",
+   "data": "2027-01-06",
+   "situacao": "a-venda",
+   "ticketeira": "Fever",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [
+    {
+     "tipo": "geral",
+     "parceiro": null,
+     "publico": null
+    }
+   ],
+   "fontes": [
+    "tenhomaisdiscos",
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/01/shakira-no-brasil-saiba-tudo-sobre-shows-reveillon-e-mais/",
+     "em": "2026-12-25T01:17:22.269Z"
+    },
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/shows-de-shakira-no-brasil-correm-risco-de-cancelamento-apos-crise-nos-bastidores/shows/",
+     "em": "2026-12-25T01:17:22.269Z"
+    }
+   ],
+   "descoberto_em": "2026-12-25T01:17:22.269Z",
+   "automatico": true,
+   "confianca": "confirmado"
   },
   {
    "id": "dominguinho-floripa-2027-01-09",
@@ -244,6 +626,49 @@
    "descoberto_em": "2026-12-17T19:05:45.456Z",
    "automatico": true,
    "confianca": "agregador"
+  },
+  {
+   "id": "shakira-fortaleza-2027-01-09",
+   "artista": "Shakira",
+   "generos": [
+    "Pop",
+    "Latino"
+   ],
+   "cidade": "Fortaleza",
+   "uf": "CE",
+   "local": "Arena Castelão",
+   "data": "2027-01-09",
+   "situacao": "a-venda",
+   "ticketeira": "Fever",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [
+    {
+     "tipo": "geral",
+     "parceiro": null,
+     "publico": null
+    }
+   ],
+   "fontes": [
+    "tenhomaisdiscos",
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/01/shakira-no-brasil-saiba-tudo-sobre-shows-reveillon-e-mais/",
+     "em": "2026-12-25T01:17:22.269Z"
+    },
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/shows-de-shakira-no-brasil-correm-risco-de-cancelamento-apos-crise-nos-bastidores/shows/",
+     "em": "2026-12-25T01:17:22.269Z"
+    }
+   ],
+   "descoberto_em": "2026-12-25T01:17:22.269Z",
+   "automatico": true,
+   "confianca": "confirmado"
   },
   {
    "id": "anitta-recife-2027-01-10",

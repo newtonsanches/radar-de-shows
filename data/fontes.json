@@ -156,13 +156,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 15,
-    "itens_lidos": 150,
-    "relevantes": 34,
+    "execucoes": 16,
+    "itens_lidos": 160,
+    "relevantes": 37,
     "fatos": 16,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-24T01:25:03.859Z",
+    "ultima_execucao": "2026-12-25T01:17:22.269Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -177,13 +177,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 15,
-    "itens_lidos": 150,
-    "relevantes": 19,
+    "execucoes": 16,
+    "itens_lidos": 160,
+    "relevantes": 21,
     "fatos": 3,
     "confirmados": 2,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-24T01:25:03.859Z",
+    "ultima_execucao": "2026-12-25T01:17:22.269Z",
     "ultimo_erro": null,
     "conflitos": 1
    },
@@ -199,13 +199,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 15,
-    "itens_lidos": 150,
-    "relevantes": 63,
+    "execucoes": 16,
+    "itens_lidos": 160,
+    "relevantes": 67,
     "fatos": 16,
     "confirmados": 7,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-24T01:25:03.859Z",
+    "ultima_execucao": "2026-12-25T01:17:22.269Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -220,17 +220,17 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 15,
-    "itens_lidos": 130,
-    "relevantes": 61,
+    "execucoes": 16,
+    "itens_lidos": 140,
+    "relevantes": 64,
     "fatos": 13,
-    "confirmados": 0,
+    "confirmados": 4,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-24T01:25:03.859Z",
+    "ultima_execucao": "2026-12-25T01:17:22.269Z",
     "ultimo_erro": null,
-    "conflitos": 0
+    "conflitos": 1
    },
-   "confianca": 0.5,
+   "confianca": 0.71,
    "busca": true
   },
   {
@@ -242,13 +242,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 15,
-    "itens_lidos": 156,
-    "relevantes": 40,
+    "execucoes": 16,
+    "itens_lidos": 168,
+    "relevantes": 43,
     "fatos": 2,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-24T01:25:03.859Z",
+    "ultima_execucao": "2026-12-25T01:17:22.269Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -264,13 +264,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 15,
-    "itens_lidos": 130,
-    "relevantes": 63,
+    "execucoes": 16,
+    "itens_lidos": 140,
+    "relevantes": 64,
     "fatos": 4,
     "confirmados": 2,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-24T01:25:03.859Z",
+    "ultima_execucao": "2026-12-25T01:17:22.269Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -301,13 +301,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 15,
-    "itens_lidos": 1275,
-    "relevantes": 1275,
-    "fatos": 1275,
+    "execucoes": 16,
+    "itens_lidos": 1360,
+    "relevantes": 1360,
+    "fatos": 1360,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-24T01:25:03.859Z",
+    "ultima_execucao": "2026-12-25T01:17:22.269Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -345,13 +345,13 @@
    "situacao": "em_teste",
    "origem": "aprendida em 2026-12-23 (citada 3x)",
    "estatisticas": {
-    "execucoes": 1,
-    "itens_lidos": 50,
-    "relevantes": 3,
+    "execucoes": 2,
+    "itens_lidos": 100,
+    "relevantes": 6,
     "fatos": 0,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-24T01:25:03.859Z",
+    "ultima_execucao": "2026-12-25T01:17:22.269Z",
     "ultimo_erro": null
    },
    "confianca": 0.5
@@ -374,7 +374,7 @@
   {
    "dominio": "tmd.qa",
    "tipo": "ticketeira",
-   "mencoes": 20,
+   "mencoes": 33,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -389,7 +389,7 @@
   {
    "dominio": "planetabrasil.site",
    "tipo": "imprensa",
-   "mencoes": 5,
+   "mencoes": 7,
    "citado_por": [
     "tenhomaisdiscos",
     "tododiaumrock"
@@ -403,7 +403,7 @@
   {
    "dominio": "buyticketbrasil.com",
    "tipo": "ticketeira",
-   "mencoes": 22,
+   "mencoes": 23,
    "citado_por": [
     "moodgate"
    ],
@@ -679,7 +679,7 @@
   {
    "dominio": "loudersound.com",
    "tipo": "imprensa",
-   "mencoes": 6,
+   "mencoes": 9,
    "citado_por": [
     "tenhomaisdiscos",
     "igormiranda"
@@ -695,7 +695,7 @@
   {
    "dominio": "meaple.com.br",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],
@@ -734,7 +734,7 @@
   {
    "dominio": "bit.ly",
    "tipo": "ticketeira",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "tododiaumrock"
    ],
@@ -747,7 +747,7 @@
   {
    "dominio": "idwtickets.byinti.com",
    "tipo": "ticketeira",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -760,7 +760,7 @@
   {
    "dominio": "napraiafestival.r2.com.vc",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 4,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -773,7 +773,7 @@
   {
    "dominio": "classicosdobrasilfestival.com.br",
    "tipo": "imprensa",
-   "mencoes": 5,
+   "mencoes": 10,
    "citado_por": [
     "tododiaumrock"
    ],
@@ -786,7 +786,7 @@
   {
    "dominio": "t.co",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 4,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -800,7 +800,7 @@
   {
    "dominio": "backtothebeginning.com",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -813,7 +813,7 @@
   {
    "dominio": "feverup.com",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 4,
    "citado_por": [
     "tenhomaisdiscos",
     "tododiaumrock"
@@ -823,12 +823,12 @@
     "https://feverup.com/m/846955?utm_source=chatgpt.com"
    ],
    "primeira_vez": "2026-12-24T01:25:03.859Z",
-   "situacao": "observando"
+   "situacao": "testada"
   },
   {
    "dominio": "riotur.rio",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -841,7 +841,7 @@
   {
    "dominio": "prefeitura.rio",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -854,7 +854,7 @@
   {
    "dominio": "cetrio.prefeitura.rio",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -867,7 +867,7 @@
   {
    "dominio": "chavesnamao.com.br",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -880,7 +880,7 @@
   {
    "dominio": "sales.ticketsforfun.com.br",
    "tipo": "ticketeira",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "tododiaumrock"
    ],
@@ -893,7 +893,7 @@
   {
    "dominio": "teatrofaap.showare.com.br",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 4,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -906,7 +906,7 @@
   {
    "dominio": "ticketmaster.com",
    "tipo": "ticketeira",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "loudersoundcom"
    ],
@@ -919,7 +919,7 @@
   {
    "dominio": "vennrecords.com",
    "tipo": "imprensa",
-   "mencoes": 1,
+   "mencoes": 2,
    "citado_por": [
     "loudersoundcom"
    ],
@@ -927,6 +927,72 @@
     "https://vennrecords.com/"
    ],
    "primeira_vez": "2026-12-24T01:25:03.859Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "blabbermouth.net",
+   "tipo": "imprensa",
+   "mencoes": 2,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://blabbermouth.net/news/floor-jansen-doesnt-know-if-she-will-ever-play-with-nightwish-again-i-havent-given-that-much-thought-since-i-left",
+    "https://blabbermouth.net/news/floor-jansen-says-leaving-nightwish-was-a-necessary-decision-that-had-been-in-the-making-for-a-while"
+   ],
+   "primeira_vez": "2026-12-25T01:17:22.269Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "whiplash.net",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://whiplash.net/materias/news_666/383533-floorjansen.html"
+   ],
+   "primeira_vez": "2026-12-25T01:17:22.269Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "nu.nl",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "http://nu.nl/"
+   ],
+   "primeira_vez": "2026-12-25T01:17:22.269Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "ultimateclassicrock.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://ultimateclassicrock.com/kiss-gene-simmons-set-fan-on-fire/"
+   ],
+   "primeira_vez": "2026-12-25T01:17:22.269Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "fullinbloom.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://fullinbloom.com/kisss-gene-simmons-on-the-time-he-melted-a-fans-face-on-new-years-eve-in-1973-the-thing-exploded-in-front-of-the-guy-2022-interview/"
+   ],
+   "primeira_vez": "2026-12-25T01:17:22.269Z",
    "situacao": "observando"
   }
  ]
