@@ -1,6 +1,72 @@
 {
  "execucoes": [
   {
+   "em": "2026-12-26T15:40:42.603Z",
+   "ia": "gemini",
+   "artigos_lidos_com_ia": 12,
+   "busca_idolos": {
+    "idolos": 22,
+    "buscas": 88,
+    "artigos": 79,
+    "noticias_novas": 79,
+    "erros": 0
+   },
+   "fatos": 92,
+   "por_fonte": {
+    "igormiranda": 0,
+    "tenhomaisdiscos": 0,
+    "moodgate": 1,
+    "tododiaumrock": 0,
+    "lazcult": 0,
+    "sonoridade": 0,
+    "prevenda2027": 85,
+    "loudersoundcom": 5
+   },
+   "novos": [
+    "seal-sao-paulo-2026-11-28",
+    "roger-waters-brasilia-2027-01-05"
+   ],
+   "atualizados": [],
+   "cancelados": [],
+   "alertas": [],
+   "links_oficiais": [],
+   "conflitos": [
+    {
+     "id": "rush-sp-2027-01-24",
+     "campo": "local",
+     "atual": "Nubank Parque",
+     "fonte": "loudersoundcom",
+     "diz": "Allianz Parque"
+    },
+    {
+     "id": "rush-sp-2027-01-26",
+     "campo": "local",
+     "atual": "Nubank Parque",
+     "fonte": "loudersoundcom",
+     "diz": "Allianz Parque"
+    },
+    {
+     "id": "rush-rj-2027-01-30",
+     "campo": "local",
+     "atual": "Estádio Nilton Santos (Engenhão)",
+     "fonte": "loudersoundcom",
+     "diz": "Estádio Olímpico Nilton Santos"
+    },
+    {
+     "id": "rush-bh-2027-02-01",
+     "campo": "local",
+     "atual": "Mineirão",
+     "fonte": "loudersoundcom",
+     "diz": "Estádio Mineirão"
+    }
+   ],
+   "pendentes_novos": 0,
+   "aprendizado": [
+    "Fonte aprovada no teste: loudersound.com"
+   ],
+   "avisos": []
+  },
+  {
    "em": "2026-12-26T01:07:52.000Z",
    "ia": "gemini",
    "artigos_lidos_com_ia": 20,
@@ -27,10 +93,8 @@
    "cancelados": [],
    "alertas": [],
    "links_oficiais": [],
-   "conflitos": [],
    "pendentes_novos": 0,
-   "aprendizado": [],
-   "avisos": []
+   "aprendizado": []
   },
   {
    "em": "2026-12-25T01:17:22.269Z",
@@ -592,9 +656,9 @@
   }
  ],
  "ultima": {
-  "em": "2026-12-26T01:07:52.000Z",
+  "em": "2026-12-26T15:40:42.603Z",
   "ia": "gemini",
-  "artigos_lidos_com_ia": 20,
+  "artigos_lidos_com_ia": 12,
   "busca_idolos": {
    "idolos": 22,
    "buscas": 88,
@@ -602,25 +666,59 @@
    "noticias_novas": 79,
    "erros": 0
   },
-  "fatos": 85,
+  "fatos": 92,
   "por_fonte": {
    "igormiranda": 0,
    "tenhomaisdiscos": 0,
-   "moodgate": 0,
+   "moodgate": 1,
    "tododiaumrock": 0,
    "lazcult": 0,
    "sonoridade": 0,
    "prevenda2027": 85,
-   "loudersoundcom": 0
+   "loudersoundcom": 5
   },
-  "novos": [],
+  "novos": [
+   "seal-sao-paulo-2026-11-28",
+   "roger-waters-brasilia-2027-01-05"
+  ],
   "atualizados": [],
   "cancelados": [],
   "alertas": [],
   "links_oficiais": [],
-  "conflitos": [],
+  "conflitos": [
+   {
+    "id": "rush-sp-2027-01-24",
+    "campo": "local",
+    "atual": "Nubank Parque",
+    "fonte": "loudersoundcom",
+    "diz": "Allianz Parque"
+   },
+   {
+    "id": "rush-sp-2027-01-26",
+    "campo": "local",
+    "atual": "Nubank Parque",
+    "fonte": "loudersoundcom",
+    "diz": "Allianz Parque"
+   },
+   {
+    "id": "rush-rj-2027-01-30",
+    "campo": "local",
+    "atual": "Estádio Nilton Santos (Engenhão)",
+    "fonte": "loudersoundcom",
+    "diz": "Estádio Olímpico Nilton Santos"
+   },
+   {
+    "id": "rush-bh-2027-02-01",
+    "campo": "local",
+    "atual": "Mineirão",
+    "fonte": "loudersoundcom",
+    "diz": "Estádio Mineirão"
+   }
+  ],
   "pendentes_novos": 0,
-  "aprendizado": [],
+  "aprendizado": [
+   "Fonte aprovada no teste: loudersound.com"
+  ],
   "avisos": []
  }
 }

@@ -153,6 +153,36 @@
    "confianca": "oficial"
   },
   {
+   "id": "seal-sao-paulo-2026-11-28",
+   "artista": "Seal",
+   "generos": [
+    "Pop"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Nubank Parque",
+   "data": "2026-11-28",
+   "situacao": "a-venda",
+   "ticketeira": "Eventim",
+   "url_compra": "https://www.eventim.com.br/",
+   "url_compra_tipo": "pagina_inicial",
+   "url_compra_origem": "link citado em tododiaumrock",
+   "vendas": [],
+   "fontes": [
+    "tododiaumrock"
+   ],
+   "referencias": [
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/seal-chega-a-sao-paulo-neste-sabado-com-turne-que-celebra-mais-de-tres-decadas-de-carreira/shows/",
+     "em": "2026-12-26T15:40:42.603Z"
+    }
+   ],
+   "descoberto_em": "2026-12-26T15:40:42.603Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
    "id": "the-lighters-sao-paulo-2026-12-01",
    "artista": "The Lighters",
    "generos": [
@@ -519,6 +549,36 @@
    "descoberto_em": "2026-12-25T01:17:22.269Z",
    "automatico": true,
    "confianca": "confirmado"
+  },
+  {
+   "id": "roger-waters-brasilia-2027-01-05",
+   "artista": "Roger Waters",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "Brasília",
+   "uf": "DF",
+   "local": "Esplanada dos Ministérios",
+   "data": "2027-01-05",
+   "situacao": "a-confirmar",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "moodgate"
+   ],
+   "referencias": [
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/25/roger-waters-diz-que-show-na-posse-de-lula-nao-e-sobre-dinheiro/?utm_source=rss&utm_medium=rss&utm_campaign=roger-waters-diz-que-show-na-posse-de-lula-nao-e-sobre-dinheiro",
+     "em": "2026-12-26T15:40:42.603Z"
+    }
+   ],
+   "descoberto_em": "2026-12-26T15:40:42.603Z",
+   "automatico": true,
+   "confianca": "imprensa"
   },
   {
    "id": "shakira-salvador-2027-01-06",
@@ -993,7 +1053,8 @@
    ],
    "fontes": [
     "prevenda2027",
-    "moodgate"
+    "moodgate",
+    "loudersoundcom"
    ],
    "referencias": [
     {
@@ -1010,6 +1071,11 @@
      "fonte": "moodgate",
      "url": "https://moodgate.com.br/2026/12/22/rush-sao-paulo-fifty-something-tour/?utm_source=rss&utm_medium=rss&utm_campaign=rush-sao-paulo-fifty-something-tour",
      "em": "2026-12-23T01:21:03.811Z"
+    },
+    {
+     "fonte": "loudersoundcom",
+     "url": "https://www.loudersound.com/bands-artists/anika-nilles-took-30-shows-to-get-where-she-wanted-rush",
+     "em": "2026-12-26T15:40:42.603Z"
     }
    ],
    "confianca": "confirmado"
@@ -1142,7 +1208,8 @@
    ],
    "fontes": [
     "prevenda2027",
-    "moodgate"
+    "moodgate",
+    "loudersoundcom"
    ],
    "referencias": [
     {
@@ -1159,6 +1226,11 @@
      "fonte": "moodgate",
      "url": "https://moodgate.com.br/2026/12/22/rush-sao-paulo-fifty-something-tour/?utm_source=rss&utm_medium=rss&utm_campaign=rush-sao-paulo-fifty-something-tour",
      "em": "2026-12-23T01:21:03.811Z"
+    },
+    {
+     "fonte": "loudersoundcom",
+     "url": "https://www.loudersound.com/bands-artists/anika-nilles-took-30-shows-to-get-where-she-wanted-rush",
+     "em": "2026-12-26T15:40:42.603Z"
     }
    ],
    "confianca": "confirmado",
@@ -1227,7 +1299,8 @@
    ],
    "fontes": [
     "prevenda2027",
-    "moodgate"
+    "moodgate",
+    "loudersoundcom"
    ],
    "referencias": [
     {
@@ -1244,6 +1317,11 @@
      "fonte": "moodgate",
      "url": "https://moodgate.com.br/2026/12/22/rush-sao-paulo-fifty-something-tour/?utm_source=rss&utm_medium=rss&utm_campaign=rush-sao-paulo-fifty-something-tour",
      "em": "2026-12-23T01:21:03.811Z"
+    },
+    {
+     "fonte": "loudersoundcom",
+     "url": "https://www.loudersound.com/bands-artists/anika-nilles-took-30-shows-to-get-where-she-wanted-rush",
+     "em": "2026-12-26T15:40:42.603Z"
     }
    ],
    "confianca": "confirmado"
@@ -1299,7 +1377,8 @@
    ],
    "fontes": [
     "prevenda2027",
-    "moodgate"
+    "moodgate",
+    "loudersoundcom"
    ],
    "referencias": [
     {
@@ -1316,6 +1395,11 @@
      "fonte": "moodgate",
      "url": "https://moodgate.com.br/2026/12/22/rush-sao-paulo-fifty-something-tour/?utm_source=rss&utm_medium=rss&utm_campaign=rush-sao-paulo-fifty-something-tour",
      "em": "2026-12-23T01:21:03.811Z"
+    },
+    {
+     "fonte": "loudersoundcom",
+     "url": "https://www.loudersound.com/bands-artists/anika-nilles-took-30-shows-to-get-where-she-wanted-rush",
+     "em": "2026-12-26T15:40:42.603Z"
     }
    ],
    "confianca": "confirmado"
@@ -1509,7 +1593,8 @@
    "fontes": [
     "prevenda2027",
     "igormiranda",
-    "moodgate"
+    "moodgate",
+    "loudersoundcom"
    ],
    "referencias": [
     {
@@ -1531,6 +1616,11 @@
      "fonte": "moodgate",
      "url": "https://moodgate.com.br/2026/12/22/rush-sao-paulo-fifty-something-tour/?utm_source=rss&utm_medium=rss&utm_campaign=rush-sao-paulo-fifty-something-tour",
      "em": "2026-12-23T01:21:03.811Z"
+    },
+    {
+     "fonte": "loudersoundcom",
+     "url": "https://www.loudersound.com/bands-artists/anika-nilles-took-30-shows-to-get-where-she-wanted-rush",
+     "em": "2026-12-26T15:40:42.603Z"
     }
    ],
    "alertas": [

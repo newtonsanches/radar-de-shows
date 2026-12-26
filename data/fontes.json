@@ -156,13 +156,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 17,
-    "itens_lidos": 170,
-    "relevantes": 40,
+    "execucoes": 18,
+    "itens_lidos": 180,
+    "relevantes": 42,
     "fatos": 16,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-26T01:07:52.000Z",
+    "ultima_execucao": "2026-12-26T15:40:42.603Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -177,13 +177,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 17,
-    "itens_lidos": 170,
+    "execucoes": 18,
+    "itens_lidos": 180,
     "relevantes": 21,
     "fatos": 3,
     "confirmados": 2,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-26T01:07:52.000Z",
+    "ultima_execucao": "2026-12-26T15:40:42.603Z",
     "ultimo_erro": null,
     "conflitos": 1
    },
@@ -199,13 +199,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 17,
-    "itens_lidos": 170,
-    "relevantes": 70,
-    "fatos": 16,
+    "execucoes": 18,
+    "itens_lidos": 180,
+    "relevantes": 72,
+    "fatos": 17,
     "confirmados": 7,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-26T01:07:52.000Z",
+    "ultima_execucao": "2026-12-26T15:40:42.603Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -220,13 +220,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 17,
-    "itens_lidos": 150,
-    "relevantes": 66,
+    "execucoes": 18,
+    "itens_lidos": 160,
+    "relevantes": 68,
     "fatos": 13,
     "confirmados": 4,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-26T01:07:52.000Z",
+    "ultima_execucao": "2026-12-26T15:40:42.603Z",
     "ultimo_erro": null,
     "conflitos": 1
    },
@@ -242,13 +242,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 17,
-    "itens_lidos": 180,
-    "relevantes": 46,
+    "execucoes": 18,
+    "itens_lidos": 192,
+    "relevantes": 49,
     "fatos": 2,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-26T01:07:52.000Z",
+    "ultima_execucao": "2026-12-26T15:40:42.603Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -264,13 +264,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 17,
-    "itens_lidos": 150,
-    "relevantes": 65,
+    "execucoes": 18,
+    "itens_lidos": 160,
+    "relevantes": 66,
     "fatos": 4,
     "confirmados": 2,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-26T01:07:52.000Z",
+    "ultima_execucao": "2026-12-26T15:40:42.603Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -301,13 +301,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 17,
-    "itens_lidos": 1445,
-    "relevantes": 1445,
-    "fatos": 1445,
+    "execucoes": 18,
+    "itens_lidos": 1530,
+    "relevantes": 1530,
+    "fatos": 1530,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-26T01:07:52.000Z",
+    "ultima_execucao": "2026-12-26T15:40:42.603Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -342,19 +342,20 @@
    "tipo": "imprensa",
    "metodo": "rss",
    "url": "https://www.loudersound.com/feeds.xml",
-   "situacao": "em_teste",
+   "situacao": "ativa",
    "origem": "aprendida em 2026-12-23 (citada 3x)",
    "estatisticas": {
-    "execucoes": 3,
-    "itens_lidos": 150,
-    "relevantes": 8,
-    "fatos": 0,
-    "confirmados": 0,
+    "execucoes": 4,
+    "itens_lidos": 200,
+    "relevantes": 11,
+    "fatos": 5,
+    "confirmados": 5,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-26T01:07:52.000Z",
-    "ultimo_erro": null
+    "ultima_execucao": "2026-12-26T15:40:42.603Z",
+    "ultimo_erro": null,
+    "conflitos": 4
    },
-   "confianca": 0.5
+   "confianca": 0.55
   }
  ],
  "candidatas": [
@@ -374,7 +375,7 @@
   {
    "dominio": "tmd.qa",
    "tipo": "ticketeira",
-   "mencoes": 46,
+   "mencoes": 59,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -389,7 +390,7 @@
   {
    "dominio": "planetabrasil.site",
    "tipo": "imprensa",
-   "mencoes": 9,
+   "mencoes": 11,
    "citado_por": [
     "tenhomaisdiscos",
     "tododiaumrock"
@@ -679,7 +680,7 @@
   {
    "dominio": "loudersound.com",
    "tipo": "imprensa",
-   "mencoes": 12,
+   "mencoes": 15,
    "citado_por": [
     "tenhomaisdiscos",
     "igormiranda"
@@ -734,7 +735,7 @@
   {
    "dominio": "bit.ly",
    "tipo": "ticketeira",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "tododiaumrock"
    ],
@@ -747,7 +748,7 @@
   {
    "dominio": "idwtickets.byinti.com",
    "tipo": "ticketeira",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -760,7 +761,7 @@
   {
    "dominio": "napraiafestival.r2.com.vc",
    "tipo": "imprensa",
-   "mencoes": 6,
+   "mencoes": 8,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -773,7 +774,7 @@
   {
    "dominio": "classicosdobrasilfestival.com.br",
    "tipo": "imprensa",
-   "mencoes": 15,
+   "mencoes": 20,
    "citado_por": [
     "tododiaumrock"
    ],
@@ -786,7 +787,7 @@
   {
    "dominio": "t.co",
    "tipo": "imprensa",
-   "mencoes": 6,
+   "mencoes": 8,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -813,7 +814,7 @@
   {
    "dominio": "feverup.com",
    "tipo": "imprensa",
-   "mencoes": 6,
+   "mencoes": 8,
    "citado_por": [
     "tenhomaisdiscos",
     "tododiaumrock"
@@ -828,7 +829,7 @@
   {
    "dominio": "riotur.rio",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -841,7 +842,7 @@
   {
    "dominio": "prefeitura.rio",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -854,7 +855,7 @@
   {
    "dominio": "cetrio.prefeitura.rio",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -867,7 +868,7 @@
   {
    "dominio": "chavesnamao.com.br",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -880,7 +881,7 @@
   {
    "dominio": "sales.ticketsforfun.com.br",
    "tipo": "ticketeira",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "tododiaumrock"
    ],
@@ -893,7 +894,7 @@
   {
    "dominio": "teatrofaap.showare.com.br",
    "tipo": "imprensa",
-   "mencoes": 6,
+   "mencoes": 8,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -906,7 +907,7 @@
   {
    "dominio": "ticketmaster.com",
    "tipo": "ticketeira",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "loudersoundcom"
    ],
@@ -932,7 +933,7 @@
   {
    "dominio": "blabbermouth.net",
    "tipo": "imprensa",
-   "mencoes": 4,
+   "mencoes": 6,
    "citado_por": [
     "igormiranda"
    ],
@@ -946,7 +947,7 @@
   {
    "dominio": "whiplash.net",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],
@@ -959,7 +960,7 @@
   {
    "dominio": "nu.nl",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],
@@ -972,7 +973,7 @@
   {
    "dominio": "ultimateclassicrock.com",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],
@@ -985,7 +986,7 @@
   {
    "dominio": "fullinbloom.com",
    "tipo": "imprensa",
-   "mencoes": 2,
+   "mencoes": 3,
    "citado_por": [
     "igormiranda"
    ],
@@ -993,6 +994,32 @@
     "https://fullinbloom.com/kisss-gene-simmons-on-the-time-he-melted-a-fans-face-on-new-years-eve-in-1973-the-thing-exploded-in-front-of-the-guy-2022-interview/"
    ],
    "primeira_vez": "2026-12-25T01:17:22.269Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "jaypostones.substack.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "loudersoundcom"
+   ],
+   "exemplos": [
+    "https://jaypostones.substack.com/p/the-music-industry-is-where-a-career"
+   ],
+   "primeira_vez": "2026-12-26T15:40:42.603Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "tesseractband.co.uk",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "loudersoundcom"
+   ],
+   "exemplos": [
+    "https://tesseractband.co.uk/tour"
+   ],
+   "primeira_vez": "2026-12-26T15:40:42.603Z",
    "situacao": "observando"
   }
  ]
