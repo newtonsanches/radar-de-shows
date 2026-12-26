@@ -43,7 +43,7 @@ let conta = null;         // usuário Google logado
 let compras = {};         // o que o agente registrou, por show
 let avisosOn = false;
 let spotifyArtistas = null;
-const ENDERECO_NUVEM = 'https://radardeshows.web.app/';
+const ENDERECO_NUVEM = 'https://radarshows.web.app/';
 function adotar(d) {
   estado = { ...estado, perfil: { ...PERFIL_PADRAO, ...d.perfil }, escolhas: d.escolhas || {}, memoria: d.memoria || [], cadastroFeito: Boolean(d.cadastroFeito), atualizadoEm: d.atualizadoEm };
   gravarLocal();
@@ -690,7 +690,7 @@ function telaPerfil() {
       <label class="btn">⬆ Restaurar cópia<input type="file" id="importar" accept="application/json" hidden></label>
       <button class="btn" id="refazer">Refazer cadastro</button></div></div>
     <div class="cartao" id="painel-varredura"><h2>Varredura automática</h2>${painelVarredura()}</div>
-    <p class="suave pequeno" style="text-align:center">Radar de Shows · versão 1.2.2</p>`;
+    <p class="suave pequeno" style="text-align:center">Radar de Shows · versão 1.3.0</p>`;
 }
 
 let varredura = null; // { relatorio, fontes } carregados sob demanda

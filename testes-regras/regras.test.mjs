@@ -19,6 +19,7 @@ await env.withSecurityRulesDisabled(async (c) => {
   await setDoc(doc(db, 'push/celular-do-outro'), { uid: 'u-outro', endpoint: 'https://push.example/outro', keys: { p256dh: 'a', auth: 'b' } });
   await setDoc(doc(db, 'oauth_tokens/x'), { tipo: 'acesso' });
   await setDoc(doc(db, 'avisos/u-eu'), { enviados: {} });
+  await setDoc(doc(db, 'migracao/hash-do-email'), { email: 'eu@teste.dev', perfil: { idolos: ['Alanis'] } });
 });
 
 const perfil = { email: 'eu@teste.dev', perfil: { idolos: ['Alanis'] }, escolhas: { alanis: { interesse: true } }, memoria: [], cadastroFeito: true, atualizadoEm: '2026-12-18T10:00:00Z' };
@@ -51,6 +52,9 @@ await caso('anônimo não lê notícias', () => assertFails(getDoc(doc(anonimo, 
 await caso('não grava notícias (só a varredura)', () => assertFails(setDoc(doc(eu, 'noticias/abc123'), { nome: 'x', json: '[]' })));
 await caso('OAuth fechado', () => assertFails(getDoc(doc(eu, 'oauth_tokens/x'))));
 await caso('estado dos avisos fechado', () => assertFails(getDoc(doc(eu, 'avisos/u-eu'))));
+await caso('perfis trazidos do projeto anterior: fechados (só o servidor entrega)', () => assertFails(getDoc(doc(eu, 'migracao/hash-do-email'))));
+await caso('perfis trazidos: não lista', () => assertFails(getDocs(collection(eu, 'migracao'))));
+await caso('perfis trazidos: não grava', () => assertFails(setDoc(doc(eu, 'migracao/hash-do-email'), { email: 'eu@teste.dev' })));
 
 await env.cleanup();
 console.log(falhas ? `${falhas} falha(s)` : 'Todas as regras ok');

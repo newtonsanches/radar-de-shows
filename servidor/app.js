@@ -89,6 +89,25 @@ export function criarApp(deps) {
     const dono = String(deps.dono || '').trim().toLowerCase();
     res.json({ dono: !!dono && String(u.email || '').toLowerCase() === dono });
   }));
+  // Mudança de projeto (26/12/2026): o perfil do projeto anterior espera em migracao/{SHA-256 do e-mail}
+  // (infra/migrar.mjs). Só é entregue a quem entra com aquele e-mail verificado, e só se a conta ainda não tem perfil aqui.
+  app.post('/api/trazer-perfil', envolver(async (req, res) => {
+    const u = await usuario(req.get('authorization'));
+    if (!u || !u.email) return res.status(403).json({ erro: 'sem_acesso' });
+    const email = String(u.email).trim().toLowerCase();
+    const destino = deps.db.collection('usuarios').doc(u.uid);
+    const origem = deps.db.collection('migracao').doc(crypto.createHash('sha256').update(email).digest('hex'));
+    const trazido = await deps.db.runTransaction(async (t) => {
+      const [d, o] = [await t.get(destino), await t.get(origem)];
+      if (d.exists || !o.exists) return false;
+      const dados = o.data();
+      if (dados.trazido || String(dados.email || '').toLowerCase() !== email) return false;
+      t.set(destino, dados);
+      t.set(origem, { trazido: true, em: new Date().toISOString() }); // marca: a cópia não volta a ser feita
+      return true;
+    });
+    res.json({ trazido });
+  }));
   app.post('/api/push-teste', envolver(async (req, res) => {
     const u = await usuario(req.get('authorization'));
     if (!u) return res.status(403).json({ erro: 'sem_acesso' });

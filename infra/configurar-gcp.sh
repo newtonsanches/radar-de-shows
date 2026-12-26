@@ -1,25 +1,33 @@
 #!/usr/bin/env bash
-# Configuração única do Radar de Shows no projeto codex-51797 (o mesmo do Cofre e dos Painéis).
-# Rodar uma vez no Cloud Shell: https://shell.cloud.google.com/?show=terminal&project=codex-51797
+# Configuração única do Radar de Shows no projeto Radares (radaresss), o mesmo do Radar de Leilões.
+# Até 26/12/2026 o Radar de Shows ficava no codex-51797; ver docs/DECISOES.md.
+# Rodar uma vez no Cloud Shell: https://shell.cloud.google.com/?show=terminal&project=radaresss
 #   curl -fsSL https://raw.githubusercontent.com/newtonsanches/radar-de-shows/main/infra/configurar-gcp.sh | bash
 # Cria:
 #  - radar-de-shows-deploy: conta que o GitHub Actions do repositório newtonsanches/radar-de-shows usa para publicar
 #    (só o ramo main desse repositório consegue agir como ela; nenhuma chave guardada em lugar nenhum);
 #  - radar-de-shows-servidor: conta do servidor, com acesso SÓ ao banco "radar-de-shows"
-#    (não lê o banco do Cofre nem os dos Painéis);
+#    (não lê o banco do Radar de Leilões);
 #  - segredo RADAR_VAPID: par de chaves dos avisos no celular (Web Push), gerado aqui e guardado no Secret Manager.
 set -euo pipefail
-PROJECT=codex-51797
+PROJECT=radaresss
 REPO=newtonsanches/radar-de-shows
 DEPLOY=radar-de-shows-deploy@$PROJECT.iam.gserviceaccount.com
 SERVIDOR=radar-de-shows-servidor@$PROJECT.iam.gserviceaccount.com
 
 gcloud config set project "$PROJECT" --quiet
+# O servidor e os avisos (Cloud Functions + Cloud Scheduler) só rodam no plano Blaze.
+if [ "$(gcloud billing projects describe "$PROJECT" --format='value(billingEnabled)' 2>/dev/null)" != "True" ]; then
+  echo "PAROU: o projeto $PROJECT não está no plano Blaze (ou não consegui conferir)."
+  echo "Abra https://console.firebase.google.com/project/$PROJECT/usage/details , toque em Modificar plano → Blaze, e rode esta linha de novo."
+  exit 1
+fi
 NUM=$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')
 tenta(){ for i in 1 2 3 4 5 6; do "$@" && return 0; echo "  (aguardando o Google, tentativa $i)"; sleep 15; done; return 1; }
 
-echo "1/6 APIs (agendador dos avisos e cofre de segredos)..."
-gcloud services enable cloudscheduler.googleapis.com secretmanager.googleapis.com --quiet
+echo "1/6 APIs (funções, agendador dos avisos, cofre de segredos, login do GitHub)..."
+gcloud services enable cloudfunctions.googleapis.com run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com eventarc.googleapis.com \
+  cloudscheduler.googleapis.com secretmanager.googleapis.com firestore.googleapis.com iamcredentials.googleapis.com sts.googleapis.com --quiet
 
 echo "2/6 Contas de serviço..."
 gcloud iam service-accounts describe "$DEPLOY" >/dev/null 2>&1 || gcloud iam service-accounts create radar-de-shows-deploy --display-name="radar-de-shows-deploy (GitHub Actions)" --quiet

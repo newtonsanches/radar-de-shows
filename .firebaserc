@@ -1,14 +1,22 @@
 {
   "projects": {
-    "default": "codex-51797"
+    "default": "radaresss",
+    "antigo": "codex-51797"
   },
   "targets": {
-    "codex-51797": {
+    "radaresss": {
       "hosting": {
         "radar": [
+          "radarshows"
+        ]
+      }
+    },
+    "codex-51797": {
+      "hosting": {
+        "radardeshows": [
           "radardeshows"
         ],
-        "antigo": [
+        "codexradar": [
           "codex-radar-de-shows"
         ]
       }

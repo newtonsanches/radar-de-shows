@@ -1,5 +1,5 @@
 // Service worker: funciona offline. Trocar VERSAO a cada publicação.
-const VERSAO = 'radar-de-shows-1.2.2';
+const VERSAO = 'radar-de-shows-1.3.0';
 const ARQUIVOS = ['./', 'index.html', 'estilo.css', 'js/app.js', 'js/recomendar.js', 'js/agenda.js', 'js/analise.js', 'js/ia.js', 'js/nuvem.js', 'js/spotify.js', 'js/sugestoes.js', 'data/municipios.json', 'manifest.webmanifest', 'icones/icone.svg', 'icones/icone-180.png', 'icones/icone-192.png', 'icones/icone-512.png', 'icones/icone-maskable-512.png'];
 
 self.addEventListener('install', (e) => {

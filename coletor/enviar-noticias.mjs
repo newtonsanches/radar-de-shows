@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { idNoticia, juntarItens } from './idolos.mjs';
 
-const BASE = 'https://firestore.googleapis.com/v1/projects/codex-51797/databases/radar-de-shows/documents/noticias/';
+const BASE = `https://firestore.googleapis.com/v1/projects/${process.env.RADAR_PROJETO || 'radaresss'}/databases/radar-de-shows/documents/noticias/`;
 
 export async function enviarNoticias({ artistas, token, fetch = globalThis.fetch, agora = new Date(), base = BASE }) {
   const cab = { authorization: 'Bearer ' + token, 'content-type': 'application/json' };

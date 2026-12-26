@@ -11,7 +11,9 @@ import { criarAgente } from '../agente.js';
 
 const { criarBanco } = createRequire(import.meta.url)('./bancoFalso.cjs');
 const DONO = 'dono@exemplo.com';
-const tokensGoogle = { 'tok-dono': { uid: 'u-dono', email: DONO, email_verified: true }, 'tok-outro': { uid: 'u-outro', email: 'outro@exemplo.com', email_verified: true } };
+const tokensGoogle = { 'tok-dono': { uid: 'u-dono', email: DONO, email_verified: true }, 'tok-outro': { uid: 'u-outro', email: 'outro@exemplo.com', email_verified: true },
+  'tok-amigo': { uid: 'u-amigo-novo', email: 'Amigo@Exemplo.com', email_verified: true }, 'tok-intruso': { uid: 'u-intruso', email: 'intruso@exemplo.com', email_verified: true },
+  'tok-naoverif': { uid: 'u-nv', email: 'amigo@exemplo.com', email_verified: false } };
 const verificarIdToken = async (t) => { if (!tokensGoogle[t]) throw new Error('inválido'); return tokensGoogle[t]; };
 
 const SHOWS = {
@@ -160,6 +162,20 @@ test('HTTP: MCP exige token; só o dono autoriza o conector; ferramentas e API r
       assert.equal(e.status, 200); assert.equal((await e.json()).dono, esperado);
     }
     assert.equal((await fetch(url + '/api/eu', { method: 'POST' })).status, 403);
+    // perfil trazido do projeto anterior: só para o mesmo e-mail verificado, uma vez, sem sobrescrever
+    const sha = (e) => crypto.createHash('sha256').update(e).digest('hex');
+    await db.collection('migracao').doc(sha('amigo@exemplo.com')).set({ email: 'amigo@exemplo.com', perfil: { idolos: ['Gilberto Gil'] }, cadastroFeito: true });
+    await db.collection('usuarios').doc('u-outro').set({ email: 'outro@exemplo.com', perfil: { idolos: ['Novo'] } });
+    await db.collection('migracao').doc(sha('outro@exemplo.com')).set({ email: 'outro@exemplo.com', perfil: { idolos: ['Velho'] }, cadastroFeito: true });
+    const trazer = async (tok) => (await fetch(url + '/api/trazer-perfil', { method: 'POST', headers: { authorization: 'Bearer ' + tok } }));
+    assert.equal((await trazer('tok-naoverif')).status, 403, 'e-mail não verificado não leva nada');
+    assert.equal((await (await trazer('tok-intruso')).json()).trazido, false, 'outro e-mail não acha nada');
+    assert.equal((await (await trazer('tok-amigo')).json()).trazido, true);
+    assert.deepEqual(db.dados.get('usuarios/u-amigo-novo').perfil.idolos, ['Gilberto Gil']);
+    assert.equal(db.dados.get('migracao/' + sha('amigo@exemplo.com')).trazido, true, 'fica a marca, sem os dados');
+    assert.equal((await (await trazer('tok-amigo')).json()).trazido, false, 'só uma vez');
+    assert.equal((await (await trazer('tok-outro')).json()).trazido, false, 'conta que já tem perfil no projeto novo não é sobrescrita');
+    assert.deepEqual(db.dados.get('usuarios/u-outro').perfil.idolos, ['Novo']);
     r = await fetch(url + '/api/agente', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer tok-outro' }, body: '{}' });
     assert.equal(r.status, 403);
     r = await fetch(url + '/api/agente', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer tok-dono' }, body: '{}' });

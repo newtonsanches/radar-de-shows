@@ -1,4 +1,4 @@
-// Firestore em memória, só com o que o servidor usa (doc get/set/delete, coleção get/where, getAll, batch).
+// Firestore em memória, só com o que o servidor usa (doc get/set/delete, coleção get/where, getAll, batch, runTransaction).
 
 
 const copia = (o) => JSON.parse(JSON.stringify(o));
@@ -39,6 +39,7 @@ function criarBanco() {
     dados,
     collection: (c) => ({ doc: (id) => docRef(c, id), ...consulta(c) }),
     getAll: async (...refs) => refs.map((r) => snap(r)),
+    runTransaction: async (fn) => { const ops = []; const r = await fn({ get: (ref) => ref.get(), set: (ref, d, op) => ops.push(() => ref.set(d, op)) }); for (const f of ops) await f(); return r; },
     batch: () => { const ops = []; return { set: (ref, d, op) => ops.push(() => ref.set(d, op)), commit: async () => { for (const f of ops) await f(); } }; },
   };
 }

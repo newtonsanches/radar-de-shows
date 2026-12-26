@@ -39,17 +39,20 @@ jobs:
         continue-on-error: true
         uses: google-github-actions/auth@v2
         with:
-          workload_identity_provider: ${{ vars.WIF_PROVEDOR || 'projects/458623808690/locations/global/workloadIdentityPools/github/providers/radar-de-shows' }}
-          service_account: radar-de-shows-deploy@codex-51797.iam.gserviceaccount.com
+          workload_identity_provider: projects/879928344036/locations/global/workloadIdentityPools/github/providers/radar-de-shows
+          service_account: radar-de-shows-deploy@radaresss.iam.gserviceaccount.com
       - name: Ler os ídolos cadastrados no app
         if: steps.google.outcome == 'success'
         continue-on-error: true
         run: |
           TOKEN=$(gcloud auth print-access-token)
-          curl -fsS -X POST -H "Authorization: Bearer $TOKEN" -H 'content-type: application/json' \
-            "https://firestore.googleapis.com/v1/projects/codex-51797/databases/radar-de-shows/documents:runQuery" \
-            -d '{"structuredQuery":{"from":[{"collectionId":"usuarios"}],"select":{"fields":[{"fieldPath":"perfil.idolos"}]}}}' \
-          | python3 -c "import json,sys;r=json.load(sys.stdin);n=[v.get('stringValue','') for x in r if 'document' in x for v in x['document'].get('fields',{}).get('perfil',{}).get('mapValue',{}).get('fields',{}).get('idolos',{}).get('arrayValue',{}).get('values',[])];open('$RUNNER_TEMP/idolos.txt','w').write('\n'.join(n));print(len(set(n)),'ídolos lidos da nuvem')"
+          # usuarios = quem já entrou no endereço novo; migracao = perfis trazidos do projeto anterior que ainda não entraram
+          for C in usuarios migracao; do
+            curl -fsS -X POST -H "Authorization: Bearer $TOKEN" -H 'content-type: application/json' \
+              "https://firestore.googleapis.com/v1/projects/radaresss/databases/radar-de-shows/documents:runQuery" \
+              -d '{"structuredQuery":{"from":[{"collectionId":"'$C'"}],"select":{"fields":[{"fieldPath":"perfil.idolos"}]}}}' > "$RUNNER_TEMP/$C.json" || echo '[]' > "$RUNNER_TEMP/$C.json"
+          done
+          python3 -c "import json,os;t=os.environ['RUNNER_TEMP'];n=[v.get('stringValue','') for c in ('usuarios','migracao') for x in json.load(open(t+'/'+c+'.json')) if 'document' in x for v in x['document'].get('fields',{}).get('perfil',{}).get('mapValue',{}).get('fields',{}).get('idolos',{}).get('arrayValue',{}).get('values',[])];open(t+'/idolos.txt','w').write('\n'.join(n));print(len(set(n)),'ídolos lidos da nuvem')"
           echo "RADAR_IDOLOS_ARQUIVO=$RUNNER_TEMP/idolos.txt" >> "$GITHUB_ENV"
       - name: Varrer fontes
         env:
