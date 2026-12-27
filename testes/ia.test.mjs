@@ -118,3 +118,23 @@ test('coletor com Gemini: escolhe pela chave e aproveita a mesma validação (li
     Object.assign(process.env, antes);
   }
 });
+
+// IA que aceita o pedido e nunca responde (foi o que fez o GitHub cancelar as varreduras de 24 e 25/12/2026).
+test('IA que não responde estoura o tempo em vez de travar', async () => {
+  const muda = (url, { signal }) => new Promise((_, falha) => { signal.addEventListener('abort', () => falha(new Error('abortado'))); });
+  await assert.rejects(chamar({ provedor: 'gemini', chave: 'x', sistema: 'S', usuario: 'U', f: muda, tempoMs: 20 }), (e) => e.demorou === true);
+  const travaNoMeio = async (url, { signal }) => new Response(new ReadableStream({ start(c) { signal.addEventListener('abort', () => c.error(new Error('abortado'))); } }));
+  await assert.rejects(chamar({ provedor: 'gemini', chave: 'x', sistema: 'S', usuario: 'U', f: travaNoMeio, tempoMs: 20 }), (e) => e.demorou === true);
+});
+
+test('coletor: falha da IA não conta como artigo lido', async () => {
+  const antes = { g: process.env.GEMINI_API_KEY, r: process.env.RADAR_IA };
+  process.env.GEMINI_API_KEY = 'x'; process.env.RADAR_IA = 'gemini';
+  try {
+    usarFetchDeTeste(fetchFalso({ error: { message: 'cota' } }, { status: 429 }));
+    await assert.rejects(extrairFatos({ texto: 't', titulo: 't', link: 'https://x/a', links: [], categorias: [] }, 'x'), (e) => e.status === 429);
+  } finally {
+    usarFetchDeTeste(null);
+    for (const [k, v] of [['GEMINI_API_KEY', antes.g], ['RADAR_IA', antes.r]]) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
+  }
+});

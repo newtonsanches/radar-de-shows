@@ -25,7 +25,9 @@ let fetchDeTeste = null;
 export function usarFetchDeTeste(f) { fetchDeTeste = f; }
 
 let cliente = null;
-const obterCliente = () => (cliente ||= new Anthropic());
+// Espera máxima por resposta na varredura (as que dão certo costumam levar bem menos).
+const TEMPO_RESPOSTA_MS = Number(process.env.RADAR_IA_ESPERA_MS || 90000);
+const obterCliente = () => (cliente ||= new Anthropic({ timeout: TEMPO_RESPOSTA_MS, maxRetries: 1 }));
 export function usarClienteDeTeste(c) { cliente = c; }
 
 const texto = { type: 'string' };
@@ -108,11 +110,13 @@ export async function extrairFatos(item, fonteId, { maxChars = 20000 } = {}) {
   let entrada; let uso;
   if (prov !== 'claude') {
     try {
-      const r = await perguntarJSON({ provedor: prov, chave: chaveDe(prov), modelo: modeloDe(prov), ...(fetchDeTeste ? { f: fetchDeTeste } : {}) },
+      const r = await perguntarJSON({ provedor: prov, chave: chaveDe(prov), modelo: modeloDe(prov), tempoMs: TEMPO_RESPOSTA_MS, ...(fetchDeTeste ? { f: fetchDeTeste } : {}) },
         { sistema: SISTEMA, usuario: pedidoTexto, schema: SCHEMA_FATOS, maxTokens: 16000 });
       entrada = r.json; uso = r.uso;
     } catch (e) {
-      return { fatos: [], aviso: e.recusado ? 'recusado' : 'falha: ' + e.message, cortado };
+      // Recusa é resposta (não adianta repetir). O resto é falha: o artigo não foi lido e volta na próxima varredura.
+      if (!e.recusado) throw e;
+      return { fatos: [], aviso: 'recusado', cortado };
     }
     return posProcessar(entrada, item, fonteId, cortado, uso);
   }

@@ -81,7 +81,10 @@ export async function varrer({ agora = new Date().toISOString(), log = console.l
   const usarIa = iaDisponivel();
   const maxIa = +(process.env.MAX_ARTIGOS_IA || 20);
   const maxBuscas = +(process.env.MAX_BUSCAS_LINK || 5);
-  let artigosIa = 0;
+  // Tempo total reservado para a IA. O GitHub cancela o trabalho aos 20 min sem gravar nada, então a IA para bem antes.
+  const ateIa = Date.now() + +(process.env.RADAR_IA_MINUTOS || 10) * 60000;
+  let artigosIa = 0; let iaParou = '';
+  const falharam = new Set(); let lidosIa = 0;
   const fatos = [];
   const achadosDominios = [];
   const avisos = [];
@@ -90,14 +93,21 @@ export async function varrer({ agora = new Date().toISOString(), log = console.l
 
   // Lê um artigo com a IA (uma vez por link; respeita o limite por execução).
   async function lerComIa(item, fonteId) {
-    if (!usarIa || memoria.vistos[item.link] || artigosIa >= maxIa) return;
+    if (!usarIa || memoria.vistos[item.link] || artigosIa >= maxIa || iaParou || falharam.has(item.link)) return;
+    if (Date.now() >= ateIa) { iaParou = 'acabou o tempo reservado'; return; }
     artigosIa++;
     try {
       const x = await extrairFatos(item, fonteId);
       fatos.push(...x.fatos);
       if (x.cortado) avisos.push(`Texto cortado em 20 mil caracteres: ${item.link}`);
       memoria.vistos[item.link] = agora.slice(0, 10);
-    } catch (erroIa) { avisos.push(`IA falhou em ${item.link}: ${erroIa.message}`); }
+      if (memoria.falhas_ia) delete memoria.falhas_ia[item.link];
+      lidosIa++;
+    } catch (erroIa) {
+      falharam.add(item.link); // o mesmo artigo aparece em várias buscas: uma tentativa por varredura
+      // Cota esgotada ou chave recusada: as próximas também falhariam. Para aqui e deixa o resto para a próxima varredura.
+      if ([401, 402, 403, 429].includes(erroIa.status)) iaParou = erroIa.status === 429 ? 'limite de uso atingido' : 'chave recusada ou sem créditos';
+    }
   }
 
   // 1º) Busca pelo nome de cada ídolo nas fontes com busca (antes do feed do dia, para a IA ler primeiro o que mais importa).
@@ -184,6 +194,7 @@ export async function varrer({ agora = new Date().toISOString(), log = console.l
       && !(memoria.link_tentado?.[s.id] && memoria.link_tentado[s.id] > new Date(Date.now() - 7 * 864e5).toISOString()))
       .sort((a, b) => a.data.localeCompare(b.data)).slice(0, maxBuscas);
     for (const s of semLink) {
+      if (iaParou || Date.now() >= ateIa) break;
       (memoria.link_tentado ||= {})[s.id] = agora;
       try {
         const achou = await buscarLinkOficial(s, oficiais);
@@ -195,6 +206,16 @@ export async function varrer({ agora = new Date().toISOString(), log = console.l
       } catch (erroIa) { avisos.push(`Busca de link falhou (${s.id}): ${erroIa.message}`); }
     }
   }
+
+  // Artigo que falha em 3 varreduras em que a IA leu outros sai da fila, para não ocupar o lugar deles.
+  // Se a IA não leu nenhum, o problema é dela (fora do ar, cota), não do artigo: não conta.
+  if (lidosIa && !iaParou) for (const link of falharam) {
+    const n = ((memoria.falhas_ia ||= {})[link] || 0) + 1;
+    if (n >= 3) { delete memoria.falhas_ia[link]; memoria.vistos[link] = agora.slice(0, 10); } else memoria.falhas_ia[link] = n;
+  }
+  // Só contagens: o registro é público e o endereço do artigo pode mostrar qual ídolo alguém segue.
+  if (falharam.size) avisos.push(`IA: ${falharam.size} de ${artigosIa} artigo(s) sem leitura; voltam na próxima varredura`);
+  if (iaParou) avisos.push(`IA parou antes do fim: ${iaParou}`);
 
   // Grava tudo
   base.atualizado_em = agora.slice(0, 10);

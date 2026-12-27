@@ -56,13 +56,24 @@ export const PROVEDORES = {
 const ANTHROPIC_VERSAO = '2023-06-01';
 
 class ErroIA extends Error {
-  constructor(msg, { status, recusado } = {}) { super(msg); this.status = status; this.recusado = Boolean(recusado); }
+  constructor(msg, { status, recusado, demorou } = {}) { super(msg); this.status = status; this.recusado = Boolean(recusado); this.demorou = Boolean(demorou); }
 }
 
-async function pedir(url, opcoes, f = fetch) {
-  let r;
-  try { r = await f(url, opcoes); } catch (e) { throw new ErroIA('Sem conexão com a IA: ' + e.message); }
-  const corpo = await r.json().catch(() => ({}));
+// Tempo máximo de espera por uma resposta (inclui baixar o texto dela). Sem isso, uma IA que aceita o pedido e não
+// responde segura a varredura por minutos a cada tentativa, até o GitHub cancelar tudo sem gravar nada.
+export const TEMPO_MAXIMO_MS = 180000;
+
+async function pedir(url, opcoes, f = fetch, tempoMs = TEMPO_MAXIMO_MS) {
+  const ctrl = new AbortController();
+  const relogio = setTimeout(() => ctrl.abort(), tempoMs);
+  const demorou = () => new ErroIA(`A IA não respondeu em ${Math.round(tempoMs / 1000)} segundos`, { demorou: true });
+  let r; let corpo;
+  try {
+    try { r = await f(url, { ...opcoes, signal: ctrl.signal }); } catch (e) {
+      throw ctrl.signal.aborted ? demorou() : new ErroIA('Sem conexão com a IA: ' + e.message);
+    }
+    corpo = await r.json().catch(() => { if (ctrl.signal.aborted) throw demorou(); return {}; });
+  } finally { clearTimeout(relogio); }
   if (!r.ok) {
     const msg = corpo?.error?.message || corpo?.message || `erro ${r.status}`;
     const dica = r.status === 401 || r.status === 403 ? ' (chave inválida ou ainda não ativada)'
@@ -74,7 +85,7 @@ async function pedir(url, opcoes, f = fetch) {
 }
 
 // Chamada única: devolve o texto da resposta.
-export async function chamar({ provedor, chave, modelo, sistema, usuario, schema, maxTokens = 4000, f = fetch }) {
+export async function chamar({ provedor, chave, modelo, sistema, usuario, schema, maxTokens = 4000, f = fetch, tempoMs }) {
   const P = PROVEDORES[provedor];
   if (!P) throw new ErroIA('IA desconhecida: ' + provedor);
   modelo ||= P.modeloPadrao;
@@ -88,7 +99,7 @@ export async function chamar({ provedor, chave, modelo, sistema, usuario, schema
         contents: [{ role: 'user', parts: [{ text: usuario }] }],
         generationConfig: { maxOutputTokens: maxTokens, ...(schema ? { responseMimeType: 'application/json' } : {}) }
       })
-    }, f);
+    }, f, tempoMs);
     const c = corpo.candidates?.[0];
     if (!c) throw new ErroIA(corpo.promptFeedback?.blockReason ? 'A IA recusou o pedido' : 'A IA não respondeu', { recusado: Boolean(corpo.promptFeedback?.blockReason) });
     const texto = (c.content?.parts || []).filter((p) => !p.thought && p.text).map((p) => p.text).join('');
@@ -110,7 +121,7 @@ export async function chamar({ provedor, chave, modelo, sistema, usuario, schema
         ...(comFallback ? { fallbacks: 'default' } : {}),
         messages: [{ role: 'user', content: usuario }]
       })
-    }, f);
+    }, f, tempoMs);
     if (corpo.stop_reason === 'refusal') throw new ErroIA('A IA recusou o pedido', { recusado: true });
     const texto = (corpo.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('');
     if (!texto) throw new ErroIA('Resposta vazia');
@@ -126,7 +137,7 @@ export async function chamar({ provedor, chave, modelo, sistema, usuario, schema
       messages: [{ role: 'system', content: sistema }, { role: 'user', content: usuario }],
       ...(schema ? { response_format: { type: 'json_schema', json_schema: { name: 'resposta', schema, strict: true } } } : {})
     })
-  }, f);
+  }, f, tempoMs);
   const m = corpo.choices?.[0]?.message;
   if (m?.refusal) throw new ErroIA('A IA recusou o pedido', { recusado: true });
   if (!m?.content) throw new ErroIA('Resposta vazia');
