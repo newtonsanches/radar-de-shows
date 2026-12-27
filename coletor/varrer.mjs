@@ -4,7 +4,8 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { buscarTexto, dominio, dominioNaLista } from './util.mjs';
+import { createHash } from 'node:crypto';
+import { buscarTexto, normalizar, dominio, dominioNaLista } from './util.mjs';
 import { lerRss, artigoRelevante, fatosHeuristicos, lerTabelaAgregador, descobrirDominios, feedDaPagina } from './leitores.mjs';
 import { fundir } from './fundir.mjs';
 import { iaDisponivel, extrairFatos, buscarLinkOficial } from './ia.mjs';
@@ -17,6 +18,18 @@ const gravar = (n, obj) => writeFile(new URL(n, DADOS), JSON.stringify(obj, null
 // Confiança de uma fonte: entre os fatos que deu para conferir com outra fonte, quantos bateram.
 // Começa neutra (0,5) e sobe ou desce com o tempo.
 export const confiancaFonte = (e) => +(((e.confirmados || 0) + 1) / ((e.confirmados || 0) + (e.conflitos || 0) + 2)).toFixed(2);
+
+// aprendizado.json é público, e o endereço de um artigo achado pela busca por ídolo mostraria quem alguém segue.
+// Por isso guarda só uma marca do endereço, que serve para saber se o artigo já foi lido.
+export const marcaLink = (link) => createHash('sha256').update(String(link)).digest('hex').slice(0, 24);
+export const soMarcas = (obj = {}) => Object.fromEntries(Object.entries(obj).map(([k, x]) => [/^https?:/i.test(k) ? marcaLink(k) : k, x]));
+
+// Ordem de leitura da IA: ídolos de quem usa o app, depois títulos sobre venda ou mudança, depois os da última semana.
+export function prioridadeLeitura(item, { doIdolo = false, agora = new Date().toISOString() } = {}) {
+  const venda = /pre-?venda|ingresso|venda geral|vendas|cancelad|adiad|remarcad/.test(normalizar(item.titulo));
+  const recente = Boolean(item.publicado) && Date.parse(agora) - Date.parse(item.publicado) <= 7 * 864e5;
+  return (doIdolo ? 4 : 0) + (venda ? 2 : 0) + (recente ? 1 : 0);
+}
 
 export const REGRAS = {
   pausarAposErros: 5,           // erros seguidos para pausar uma fonte
@@ -75,6 +88,8 @@ export async function varrer({ agora = new Date().toISOString(), log = console.l
   const base = await ler('shows.json', { shows: [], fontes: {} });
   const registro = await ler('fontes.json', { ticketeiras: [], fontes: [], candidatas: [] });
   const memoria = await ler('aprendizado.json', { vistos: {} });
+  memoria.vistos = soMarcas(memoria.vistos);
+  if (memoria.falhas_ia) memoria.falhas_ia = soMarcas(memoria.falhas_ia);
   base.pendentes = (await ler('pendentes.json', { pendentes: [] })).pendentes;
 
   const oficiais = registro.ticketeiras.filter((t) => t.situacao === 'oficial').map((t) => t.dominio);
@@ -84,30 +99,19 @@ export async function varrer({ agora = new Date().toISOString(), log = console.l
   // Tempo total reservado para a IA. O GitHub cancela o trabalho aos 20 min sem gravar nada, então a IA para bem antes.
   const ateIa = Date.now() + +(process.env.RADAR_IA_MINUTOS || 10) * 60000;
   let artigosIa = 0; let iaParou = '';
-  const falharam = new Set(); let lidosIa = 0;
+  const falharam = new Set(); let lidosIa = 0; let cortados = 0;
   const fatos = [];
   const achadosDominios = [];
   const avisos = [];
   const porFonte = {};
   log(`Varredura ${agora} | IA: ${usarIa || 'desligada (modo básico)'} | ${oficiais.length} ticketeiras oficiais`);
 
-  // Lê um artigo com a IA (uma vez por link; respeita o limite por execução).
-  async function lerComIa(item, fonteId) {
-    if (!usarIa || memoria.vistos[item.link] || artigosIa >= maxIa || iaParou || falharam.has(item.link)) return;
-    if (Date.now() >= ateIa) { iaParou = 'acabou o tempo reservado'; return; }
-    artigosIa++;
-    try {
-      const x = await extrairFatos(item, fonteId);
-      fatos.push(...x.fatos);
-      if (x.cortado) avisos.push(`Texto cortado em 20 mil caracteres: ${item.link}`);
-      memoria.vistos[item.link] = agora.slice(0, 10);
-      if (memoria.falhas_ia) delete memoria.falhas_ia[item.link];
-      lidosIa++;
-    } catch (erroIa) {
-      falharam.add(item.link); // o mesmo artigo aparece em várias buscas: uma tentativa por varredura
-      // Cota esgotada ou chave recusada: as próximas também falhariam. Para aqui e deixa o resto para a próxima varredura.
-      if ([401, 402, 403, 429].includes(erroIa.status)) iaParou = erroIa.status === 429 ? 'limite de uso atingido' : 'chave recusada ou sem créditos';
-    }
+  // Os artigos entram numa fila; a IA lê depois, começando pelo que mais importa (ver prioridadeLeitura).
+  const fila = new Map();
+  function paraIa(item, fonteId, doIdolo) {
+    if (!usarIa || memoria.vistos[marcaLink(item.link)]) return;
+    const prioridade = prioridadeLeitura(item, { doIdolo, agora });
+    if (!(fila.get(item.link)?.prioridade >= prioridade)) fila.set(item.link, { item, fonteId, doIdolo, prioridade });
   }
 
   // 1º) Busca pelo nome de cada ídolo nas fontes com busca (antes do feed do dia, para a IA ler primeiro o que mais importa).
@@ -128,7 +132,7 @@ export async function varrer({ agora = new Date().toISOString(), log = console.l
         if (registrarNoticia(noticias, idolo, item, f.nome)) buscaIdolos.noticias_novas++;
         fatos.push(...fatosHeuristicos(item, base.shows, oficiais, f.id));
         achadosDominios.push(...descobrirDominios(item, oficiais, dominio(f.url)).map((a) => ({ ...a, fonte: f.id })));
-        await lerComIa(item, f.id);
+        paraIa(item, f.id, true);
       }
       await new Promise((ok) => setTimeout(ok, Number(process.env.PAUSA_BUSCA_MS ?? 300))); // educado com os sites
     }
@@ -150,7 +154,7 @@ export async function varrer({ agora = new Date().toISOString(), log = console.l
           e.relevantes++;
           fatos.push(...fatosHeuristicos(item, base.shows, oficiais, f.id));
           achadosDominios.push(...descobrirDominios(item, oficiais, dominio(f.url)).map((a) => ({ ...a, fonte: f.id })));
-          await lerComIa(item, f.id);
+          paraIa(item, f.id, false);
         }
       } else if (f.metodo === 'tabela_agregador') {
         let erros = 0;
@@ -173,6 +177,38 @@ export async function varrer({ agora = new Date().toISOString(), log = console.l
     porFonte[f.id] = fatos.length - antes;
   }
 
+  // A IA lê a fila. Duas falhas seguidas em todos os modelos = o problema é da IA, não do artigo: para por hoje.
+  const esgotados = new Set(); let seguidas = 0; let semProva = 0;
+  const ordem = [...fila.values()].sort((a, b) => b.prioridade - a.prioridade || String(b.item.publicado || '').localeCompare(String(a.item.publicado || '')));
+  for (const { item, fonteId, doIdolo } of ordem) {
+    if (artigosIa >= maxIa) { iaParou = 'limite de artigos por varredura'; break; }
+    if (Date.now() >= ateIa) { iaParou = 'acabou o tempo reservado'; break; }
+    const marca = marcaLink(item.link);
+    artigosIa++;
+    try {
+      const x = await extrairFatos(item, fonteId, { ate: ateIa, esgotados });
+      fatos.push(...x.fatos); semProva += x.semProva || 0;
+      if (!doIdolo) {
+        const f = registro.fontes.find((y) => y.id === fonteId);
+        if (f) f.estatisticas.fatos += x.fatos.length;
+        porFonte[fonteId] = (porFonte[fonteId] || 0) + x.fatos.length;
+      }
+      if (x.cortado) cortados++;
+      memoria.vistos[marca] = agora.slice(0, 10);
+      if (memoria.falhas_ia) delete memoria.falhas_ia[marca];
+      lidosIa++; seguidas = 0;
+    } catch (erroIa) {
+      if (Date.now() >= ateIa) { iaParou = 'acabou o tempo reservado'; break; } // interrompido no meio: não é culpa do artigo
+      falharam.add(marca); seguidas++;
+      // Cota esgotada ou chave recusada: as próximas também falhariam. O resto fica para a próxima varredura.
+      if ([401, 402, 403, 429].includes(erroIa.status)) iaParou = erroIa.status === 429 ? 'limite de uso atingido' : 'chave recusada ou sem créditos';
+      else if (seguidas >= 2) iaParou = 'a IA está lotada ou fora do ar';
+      if (iaParou) break;
+    }
+  }
+  const iaComProblema = iaParou && !/^(limite de artigos|acabou o tempo)/.test(iaParou);
+  const leituraIa = usarIa ? { lidos: lidosIa, faltam: fila.size - lidosIa, parou: iaParou || null } : null;
+
   const tiposFonte = Object.fromEntries(registro.fontes.map((f) => [f.id, f.tipo]));
   const resultado = fundir(base, fatos, { oficiais, tiposFonte, agora });
 
@@ -194,7 +230,7 @@ export async function varrer({ agora = new Date().toISOString(), log = console.l
       && !(memoria.link_tentado?.[s.id] && memoria.link_tentado[s.id] > new Date(Date.now() - 7 * 864e5).toISOString()))
       .sort((a, b) => a.data.localeCompare(b.data)).slice(0, maxBuscas);
     for (const s of semLink) {
-      if (iaParou || Date.now() >= ateIa) break;
+      if (iaComProblema || Date.now() >= ateIa) break;
       (memoria.link_tentado ||= {})[s.id] = agora;
       try {
         const achou = await buscarLinkOficial(s, oficiais);
@@ -209,12 +245,14 @@ export async function varrer({ agora = new Date().toISOString(), log = console.l
 
   // Artigo que falha em 3 varreduras em que a IA leu outros sai da fila, para não ocupar o lugar deles.
   // Se a IA não leu nenhum, o problema é dela (fora do ar, cota), não do artigo: não conta.
-  if (lidosIa && !iaParou) for (const link of falharam) {
+  if (lidosIa && !iaComProblema) for (const link of falharam) {
     const n = ((memoria.falhas_ia ||= {})[link] || 0) + 1;
     if (n >= 3) { delete memoria.falhas_ia[link]; memoria.vistos[link] = agora.slice(0, 10); } else memoria.falhas_ia[link] = n;
   }
   // Só contagens: o registro é público e o endereço do artigo pode mostrar qual ídolo alguém segue.
   if (falharam.size) avisos.push(`IA: ${falharam.size} de ${artigosIa} artigo(s) sem leitura; voltam na próxima varredura`);
+  if (cortados) avisos.push(`${cortados} artigo(s) com mais de 20 mil caracteres: a IA leu só o começo`);
+  if (semProva) avisos.push(`IA: ${semProva} informação(ões) descartada(s) porque o trecho citado não está na notícia`);
   if (iaParou) avisos.push(`IA parou antes do fim: ${iaParou}`);
 
   // Grava tudo
@@ -234,7 +272,7 @@ export async function varrer({ agora = new Date().toISOString(), log = console.l
   await gravar('aprendizado.json', { ...memoria, vistos: Object.fromEntries(vistos) });
 
   const resumo = {
-    em: agora, ia: usarIa, artigos_lidos_com_ia: artigosIa, busca_idolos: buscaIdolos,
+    em: agora, ia: usarIa, artigos_lidos_com_ia: lidosIa, leitura_ia: leituraIa, busca_idolos: buscaIdolos,
     fatos: fatos.length, por_fonte: porFonte,
     novos: resultado.novos, atualizados: resultado.atualizados, cancelados: resultado.cancelados,
     alertas: resultado.alertas, links_oficiais: [...new Set([...resultado.links, ...buscados])],

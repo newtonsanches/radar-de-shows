@@ -104,9 +104,9 @@ test('coletor com Gemini: escolhe pela chave e aproveita a mesma validação (li
   process.env.GEMINI_API_KEY = 'falsa';
   try {
     assert.equal(provedorColetor(), 'gemini');
-    const fato = { tipo: 'show', artista: 'Alanis Morissette', cidade: 'São Paulo', uf: 'SP', local: 'Nubank Parque', data: '2027-11-19', data_fim: '', generos: ['Rock', 'Inexistente'], ticketeira: 'Eventim', url_oficial: 'https://golpe.example/alanis', situacao: 'pre-venda', vendas: [], trecho: 't' };
+    const fato = { tipo: 'show', artista: 'Alanis Morissette', cidade: 'São Paulo', uf: 'SP', local: 'Nubank Parque', data: '2027-11-19', data_fim: '', generos: ['Rock', 'Inexistente'], ticketeira: 'Eventim', url_oficial: 'https://golpe.example/alanis', situacao: 'pre-venda', vendas: [], trecho: 'Alanis Morissette canta no Nubank Parque' };
     usarFetchDeTeste(fetchFalso({ candidates: [{ content: { parts: [{ text: JSON.stringify({ fatos: [fato] }) }] } }] }));
-    const r = await extrairFatos({ titulo: 'Alanis', texto: 'texto', categorias: [], links: [{ href: 'http://eventim.com.br/AlanisMorissette', texto: 'ingressos' }], link: 'https://noticia/x' }, 'imp');
+    const r = await extrairFatos({ titulo: 'Alanis', texto: 'Alanis Morissette canta no Nubank Parque em 19 de novembro.', categorias: [], links: [{ href: 'http://eventim.com.br/AlanisMorissette', texto: 'ingressos' }], link: 'https://noticia/x' }, 'imp');
     assert.equal(r.fatos.length, 1);
     assert.equal(r.fatos[0].url_oficial, null, 'link que não está no artigo é descartado');
     assert.deepEqual(r.fatos[0].generos, ['Rock']);

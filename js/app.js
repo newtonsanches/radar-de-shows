@@ -709,7 +709,7 @@ function painelVarredura() {
   const situ = { ativa: '🟢', em_teste: '🟡', pausada: '⏸' };
   return `
     ${u ? `<p>Última varredura: <b>${esc(new Date(u.em).toLocaleString('pt-BR', TZ))}</b> ${u.ia ? `(com IA: ${esc(typeof u.ia === 'string' ? (PROVEDORES[u.ia]?.nome || u.ia) : 'Claude')})` : '(modo básico, sem IA)'}<br>
-      <span class="suave">${dados.shows.length} shows na base · ${u.novos.length} novos · ${u.atualizados.length} atualizados · ${u.cancelados.length} cancelado(s) · ${u.links_oficiais.length} links oficiais achados</span></p>` : '<p class="suave">A varredura ainda não rodou.</p>'}
+      <span class="suave">${dados.shows.length} shows na base · ${u.novos.length} novos · ${u.atualizados.length} atualizados · ${u.cancelados.length} cancelado(s) · ${u.links_oficiais.length} links oficiais achados</span>${u.leitura_ia ? `<br><span class="suave">Notícias lidas pela IA: ${u.leitura_ia.lidos} · na fila: ${u.leitura_ia.faltam}${u.leitura_ia.parou ? ` · parou porque: ${esc(u.leitura_ia.parou)}` : ''}</span>` : ''}</p>` : '<p class="suave">A varredura ainda não rodou.</p>'}
     ${u?.aprendizado?.length ? `<p><b>Aprendeu:</b><br>${u.aprendizado.map((a) => esc(a)).join('<br>')}</p>` : ''}
     ${F ? `<h3 style="margin-top:10px">Fontes (${F.fontes.length})</h3>
       ${F.fontes.map((f) => `<div class="pequeno">${situ[f.situacao] || ''} <a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a> · ${esc(f.tipo)} · confiança ${f.confianca == null ? '—' : Math.round(f.confianca * 100) + '%'}${f.origem && !f.origem.startsWith('cadastro') ? ` · <i>${esc(f.origem)}</i>` : ''}</div>`).join('')}

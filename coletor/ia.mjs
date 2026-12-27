@@ -6,7 +6,8 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { dominio, dominioNaLista } from './util.mjs';
 import { ESTILOS, UFS } from '../js/recomendar.js';
-import { perguntarJSON, PROVEDORES } from '../js/ia.js';
+import { perguntarComReserva, PROVEDORES } from '../js/ia.js';
+import { trechoNoTexto } from '../js/comum/prova.js';
 
 const BETAS = ['server-side-fallback-2026-07-01'];
 const CHAVES = { claude: ['ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN'], gemini: ['GEMINI_API_KEY'], openai: ['OPENAI_API_KEY'] };
@@ -59,13 +60,14 @@ const FATO = {
     url_oficial: { ...texto, description: 'Só um link da lista de links do artigo que leve ao site oficial de venda. Vazio se não houver.' },
     situacao: { type: 'string', enum: ['a-venda', 'pre-venda', 'em-breve', 'esgotado', 'cancelado', ''] },
     vendas: { type: 'array', items: VENDA },
-    trecho: { ...texto, description: 'Frase curta do artigo que sustenta o fato.' }
+    trecho: { ...texto, description: 'Frase curta COPIADA do artigo, palavra por palavra, que sustenta o fato.' }
   }
 };
 
 const SISTEMA = `Você extrai fatos sobre shows no Brasil a partir de notícias, para um app pessoal de alertas de pré-venda.
 Regras:
 - Registre só o que o texto afirma. Não complete com conhecimento próprio. Campo sem informação fica vazio.
+- "trecho" é uma frase copiada do texto, palavra por palavra. Fato sem trecho verdadeiro é descartado.
 - Um fato por combinação de artista + cidade + data.
 - Se a data de venda não trouxer ano, use o ano que vem logo depois da data de publicação do artigo.
 - Horários no fuso de Brasília (-03:00).
@@ -100,7 +102,7 @@ function lerRespostaFerramenta(resp, nome) {
   return bloco ? { entrada: bloco.input } : { semFerramenta: true };
 }
 
-export async function extrairFatos(item, fonteId, { maxChars = 20000 } = {}) {
+export async function extrairFatos(item, fonteId, { maxChars = 20000, ate, esgotados, esperas } = {}) {
   let corpo = item.texto;
   let cortado = false;
   if (corpo.length > maxChars) { corpo = corpo.slice(0, maxChars); cortado = true; }
@@ -110,8 +112,9 @@ export async function extrairFatos(item, fonteId, { maxChars = 20000 } = {}) {
   let entrada; let uso;
   if (prov !== 'claude') {
     try {
-      const r = await perguntarJSON({ provedor: prov, chave: chaveDe(prov), modelo: modeloDe(prov), tempoMs: TEMPO_RESPOSTA_MS, ...(fetchDeTeste ? { f: fetchDeTeste } : {}) },
-        { sistema: SISTEMA, usuario: pedidoTexto, schema: SCHEMA_FATOS, maxTokens: 16000 });
+      // Modelo lotado ou sem cota hoje: passa para o próximo da lista (só no plano grátis).
+      const r = await perguntarComReserva({ provedor: prov, chave: chaveDe(prov), modelo: modeloDe(prov), tempoMs: TEMPO_RESPOSTA_MS, ...(fetchDeTeste ? { f: fetchDeTeste } : {}) },
+        { sistema: SISTEMA, usuario: pedidoTexto, schema: SCHEMA_FATOS, maxTokens: 16000 }, { ate, esgotados, esperas });
       entrada = r.json; uso = r.uso;
     } catch (e) {
       // Recusa é resposta (não adianta repetir). O resto é falha: o artigo não foi lido e volta na próxima varredura.
@@ -143,10 +146,13 @@ export async function extrairFatos(item, fonteId, { maxChars = 20000 } = {}) {
 function posProcessar(entrada, item, fonteId, cortado, uso) {
   // Garante que url_oficial é mesmo um link do artigo (a IA não pode inventar link)
   const doArtigo = new Set(item.links.map((l) => l.href));
-  const fatos = (Array.isArray(entrada?.fatos) ? entrada.fatos : []).map(validarFato).filter(Boolean).map((f) => ({
+  // e que o trecho citado está na notícia (a IA não pode inventar show). Sem trecho verdadeiro, o fato é descartado.
+  const lidos = (Array.isArray(entrada?.fatos) ? entrada.fatos : []).map(validarFato).filter(Boolean);
+  const provados = lidos.filter((f) => trechoNoTexto(f.trecho, `${item.titulo}\n${item.texto}`));
+  const fatos = provados.map((f) => ({
     ...f, url_oficial: f.url_oficial && doArtigo.has(f.url_oficial) ? f.url_oficial : null, fonte: fonteId, fonte_url: item.link
   }));
-  return { fatos, cortado, uso };
+  return { fatos, cortado, uso, semProva: lidos.length - provados.length };
 }
 
 export async function buscarLinkOficial(show, dominiosOficiais) {

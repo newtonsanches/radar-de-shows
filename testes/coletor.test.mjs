@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { lerDataPt, dominioNaLista, ufDaCidade } from '../coletor/util.mjs';
 import { lerRss, artigoRelevante, fatosHeuristicos, lerTabelaAgregador, descobrirDominios, feedDaPagina } from '../coletor/leitores.mjs';
 import { fundir, mesmoArtista, linkOficial } from '../coletor/fundir.mjs';
-import { aprenderDominios, atualizarSaudeFonte, confiancaFonte } from '../coletor/varrer.mjs';
+import { aprenderDominios, atualizarSaudeFonte, confiancaFonte, prioridadeLeitura, marcaLink, soMarcas } from '../coletor/varrer.mjs';
 import { extrairFatos, usarClienteDeTeste } from '../coletor/ia.mjs';
 
 const OFICIAIS = ['eventim.com.br', 'ticketmaster.com.br', 'clubedoingresso.com'];
@@ -171,12 +171,14 @@ test('IA: link inventado (fora do artigo) é descartado; recusa não quebra', as
     stop_reason: 'tool_use', usage: {},
     content: [{ type: 'tool_use', name: 'registrar_fatos', input: { fatos: [
       { tipo: 'show', artista: 'Alanis Morissette', cidade: 'São Paulo', uf: 'SP', local: 'Nubank Parque', data: '2027-11-19', data_fim: '', generos: ['Pop', 'Inexistente'], ticketeira: 'Eventim',
-        url_oficial: 'http://eventim.com.br/AlanisMorissette', situacao: 'pre-venda', trecho: 'x',
+        url_oficial: 'http://eventim.com.br/AlanisMorissette', situacao: 'pre-venda', trecho: alanis.texto.slice(0, 60),
         vendas: [{ tipo: 'pre-venda', parceiro: 'Itaú', publico: 'Clientes', inicio: '2026-12-18T10:00:00-03:00', fim: '', desconto_pct: 15, desconto_regra: '15%' }] },
-      { tipo: 'show', artista: 'Outro', cidade: 'Recife', uf: 'PE', local: '', data: '2027-01-01', data_fim: '', generos: [], ticketeira: '', url_oficial: 'https://www.eventim.com.br/inventado', situacao: '', trecho: '', vendas: [] }
+      { tipo: 'show', artista: 'Outro', cidade: 'Recife', uf: 'PE', local: '', data: '2027-01-01', data_fim: '', generos: [], ticketeira: '', url_oficial: 'https://www.eventim.com.br/inventado', situacao: '', trecho: alanis.texto.slice(0, 60), vendas: [] },
+      { tipo: 'show', artista: 'Inventado', cidade: 'Natal', uf: 'RN', local: '', data: '2027-02-02', data_fim: '', generos: [], ticketeira: '', url_oficial: '', situacao: '', trecho: 'frase que não existe nessa notícia', vendas: [] }
     ] } }]
   }) } } });
-  const { fatos } = await extrairFatos(alanis, 'imp');
+  const { fatos, semProva } = await extrairFatos(alanis, 'imp');
+  assert.equal(fatos.length, 2, 'fato com trecho que não está na notícia é descartado'); assert.equal(semProva, 1);
   assert.equal(fatos[0].url_oficial, 'http://eventim.com.br/AlanisMorissette');
   assert.deepEqual(fatos[0].generos, ['Pop'], 'estilo fora da lista é descartado');
   assert.equal(fatos[0].vendas[0].desconto_pct, 15);
@@ -187,4 +189,19 @@ test('IA: link inventado (fora do artigo) é descartado; recusa não quebra', as
   const r = await extrairFatos(alanis, 'imp');
   assert.deepEqual(r.fatos, []);
   assert.equal(r.aviso, 'recusado');
+});
+
+test('fila da IA: ídolo antes de venda, venda antes de notícia recente', () => {
+  const agora = '2026-12-27T12:00:00Z';
+  const p = (titulo, publicado, doIdolo) => prioridadeLeitura({ titulo, publicado }, { doIdolo, agora });
+  const ordem = [p('Fulano fala do disco', '2026-01-01', true), p('Banda abre pré-venda', '2026-01-01'), p('Banda lança clipe', '2026-12-26'), p('Banda lança clipe', '2026-01-01')];
+  assert.deepEqual(ordem, [...ordem].sort((a, b) => b - a));
+  assert.equal(new Set(ordem).size, 4);
+});
+
+test('artigos lidos ficam sem o endereço no arquivo público, e os antigos são convertidos', () => {
+  const link = 'https://site.com/idolo-anuncia-show';
+  const m = soMarcas({ [link]: '2026-12-26', [marcaLink('https://site.com/b')]: '2026-12-25' });
+  assert.deepEqual(m, { [marcaLink(link)]: '2026-12-26', [marcaLink('https://site.com/b')]: '2026-12-25' });
+  assert.ok(!JSON.stringify(m).includes('http'));
 });
