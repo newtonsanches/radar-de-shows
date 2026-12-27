@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-26",
+ "atualizado_em": "2026-12-27",
  "aviso": "Dados reunidos de fontes públicas em 17/12/2026. Sempre confira no site oficial da venda antes de comprar.",
  "fontes": {
   "igormiranda": {
@@ -164,8 +164,8 @@
    "data": "2026-11-28",
    "situacao": "a-venda",
    "ticketeira": "Eventim",
-   "url_compra": "https://www.eventim.com.br/",
-   "url_compra_tipo": "pagina_inicial",
+   "url_compra": "https://www.eventim.com.br/seal?utm_source=chatgpt.com",
+   "url_compra_tipo": "evento",
    "url_compra_origem": "link citado em tododiaumrock",
    "vendas": [],
    "fontes": [
@@ -176,11 +176,26 @@
      "fonte": "tododiaumrock",
      "url": "https://tododiaumrock.com.br/seal-chega-a-sao-paulo-neste-sabado-com-turne-que-celebra-mais-de-tres-decadas-de-carreira/shows/",
      "em": "2026-12-26T15:40:42.603Z"
+    },
+    {
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/seal-retorna-ao-brasil-apos-sete-anos-e-se-apresenta-no-rio-de-janeiro-nesta-quinta-feira-26/shows/",
+     "em": "2026-12-27T00:41:31.764Z"
     }
    ],
    "descoberto_em": "2026-12-26T15:40:42.603Z",
    "automatico": true,
-   "confianca": "imprensa"
+   "confianca": "oficial",
+   "historico": [
+    {
+     "em": "2026-12-27T00:41:31.764Z",
+     "campo": "url_compra",
+     "de": "https://www.eventim.com.br/",
+     "para": "https://www.eventim.com.br/seal?utm_source=chatgpt.com",
+     "fonte": "tododiaumrock",
+     "url": "https://tododiaumrock.com.br/seal-retorna-ao-brasil-apos-sete-anos-e-se-apresenta-no-rio-de-janeiro-nesta-quinta-feira-26/shows/"
+    }
+   ]
   },
   {
    "id": "the-lighters-sao-paulo-2026-12-01",
