@@ -144,6 +144,14 @@
    "origem": "cadastro inicial",
    "bloqueia_robo": false,
    "site_de_evento": true
+  },
+  {
+   "dominio": "101tickets.com.br",
+   "nome": "101tickets.com.br",
+   "pagina_inicial": "https://101tickets.com.br/",
+   "situacao": "oficial",
+   "origem": "aprendida em 2026-12-28 (4 menções em igormiranda, moodgate)",
+   "bloqueia_robo": false
   }
  ],
  "fontes": [
@@ -156,13 +164,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 21,
-    "itens_lidos": 210,
-    "relevantes": 45,
+    "execucoes": 22,
+    "itens_lidos": 220,
+    "relevantes": 47,
     "fatos": 16,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-28T01:00:30.644Z",
+    "ultima_execucao": "2026-12-28T19:59:05.523Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -177,13 +185,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 21,
-    "itens_lidos": 210,
-    "relevantes": 21,
-    "fatos": 3,
+    "execucoes": 22,
+    "itens_lidos": 220,
+    "relevantes": 22,
+    "fatos": 4,
     "confirmados": 2,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-28T01:00:30.644Z",
+    "ultima_execucao": "2026-12-28T19:59:05.523Z",
     "ultimo_erro": null,
     "conflitos": 1
    },
@@ -199,13 +207,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 21,
-    "itens_lidos": 210,
-    "relevantes": 78,
+    "execucoes": 22,
+    "itens_lidos": 220,
+    "relevantes": 81,
     "fatos": 17,
     "confirmados": 7,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-28T01:00:30.644Z",
+    "ultima_execucao": "2026-12-28T19:59:05.523Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -220,13 +228,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 21,
-    "itens_lidos": 190,
-    "relevantes": 74,
+    "execucoes": 22,
+    "itens_lidos": 200,
+    "relevantes": 76,
     "fatos": 13,
     "confirmados": 4,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-28T01:00:30.644Z",
+    "ultima_execucao": "2026-12-28T19:59:05.523Z",
     "ultimo_erro": null,
     "conflitos": 1
    },
@@ -242,13 +250,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 21,
-    "itens_lidos": 228,
-    "relevantes": 58,
+    "execucoes": 22,
+    "itens_lidos": 240,
+    "relevantes": 61,
     "fatos": 2,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-28T01:00:30.644Z",
+    "ultima_execucao": "2026-12-28T19:59:05.523Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -264,13 +272,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 21,
-    "itens_lidos": 190,
-    "relevantes": 69,
+    "execucoes": 22,
+    "itens_lidos": 200,
+    "relevantes": 71,
     "fatos": 4,
     "confirmados": 2,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-28T01:00:30.644Z",
+    "ultima_execucao": "2026-12-28T19:59:05.523Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -301,13 +309,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 21,
-    "itens_lidos": 1785,
-    "relevantes": 1785,
-    "fatos": 1785,
+    "execucoes": 22,
+    "itens_lidos": 1870,
+    "relevantes": 1870,
+    "fatos": 1870,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-28T01:00:30.644Z",
+    "ultima_execucao": "2026-12-28T19:59:05.523Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -345,13 +353,13 @@
    "situacao": "ativa",
    "origem": "aprendida em 2026-12-23 (citada 3x)",
    "estatisticas": {
-    "execucoes": 7,
-    "itens_lidos": 350,
-    "relevantes": 23,
+    "execucoes": 8,
+    "itens_lidos": 400,
+    "relevantes": 27,
     "fatos": 5,
     "confirmados": 5,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-28T01:00:30.644Z",
+    "ultima_execucao": "2026-12-28T19:59:05.523Z",
     "ultimo_erro": null,
     "conflitos": 4
    },
@@ -375,7 +383,7 @@
   {
    "dominio": "tmd.qa",
    "tipo": "ticketeira",
-   "mencoes": 98,
+   "mencoes": 111,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -390,7 +398,7 @@
   {
    "dominio": "planetabrasil.site",
    "tipo": "imprensa",
-   "mencoes": 17,
+   "mencoes": 19,
    "citado_por": [
     "tenhomaisdiscos",
     "tododiaumrock"
@@ -443,15 +451,17 @@
   {
    "dominio": "101tickets.com.br",
    "tipo": "ticketeira",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
-    "igormiranda"
+    "igormiranda",
+    "moodgate"
    ],
    "exemplos": [
-    "https://101tickets.com.br/"
+    "https://101tickets.com.br/",
+    "https://101tickets.com.br/events/details/Chuck-Ragan-Hangar-110"
    ],
    "primeira_vez": "2026-12-21T00:22:59.638Z",
-   "situacao": "observando"
+   "situacao": "promovida"
   },
   {
    "dominio": "tenhomaisdiscosqueamigos.com",
@@ -680,7 +690,7 @@
   {
    "dominio": "loudersound.com",
    "tipo": "imprensa",
-   "mencoes": 24,
+   "mencoes": 27,
    "citado_por": [
     "tenhomaisdiscos",
     "igormiranda"
@@ -735,7 +745,7 @@
   {
    "dominio": "bit.ly",
    "tipo": "ticketeira",
-   "mencoes": 7,
+   "mencoes": 8,
    "citado_por": [
     "tododiaumrock"
    ],
@@ -748,7 +758,7 @@
   {
    "dominio": "idwtickets.byinti.com",
    "tipo": "ticketeira",
-   "mencoes": 7,
+   "mencoes": 8,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -761,7 +771,7 @@
   {
    "dominio": "napraiafestival.r2.com.vc",
    "tipo": "imprensa",
-   "mencoes": 14,
+   "mencoes": 16,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -774,7 +784,7 @@
   {
    "dominio": "classicosdobrasilfestival.com.br",
    "tipo": "imprensa",
-   "mencoes": 35,
+   "mencoes": 40,
    "citado_por": [
     "tododiaumrock"
    ],
@@ -787,7 +797,7 @@
   {
    "dominio": "t.co",
    "tipo": "imprensa",
-   "mencoes": 14,
+   "mencoes": 16,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -814,7 +824,7 @@
   {
    "dominio": "feverup.com",
    "tipo": "imprensa",
-   "mencoes": 14,
+   "mencoes": 16,
    "citado_por": [
     "tenhomaisdiscos",
     "tododiaumrock"
@@ -829,7 +839,7 @@
   {
    "dominio": "riotur.rio",
    "tipo": "imprensa",
-   "mencoes": 7,
+   "mencoes": 8,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -842,7 +852,7 @@
   {
    "dominio": "prefeitura.rio",
    "tipo": "imprensa",
-   "mencoes": 7,
+   "mencoes": 8,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -855,7 +865,7 @@
   {
    "dominio": "cetrio.prefeitura.rio",
    "tipo": "imprensa",
-   "mencoes": 7,
+   "mencoes": 8,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -868,7 +878,7 @@
   {
    "dominio": "chavesnamao.com.br",
    "tipo": "imprensa",
-   "mencoes": 7,
+   "mencoes": 8,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -881,7 +891,7 @@
   {
    "dominio": "sales.ticketsforfun.com.br",
    "tipo": "ticketeira",
-   "mencoes": 7,
+   "mencoes": 8,
    "citado_por": [
     "tododiaumrock"
    ],
@@ -894,7 +904,7 @@
   {
    "dominio": "teatrofaap.showare.com.br",
    "tipo": "imprensa",
-   "mencoes": 14,
+   "mencoes": 16,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -907,7 +917,7 @@
   {
    "dominio": "ticketmaster.com",
    "tipo": "ticketeira",
-   "mencoes": 8,
+   "mencoes": 9,
    "citado_por": [
     "loudersoundcom"
    ],
@@ -999,7 +1009,7 @@
   {
    "dominio": "jaypostones.substack.com",
    "tipo": "imprensa",
-   "mencoes": 4,
+   "mencoes": 5,
    "citado_por": [
     "loudersoundcom"
    ],
@@ -1012,7 +1022,7 @@
   {
    "dominio": "tesseractband.co.uk",
    "tipo": "imprensa",
-   "mencoes": 4,
+   "mencoes": 5,
    "citado_por": [
     "loudersoundcom"
    ],
@@ -1020,6 +1030,58 @@
     "https://tesseractband.co.uk/tour"
    ],
    "primeira_vez": "2026-12-26T15:40:42.603Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "livesessions.liveimages.com.br",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://livesessions.liveimages.com.br/ratos-de-porao-anuncia-serie-de-cinco-shows-de-albuns-historicos-em-nova-casa-de-espetaculos/"
+   ],
+   "primeira_vez": "2026-12-28T19:59:05.523Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "f5.folha.uol.com.br",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://f5.folha.uol.com.br/musica/2026/12/roupa-nova-descarta-que-fara-turne-de-despedida-apos-anunciar-fim-da-banda.shtml"
+   ],
+   "primeira_vez": "2026-12-28T19:59:05.523Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "revistaentrerios.sapo.pt",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://revistaentrerios.sapo.pt/roupa-nova-faz-shows-em-lisboa-e-no-porto-com-hits-que-marcaram-geracoes-e-um-grande-reencontro/"
+   ],
+   "primeira_vez": "2026-12-28T19:59:05.523Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "fundicaoprogresso.com.br",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "moodgate"
+   ],
+   "exemplos": [
+    "https://fundicaoprogresso.com.br/"
+   ],
+   "primeira_vez": "2026-12-28T19:59:05.523Z",
    "situacao": "observando"
   }
  ]

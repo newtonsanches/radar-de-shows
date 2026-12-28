@@ -1,6 +1,54 @@
 {
  "execucoes": [
   {
+   "em": "2026-12-28T19:59:05.523Z",
+   "ia": "gemini",
+   "artigos_lidos_com_ia": 6,
+   "busca_idolos": {
+    "idolos": 22,
+    "buscas": 88,
+    "artigos": 79,
+    "noticias_novas": 79,
+    "erros": 0
+   },
+   "fatos": 87,
+   "por_fonte": {
+    "igormiranda": 0,
+    "tenhomaisdiscos": 1,
+    "moodgate": 0,
+    "tododiaumrock": 0,
+    "lazcult": 0,
+    "sonoridade": 0,
+    "prevenda2027": 85,
+    "loudersoundcom": 0
+   },
+   "novos": [],
+   "atualizados": [
+    "rush-cwb-2027-01-22",
+    "rush-sp-2027-01-24",
+    "rush-sp-2027-01-26",
+    "rush-rj-2027-01-30",
+    "rush-bh-2027-02-01",
+    "rush-bsb-2027-02-04"
+   ],
+   "cancelados": [],
+   "alertas": [],
+   "links_oficiais": [
+    "rush-cwb-2027-01-22",
+    "rush-sp-2027-01-24",
+    "rush-sp-2027-01-26",
+    "rush-rj-2027-01-30",
+    "rush-bh-2027-02-01",
+    "rush-bsb-2027-02-04"
+   ],
+   "conflitos": [],
+   "pendentes_novos": 0,
+   "aprendizado": [
+    "Nova ticketeira aprendida: 101tickets.com.br"
+   ],
+   "avisos": []
+  },
+  {
    "em": "2026-12-28T01:00:30.644Z",
    "ia": "gemini",
    "artigos_lidos_com_ia": 1,
@@ -27,10 +75,8 @@
    "cancelados": [],
    "alertas": [],
    "links_oficiais": [],
-   "conflitos": [],
    "pendentes_novos": 0,
-   "aprendizado": [],
-   "avisos": []
+   "aprendizado": []
   },
   {
    "em": "2026-12-27T16:06:34.673Z",
@@ -721,9 +767,9 @@
   }
  ],
  "ultima": {
-  "em": "2026-12-28T01:00:30.644Z",
+  "em": "2026-12-28T19:59:05.523Z",
   "ia": "gemini",
-  "artigos_lidos_com_ia": 1,
+  "artigos_lidos_com_ia": 6,
   "busca_idolos": {
    "idolos": 22,
    "buscas": 88,
@@ -731,10 +777,10 @@
    "noticias_novas": 79,
    "erros": 0
   },
-  "fatos": 86,
+  "fatos": 87,
   "por_fonte": {
    "igormiranda": 0,
-   "tenhomaisdiscos": 0,
+   "tenhomaisdiscos": 1,
    "moodgate": 0,
    "tododiaumrock": 0,
    "lazcult": 0,
@@ -743,13 +789,29 @@
    "loudersoundcom": 0
   },
   "novos": [],
-  "atualizados": [],
+  "atualizados": [
+   "rush-cwb-2027-01-22",
+   "rush-sp-2027-01-24",
+   "rush-sp-2027-01-26",
+   "rush-rj-2027-01-30",
+   "rush-bh-2027-02-01",
+   "rush-bsb-2027-02-04"
+  ],
   "cancelados": [],
   "alertas": [],
-  "links_oficiais": [],
+  "links_oficiais": [
+   "rush-cwb-2027-01-22",
+   "rush-sp-2027-01-24",
+   "rush-sp-2027-01-26",
+   "rush-rj-2027-01-30",
+   "rush-bh-2027-02-01",
+   "rush-bsb-2027-02-04"
+  ],
   "conflitos": [],
   "pendentes_novos": 0,
-  "aprendizado": [],
+  "aprendizado": [
+   "Nova ticketeira aprendida: 101tickets.com.br"
+  ],
   "avisos": []
  }
 }
