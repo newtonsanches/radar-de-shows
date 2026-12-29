@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-28",
+ "atualizado_em": "2026-12-29",
  "aviso": "Dados reunidos de fontes públicas em 17/12/2026. Sempre confira no site oficial da venda antes de comprar.",
  "fontes": {
   "igormiranda": {
@@ -480,7 +480,7 @@
    "uf": "SC",
    "local": "Praia Central",
    "data": "2026-12-31",
-   "situacao": "a-venda",
+   "situacao": "cancelado",
    "ticketeira": "Fever",
    "url_compra": null,
    "url_compra_tipo": null,
@@ -494,7 +494,8 @@
    ],
    "fontes": [
     "tenhomaisdiscos",
-    "tododiaumrock"
+    "tododiaumrock",
+    "moodgate"
    ],
    "referencias": [
     {
@@ -506,6 +507,11 @@
      "fonte": "tododiaumrock",
      "url": "https://tododiaumrock.com.br/shows-de-shakira-no-brasil-correm-risco-de-cancelamento-apos-crise-nos-bastidores/shows/",
      "em": "2026-12-25T01:17:22.269Z"
+    },
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/28/shakira-brasil-cancelamentos-fortaleza/?utm_source=rss&utm_medium=rss&utm_campaign=shakira-brasil-cancelamentos-fortaleza",
+     "em": "2026-12-29T03:41:25.038Z"
     }
    ],
    "descoberto_em": "2026-12-25T01:17:22.269Z",
@@ -518,9 +524,26 @@
      "para": "Praia Central",
      "fonte": "tododiaumrock",
      "url": "https://tododiaumrock.com.br/shows-de-shakira-no-brasil-correm-risco-de-cancelamento-apos-crise-nos-bastidores/shows/"
+    },
+    {
+     "em": "2026-12-29T03:41:25.038Z",
+     "campo": "situacao",
+     "de": "a-venda",
+     "para": "cancelado",
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/28/shakira-brasil-cancelamentos-fortaleza/?utm_source=rss&utm_medium=rss&utm_campaign=shakira-brasil-cancelamentos-fortaleza"
     }
    ],
-   "confianca": "confirmado"
+   "confianca": "confirmado",
+   "alertas": [
+    {
+     "tipo": "cancelado",
+     "texto": "O QUE FOI CANCELADO O primeiro a cair foi o show de Réveillon na Praia Central de Balneário Camboriú (SC), marcado para 31 de dezembro.",
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/28/shakira-brasil-cancelamentos-fortaleza/?utm_source=rss&utm_medium=rss&utm_campaign=shakira-brasil-cancelamentos-fortaleza",
+     "em": "2026-12-29T03:41:25.038Z"
+    }
+   ]
   },
   {
    "id": "shakira-cariacica-2027-01-03",
@@ -533,7 +556,7 @@
    "uf": "ES",
    "local": "Estádio Estadual Kleber Andrade",
    "data": "2027-01-03",
-   "situacao": "a-venda",
+   "situacao": "cancelado",
    "ticketeira": "Fever",
    "url_compra": null,
    "url_compra_tipo": null,
@@ -547,7 +570,8 @@
    ],
    "fontes": [
     "tenhomaisdiscos",
-    "tododiaumrock"
+    "tododiaumrock",
+    "moodgate"
    ],
    "referencias": [
     {
@@ -559,11 +583,35 @@
      "fonte": "tododiaumrock",
      "url": "https://tododiaumrock.com.br/shows-de-shakira-no-brasil-correm-risco-de-cancelamento-apos-crise-nos-bastidores/shows/",
      "em": "2026-12-25T01:17:22.269Z"
+    },
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/28/shakira-brasil-cancelamentos-fortaleza/?utm_source=rss&utm_medium=rss&utm_campaign=shakira-brasil-cancelamentos-fortaleza",
+     "em": "2026-12-29T03:41:25.038Z"
     }
    ],
    "descoberto_em": "2026-12-25T01:17:22.269Z",
    "automatico": true,
-   "confianca": "confirmado"
+   "confianca": "confirmado",
+   "historico": [
+    {
+     "em": "2026-12-29T03:41:25.038Z",
+     "campo": "situacao",
+     "de": "a-venda",
+     "para": "cancelado",
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/28/shakira-brasil-cancelamentos-fortaleza/?utm_source=rss&utm_medium=rss&utm_campaign=shakira-brasil-cancelamentos-fortaleza"
+    }
+   ],
+   "alertas": [
+    {
+     "tipo": "cancelado",
+     "texto": "Dias depois, em 23 de dezembro, foi a vez do show de 3 de janeiro em Cariacica (ES).",
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/28/shakira-brasil-cancelamentos-fortaleza/?utm_source=rss&utm_medium=rss&utm_campaign=shakira-brasil-cancelamentos-fortaleza",
+     "em": "2026-12-29T03:41:25.038Z"
+    }
+   ]
   },
   {
    "id": "roger-waters-brasilia-2027-01-05",
@@ -620,7 +668,8 @@
    ],
    "fontes": [
     "tenhomaisdiscos",
-    "tododiaumrock"
+    "tododiaumrock",
+    "moodgate"
    ],
    "referencias": [
     {
@@ -632,6 +681,11 @@
      "fonte": "tododiaumrock",
      "url": "https://tododiaumrock.com.br/shows-de-shakira-no-brasil-correm-risco-de-cancelamento-apos-crise-nos-bastidores/shows/",
      "em": "2026-12-25T01:17:22.269Z"
+    },
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/28/shakira-brasil-cancelamentos-fortaleza/?utm_source=rss&utm_medium=rss&utm_campaign=shakira-brasil-cancelamentos-fortaleza",
+     "em": "2026-12-29T03:41:25.038Z"
     }
    ],
    "descoberto_em": "2026-12-25T01:17:22.269Z",
@@ -727,7 +781,8 @@
    ],
    "fontes": [
     "tenhomaisdiscos",
-    "tododiaumrock"
+    "tododiaumrock",
+    "moodgate"
    ],
    "referencias": [
     {
@@ -739,6 +794,11 @@
      "fonte": "tododiaumrock",
      "url": "https://tododiaumrock.com.br/shows-de-shakira-no-brasil-correm-risco-de-cancelamento-apos-crise-nos-bastidores/shows/",
      "em": "2026-12-25T01:17:22.269Z"
+    },
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/28/shakira-brasil-cancelamentos-fortaleza/?utm_source=rss&utm_medium=rss&utm_campaign=shakira-brasil-cancelamentos-fortaleza",
+     "em": "2026-12-29T03:41:25.038Z"
     }
    ],
    "descoberto_em": "2026-12-25T01:17:22.269Z",
