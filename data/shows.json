@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-27",
+ "atualizado_em": "2026-12-30",
  "aviso": "Dados reunidos de fontes públicas em 17/12/2026. Sempre confira no site oficial da venda antes de comprar.",
  "fontes": {
   "igormiranda": {
@@ -480,7 +480,7 @@
    "uf": "SC",
    "local": "Praia Central",
    "data": "2026-12-31",
-   "situacao": "a-venda",
+   "situacao": "cancelado",
    "ticketeira": "Fever",
    "url_compra": null,
    "url_compra_tipo": null,
@@ -494,7 +494,8 @@
    ],
    "fontes": [
     "tenhomaisdiscos",
-    "tododiaumrock"
+    "tododiaumrock",
+    "moodgate"
    ],
    "referencias": [
     {
@@ -506,6 +507,11 @@
      "fonte": "tododiaumrock",
      "url": "https://tododiaumrock.com.br/shows-de-shakira-no-brasil-correm-risco-de-cancelamento-apos-crise-nos-bastidores/shows/",
      "em": "2026-12-25T01:17:22.269Z"
+    },
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/28/shakira-brasil-cancelamentos-fortaleza/?utm_source=rss&utm_medium=rss&utm_campaign=shakira-brasil-cancelamentos-fortaleza",
+     "em": "2026-12-29T03:41:25.038Z"
     }
    ],
    "descoberto_em": "2026-12-25T01:17:22.269Z",
@@ -518,9 +524,26 @@
      "para": "Praia Central",
      "fonte": "tododiaumrock",
      "url": "https://tododiaumrock.com.br/shows-de-shakira-no-brasil-correm-risco-de-cancelamento-apos-crise-nos-bastidores/shows/"
+    },
+    {
+     "em": "2026-12-29T03:41:25.038Z",
+     "campo": "situacao",
+     "de": "a-venda",
+     "para": "cancelado",
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/28/shakira-brasil-cancelamentos-fortaleza/?utm_source=rss&utm_medium=rss&utm_campaign=shakira-brasil-cancelamentos-fortaleza"
     }
    ],
-   "confianca": "confirmado"
+   "confianca": "confirmado",
+   "alertas": [
+    {
+     "tipo": "cancelado",
+     "texto": "O QUE FOI CANCELADO O primeiro a cair foi o show de Réveillon na Praia Central de Balneário Camboriú (SC), marcado para 31 de dezembro.",
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/28/shakira-brasil-cancelamentos-fortaleza/?utm_source=rss&utm_medium=rss&utm_campaign=shakira-brasil-cancelamentos-fortaleza",
+     "em": "2026-12-29T03:41:25.038Z"
+    }
+   ]
   },
   {
    "id": "shakira-cariacica-2027-01-03",
@@ -533,7 +556,7 @@
    "uf": "ES",
    "local": "Estádio Estadual Kleber Andrade",
    "data": "2027-01-03",
-   "situacao": "a-venda",
+   "situacao": "cancelado",
    "ticketeira": "Fever",
    "url_compra": null,
    "url_compra_tipo": null,
@@ -547,7 +570,8 @@
    ],
    "fontes": [
     "tenhomaisdiscos",
-    "tododiaumrock"
+    "tododiaumrock",
+    "moodgate"
    ],
    "referencias": [
     {
@@ -559,11 +583,35 @@
      "fonte": "tododiaumrock",
      "url": "https://tododiaumrock.com.br/shows-de-shakira-no-brasil-correm-risco-de-cancelamento-apos-crise-nos-bastidores/shows/",
      "em": "2026-12-25T01:17:22.269Z"
+    },
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/28/shakira-brasil-cancelamentos-fortaleza/?utm_source=rss&utm_medium=rss&utm_campaign=shakira-brasil-cancelamentos-fortaleza",
+     "em": "2026-12-29T03:41:25.038Z"
     }
    ],
    "descoberto_em": "2026-12-25T01:17:22.269Z",
    "automatico": true,
-   "confianca": "confirmado"
+   "confianca": "confirmado",
+   "historico": [
+    {
+     "em": "2026-12-29T03:41:25.038Z",
+     "campo": "situacao",
+     "de": "a-venda",
+     "para": "cancelado",
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/28/shakira-brasil-cancelamentos-fortaleza/?utm_source=rss&utm_medium=rss&utm_campaign=shakira-brasil-cancelamentos-fortaleza"
+    }
+   ],
+   "alertas": [
+    {
+     "tipo": "cancelado",
+     "texto": "Dias depois, em 23 de dezembro, foi a vez do show de 3 de janeiro em Cariacica (ES).",
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/28/shakira-brasil-cancelamentos-fortaleza/?utm_source=rss&utm_medium=rss&utm_campaign=shakira-brasil-cancelamentos-fortaleza",
+     "em": "2026-12-29T03:41:25.038Z"
+    }
+   ]
   },
   {
    "id": "roger-waters-brasilia-2027-01-05",
@@ -620,7 +668,8 @@
    ],
    "fontes": [
     "tenhomaisdiscos",
-    "tododiaumrock"
+    "tododiaumrock",
+    "moodgate"
    ],
    "referencias": [
     {
@@ -632,6 +681,11 @@
      "fonte": "tododiaumrock",
      "url": "https://tododiaumrock.com.br/shows-de-shakira-no-brasil-correm-risco-de-cancelamento-apos-crise-nos-bastidores/shows/",
      "em": "2026-12-25T01:17:22.269Z"
+    },
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/28/shakira-brasil-cancelamentos-fortaleza/?utm_source=rss&utm_medium=rss&utm_campaign=shakira-brasil-cancelamentos-fortaleza",
+     "em": "2026-12-29T03:41:25.038Z"
     }
    ],
    "descoberto_em": "2026-12-25T01:17:22.269Z",
@@ -727,7 +781,8 @@
    ],
    "fontes": [
     "tenhomaisdiscos",
-    "tododiaumrock"
+    "tododiaumrock",
+    "moodgate"
    ],
    "referencias": [
     {
@@ -739,6 +794,11 @@
      "fonte": "tododiaumrock",
      "url": "https://tododiaumrock.com.br/shows-de-shakira-no-brasil-correm-risco-de-cancelamento-apos-crise-nos-bastidores/shows/",
      "em": "2026-12-25T01:17:22.269Z"
+    },
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/28/shakira-brasil-cancelamentos-fortaleza/?utm_source=rss&utm_medium=rss&utm_campaign=shakira-brasil-cancelamentos-fortaleza",
+     "em": "2026-12-29T03:41:25.038Z"
     }
    ],
    "descoberto_em": "2026-12-25T01:17:22.269Z",
@@ -1069,7 +1129,8 @@
    "fontes": [
     "prevenda2027",
     "moodgate",
-    "loudersoundcom"
+    "loudersoundcom",
+    "tenhomaisdiscos"
    ],
    "referencias": [
     {
@@ -1091,9 +1152,27 @@
      "fonte": "loudersoundcom",
      "url": "https://www.loudersound.com/bands-artists/anika-nilles-took-30-shows-to-get-where-she-wanted-rush",
      "em": "2026-12-26T15:40:42.603Z"
+    },
+    {
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/28/anika-nilles-desafios-rush/",
+     "em": "2026-12-28T19:59:05.523Z"
     }
    ],
-   "confianca": "confirmado"
+   "confianca": "oficial",
+   "historico": [
+    {
+     "em": "2026-12-28T19:59:05.523Z",
+     "campo": "url_compra",
+     "de": null,
+     "para": "https://www.eventim.com.br/event/rush-fifty-something-tour-estadio-nilton-santos-21351415/?affiliate=CY5&utm_source=search&utm_medium=cpc&utm_campaign=30e_search_rush-rj_conversao&gad_source=1&gad_campaignid=23581362855&gbraid=0AAAABC66N_veX1j52QxB8PUY9O_wnMWBR&gclid=CjwKCAiA_63ZBhBpEiwASTBhpHL68Z3dMBcEGUutJDaGwLWQzJu8EBaHRwUC7I0F0n98UKuRVvToHBoCVtcQAvD_BwE",
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/28/anika-nilles-desafios-rush/"
+    }
+   ],
+   "url_compra": "https://www.eventim.com.br/event/rush-fifty-something-tour-estadio-nilton-santos-21351415/?affiliate=CY5&utm_source=search&utm_medium=cpc&utm_campaign=30e_search_rush-rj_conversao&gad_source=1&gad_campaignid=23581362855&gbraid=0AAAABC66N_veX1j52QxB8PUY9O_wnMWBR&gclid=CjwKCAiA_63ZBhBpEiwASTBhpHL68Z3dMBcEGUutJDaGwLWQzJu8EBaHRwUC7I0F0n98UKuRVvToHBoCVtcQAvD_BwE",
+   "url_compra_tipo": "evento",
+   "url_compra_origem": "link citado em tenhomaisdiscos"
   },
   {
    "id": "spotify-superfans-experience-sfx-sao-paulo-2027-01-22",
@@ -1224,7 +1303,8 @@
    "fontes": [
     "prevenda2027",
     "moodgate",
-    "loudersoundcom"
+    "loudersoundcom",
+    "tenhomaisdiscos"
    ],
    "referencias": [
     {
@@ -1246,9 +1326,14 @@
      "fonte": "loudersoundcom",
      "url": "https://www.loudersound.com/bands-artists/anika-nilles-took-30-shows-to-get-where-she-wanted-rush",
      "em": "2026-12-26T15:40:42.603Z"
+    },
+    {
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/28/anika-nilles-desafios-rush/",
+     "em": "2026-12-28T19:59:05.523Z"
     }
    ],
-   "confianca": "confirmado",
+   "confianca": "oficial",
    "historico": [
     {
      "em": "2026-12-23T01:21:03.811Z",
@@ -1257,8 +1342,19 @@
      "para": "esgotado",
      "fonte": "moodgate",
      "url": "https://moodgate.com.br/2026/12/22/rush-sao-paulo-fifty-something-tour/?utm_source=rss&utm_medium=rss&utm_campaign=rush-sao-paulo-fifty-something-tour"
+    },
+    {
+     "em": "2026-12-28T19:59:05.523Z",
+     "campo": "url_compra",
+     "de": null,
+     "para": "https://www.eventim.com.br/event/rush-fifty-something-tour-estadio-nilton-santos-21351415/?affiliate=CY5&utm_source=search&utm_medium=cpc&utm_campaign=30e_search_rush-rj_conversao&gad_source=1&gad_campaignid=23581362855&gbraid=0AAAABC66N_veX1j52QxB8PUY9O_wnMWBR&gclid=CjwKCAiA_63ZBhBpEiwASTBhpHL68Z3dMBcEGUutJDaGwLWQzJu8EBaHRwUC7I0F0n98UKuRVvToHBoCVtcQAvD_BwE",
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/28/anika-nilles-desafios-rush/"
     }
-   ]
+   ],
+   "url_compra": "https://www.eventim.com.br/event/rush-fifty-something-tour-estadio-nilton-santos-21351415/?affiliate=CY5&utm_source=search&utm_medium=cpc&utm_campaign=30e_search_rush-rj_conversao&gad_source=1&gad_campaignid=23581362855&gbraid=0AAAABC66N_veX1j52QxB8PUY9O_wnMWBR&gclid=CjwKCAiA_63ZBhBpEiwASTBhpHL68Z3dMBcEGUutJDaGwLWQzJu8EBaHRwUC7I0F0n98UKuRVvToHBoCVtcQAvD_BwE",
+   "url_compra_tipo": "evento",
+   "url_compra_origem": "link citado em tenhomaisdiscos"
   },
   {
    "id": "anitta-rio-de-janeiro-2027-01-24",
@@ -1315,7 +1411,8 @@
    "fontes": [
     "prevenda2027",
     "moodgate",
-    "loudersoundcom"
+    "loudersoundcom",
+    "tenhomaisdiscos"
    ],
    "referencias": [
     {
@@ -1337,9 +1434,27 @@
      "fonte": "loudersoundcom",
      "url": "https://www.loudersound.com/bands-artists/anika-nilles-took-30-shows-to-get-where-she-wanted-rush",
      "em": "2026-12-26T15:40:42.603Z"
+    },
+    {
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/28/anika-nilles-desafios-rush/",
+     "em": "2026-12-28T19:59:05.523Z"
     }
    ],
-   "confianca": "confirmado"
+   "confianca": "oficial",
+   "historico": [
+    {
+     "em": "2026-12-28T19:59:05.523Z",
+     "campo": "url_compra",
+     "de": null,
+     "para": "https://www.eventim.com.br/event/rush-fifty-something-tour-estadio-nilton-santos-21351415/?affiliate=CY5&utm_source=search&utm_medium=cpc&utm_campaign=30e_search_rush-rj_conversao&gad_source=1&gad_campaignid=23581362855&gbraid=0AAAABC66N_veX1j52QxB8PUY9O_wnMWBR&gclid=CjwKCAiA_63ZBhBpEiwASTBhpHL68Z3dMBcEGUutJDaGwLWQzJu8EBaHRwUC7I0F0n98UKuRVvToHBoCVtcQAvD_BwE",
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/28/anika-nilles-desafios-rush/"
+    }
+   ],
+   "url_compra": "https://www.eventim.com.br/event/rush-fifty-something-tour-estadio-nilton-santos-21351415/?affiliate=CY5&utm_source=search&utm_medium=cpc&utm_campaign=30e_search_rush-rj_conversao&gad_source=1&gad_campaignid=23581362855&gbraid=0AAAABC66N_veX1j52QxB8PUY9O_wnMWBR&gclid=CjwKCAiA_63ZBhBpEiwASTBhpHL68Z3dMBcEGUutJDaGwLWQzJu8EBaHRwUC7I0F0n98UKuRVvToHBoCVtcQAvD_BwE",
+   "url_compra_tipo": "evento",
+   "url_compra_origem": "link citado em tenhomaisdiscos"
   },
   {
    "id": "freya-skye-sao-paulo-2027-01-27",
@@ -1393,7 +1508,8 @@
    "fontes": [
     "prevenda2027",
     "moodgate",
-    "loudersoundcom"
+    "loudersoundcom",
+    "tenhomaisdiscos"
    ],
    "referencias": [
     {
@@ -1415,9 +1531,27 @@
      "fonte": "loudersoundcom",
      "url": "https://www.loudersound.com/bands-artists/anika-nilles-took-30-shows-to-get-where-she-wanted-rush",
      "em": "2026-12-26T15:40:42.603Z"
+    },
+    {
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/28/anika-nilles-desafios-rush/",
+     "em": "2026-12-28T19:59:05.523Z"
     }
    ],
-   "confianca": "confirmado"
+   "confianca": "oficial",
+   "historico": [
+    {
+     "em": "2026-12-28T19:59:05.523Z",
+     "campo": "url_compra",
+     "de": null,
+     "para": "https://www.eventim.com.br/event/rush-fifty-something-tour-estadio-nilton-santos-21351415/?affiliate=CY5&utm_source=search&utm_medium=cpc&utm_campaign=30e_search_rush-rj_conversao&gad_source=1&gad_campaignid=23581362855&gbraid=0AAAABC66N_veX1j52QxB8PUY9O_wnMWBR&gclid=CjwKCAiA_63ZBhBpEiwASTBhpHL68Z3dMBcEGUutJDaGwLWQzJu8EBaHRwUC7I0F0n98UKuRVvToHBoCVtcQAvD_BwE",
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/28/anika-nilles-desafios-rush/"
+    }
+   ],
+   "url_compra": "https://www.eventim.com.br/event/rush-fifty-something-tour-estadio-nilton-santos-21351415/?affiliate=CY5&utm_source=search&utm_medium=cpc&utm_campaign=30e_search_rush-rj_conversao&gad_source=1&gad_campaignid=23581362855&gbraid=0AAAABC66N_veX1j52QxB8PUY9O_wnMWBR&gclid=CjwKCAiA_63ZBhBpEiwASTBhpHL68Z3dMBcEGUutJDaGwLWQzJu8EBaHRwUC7I0F0n98UKuRVvToHBoCVtcQAvD_BwE",
+   "url_compra_tipo": "evento",
+   "url_compra_origem": "link citado em tenhomaisdiscos"
   },
   {
    "id": "ney-sp-2027-01-30",
@@ -1609,7 +1743,8 @@
     "prevenda2027",
     "igormiranda",
     "moodgate",
-    "loudersoundcom"
+    "loudersoundcom",
+    "tenhomaisdiscos"
    ],
    "referencias": [
     {
@@ -1636,6 +1771,11 @@
      "fonte": "loudersoundcom",
      "url": "https://www.loudersound.com/bands-artists/anika-nilles-took-30-shows-to-get-where-she-wanted-rush",
      "em": "2026-12-26T15:40:42.603Z"
+    },
+    {
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/28/anika-nilles-desafios-rush/",
+     "em": "2026-12-28T19:59:05.523Z"
     }
    ],
    "alertas": [
@@ -1648,7 +1788,20 @@
      "aplicado": false
     }
    ],
-   "confianca": "confirmado"
+   "confianca": "oficial",
+   "historico": [
+    {
+     "em": "2026-12-28T19:59:05.523Z",
+     "campo": "url_compra",
+     "de": null,
+     "para": "https://www.eventim.com.br/event/rush-fifty-something-tour-estadio-nilton-santos-21351415/?affiliate=CY5&utm_source=search&utm_medium=cpc&utm_campaign=30e_search_rush-rj_conversao&gad_source=1&gad_campaignid=23581362855&gbraid=0AAAABC66N_veX1j52QxB8PUY9O_wnMWBR&gclid=CjwKCAiA_63ZBhBpEiwASTBhpHL68Z3dMBcEGUutJDaGwLWQzJu8EBaHRwUC7I0F0n98UKuRVvToHBoCVtcQAvD_BwE",
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/28/anika-nilles-desafios-rush/"
+    }
+   ],
+   "url_compra": "https://www.eventim.com.br/event/rush-fifty-something-tour-estadio-nilton-santos-21351415/?affiliate=CY5&utm_source=search&utm_medium=cpc&utm_campaign=30e_search_rush-rj_conversao&gad_source=1&gad_campaignid=23581362855&gbraid=0AAAABC66N_veX1j52QxB8PUY9O_wnMWBR&gclid=CjwKCAiA_63ZBhBpEiwASTBhpHL68Z3dMBcEGUutJDaGwLWQzJu8EBaHRwUC7I0F0n98UKuRVvToHBoCVtcQAvD_BwE",
+   "url_compra_tipo": "evento",
+   "url_compra_origem": "link citado em tenhomaisdiscos"
   },
   {
    "id": "rush-bsb-2027-02-04",
@@ -1673,7 +1826,8 @@
    "fontes": [
     "prevenda2027",
     "igormiranda",
-    "moodgate"
+    "moodgate",
+    "tenhomaisdiscos"
    ],
    "referencias": [
     {
@@ -1695,6 +1849,11 @@
      "fonte": "moodgate",
      "url": "https://moodgate.com.br/2026/12/22/rush-sao-paulo-fifty-something-tour/?utm_source=rss&utm_medium=rss&utm_campaign=rush-sao-paulo-fifty-something-tour",
      "em": "2026-12-23T01:21:03.811Z"
+    },
+    {
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/28/anika-nilles-desafios-rush/",
+     "em": "2026-12-28T19:59:05.523Z"
     }
    ],
    "historico": [
@@ -1705,6 +1864,14 @@
      "para": "cancelado",
      "fonte": "igormiranda",
      "url": "https://igormiranda.com.br/2026/12/show-do-rush-em-brasilia-e-cancelado-belo-horizonte-passa-por-mudanca-de-local/"
+    },
+    {
+     "em": "2026-12-28T19:59:05.523Z",
+     "campo": "url_compra",
+     "de": null,
+     "para": "https://www.eventim.com.br/event/rush-fifty-something-tour-estadio-nilton-santos-21351415/?affiliate=CY5&utm_source=search&utm_medium=cpc&utm_campaign=30e_search_rush-rj_conversao&gad_source=1&gad_campaignid=23581362855&gbraid=0AAAABC66N_veX1j52QxB8PUY9O_wnMWBR&gclid=CjwKCAiA_63ZBhBpEiwASTBhpHL68Z3dMBcEGUutJDaGwLWQzJu8EBaHRwUC7I0F0n98UKuRVvToHBoCVtcQAvD_BwE",
+     "fonte": "tenhomaisdiscos",
+     "url": "https://www.tenhomaisdiscosqueamigos.com/2026/12/28/anika-nilles-desafios-rush/"
     }
    ],
    "alertas": [
@@ -1716,7 +1883,10 @@
      "em": "2026-12-17T19:05:45.456Z"
     }
    ],
-   "confianca": "confirmado"
+   "confianca": "oficial",
+   "url_compra": "https://www.eventim.com.br/event/rush-fifty-something-tour-estadio-nilton-santos-21351415/?affiliate=CY5&utm_source=search&utm_medium=cpc&utm_campaign=30e_search_rush-rj_conversao&gad_source=1&gad_campaignid=23581362855&gbraid=0AAAABC66N_veX1j52QxB8PUY9O_wnMWBR&gclid=CjwKCAiA_63ZBhBpEiwASTBhpHL68Z3dMBcEGUutJDaGwLWQzJu8EBaHRwUC7I0F0n98UKuRVvToHBoCVtcQAvD_BwE",
+   "url_compra_tipo": "evento",
+   "url_compra_origem": "link citado em tenhomaisdiscos"
   },
   {
    "id": "alesso-florianopolis-2027-02-06",
@@ -4258,6 +4428,7 @@
   "Shotgun": "https://www.shotgun.live/",
   "Lollapalooza Brasil (site oficial)": "https://www.lollapaloozabr.com/",
   "Rock in Rio (site oficial)": "https://www.rockinrio.com/",
-  "The Town (site oficial)": "https://www.thetown.com.br/"
+  "The Town (site oficial)": "https://www.thetown.com.br/",
+  "101tickets.com.br": "https://101tickets.com.br/"
  }
 }
