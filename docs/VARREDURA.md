@@ -53,6 +53,18 @@ Edite `data/fontes.json` e acrescente em `fontes`:
 - No plano gratuito do Gemini o Google pode usar o que é enviado para melhorar os produtos dele. Aqui só vão notícias públicas.
 - O GitHub Models (IA grátis dentro do GitHub) foi descontinuado em 30/07/2026, por isso não é opção.
 
+## Limites de tempo da IA (27/12/2026)
+- Cada resposta da IA tem até 90 segundos (`RADAR_IA_ESPERA_MS`), e a IA toda tem 10 minutos por varredura (`RADAR_IA_MINUTOS`). O GitHub cancela o trabalho aos 20 minutos sem gravar nada.
+- Cota esgotada ou chave recusada: a IA para naquela rodada; o resto da varredura segue e grava.
+- Artigo que a IA não conseguiu ler **não** conta como lido e volta na próxima varredura. Depois de 3 falhas em rodadas em que a IA leu outros, ele sai da fila.
+
+## Fila e cota da IA (27/12/2026)
+- Os artigos entram numa fila. A IA lê primeiro os dos ídolos, depois os que falam de venda ou mudança no título, depois os da última semana.
+- No Gemini grátis, cada modelo tem a própria cota diária. Quando a de um acaba, a varredura usa o próximo da lista. Em IA paga, ela nunca troca sozinha para um modelo mais caro.
+- Uma informação só vale quando o trecho citado pela IA existe na notícia.
+- `leitura_ia` no relatório diz quantos artigos foram lidos, quantos faltam e por que a IA parou.
+- `data/aprendizado.json` guarda uma marca do endereço de cada artigo, não o endereço.
+
 ## Custo
 - **Gemini, plano gratuito:** US$ 0. O limite diário por projeto aparece em https://aistudio.google.com/rate-limit. Se estourar, a varredura segue no modo básico naquela rodada.
 - **Claude** (estimativa abaixo) e **ChatGPT** (gpt-6-luna: US$ 0,10 por milhão de tokens de entrada e US$ 0,50 por milhão de saída) são pagos por uso, à parte de qualquer assinatura.

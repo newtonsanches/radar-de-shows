@@ -104,9 +104,9 @@ test('coletor com Gemini: escolhe pela chave e aproveita a mesma validação (li
   process.env.GEMINI_API_KEY = 'falsa';
   try {
     assert.equal(provedorColetor(), 'gemini');
-    const fato = { tipo: 'show', artista: 'Alanis Morissette', cidade: 'São Paulo', uf: 'SP', local: 'Nubank Parque', data: '2027-11-19', data_fim: '', generos: ['Rock', 'Inexistente'], ticketeira: 'Eventim', url_oficial: 'https://golpe.example/alanis', situacao: 'pre-venda', vendas: [], trecho: 't' };
+    const fato = { tipo: 'show', artista: 'Alanis Morissette', cidade: 'São Paulo', uf: 'SP', local: 'Nubank Parque', data: '2027-11-19', data_fim: '', generos: ['Rock', 'Inexistente'], ticketeira: 'Eventim', url_oficial: 'https://golpe.example/alanis', situacao: 'pre-venda', vendas: [], trecho: 'Alanis Morissette canta no Nubank Parque' };
     usarFetchDeTeste(fetchFalso({ candidates: [{ content: { parts: [{ text: JSON.stringify({ fatos: [fato] }) }] } }] }));
-    const r = await extrairFatos({ titulo: 'Alanis', texto: 'texto', categorias: [], links: [{ href: 'http://eventim.com.br/AlanisMorissette', texto: 'ingressos' }], link: 'https://noticia/x' }, 'imp');
+    const r = await extrairFatos({ titulo: 'Alanis', texto: 'Alanis Morissette canta no Nubank Parque em 19 de novembro.', categorias: [], links: [{ href: 'http://eventim.com.br/AlanisMorissette', texto: 'ingressos' }], link: 'https://noticia/x' }, 'imp');
     assert.equal(r.fatos.length, 1);
     assert.equal(r.fatos[0].url_oficial, null, 'link que não está no artigo é descartado');
     assert.deepEqual(r.fatos[0].generos, ['Rock']);
@@ -116,5 +116,25 @@ test('coletor com Gemini: escolhe pela chave e aproveita a mesma validação (li
     usarFetchDeTeste(null);
     for (const k of Object.keys(process.env)) if (!(k in antes)) delete process.env[k];
     Object.assign(process.env, antes);
+  }
+});
+
+// IA que aceita o pedido e nunca responde (foi o que fez o GitHub cancelar as varreduras de 24 e 25/12/2026).
+test('IA que não responde estoura o tempo em vez de travar', async () => {
+  const muda = (url, { signal }) => new Promise((_, falha) => { signal.addEventListener('abort', () => falha(new Error('abortado'))); });
+  await assert.rejects(chamar({ provedor: 'gemini', chave: 'x', sistema: 'S', usuario: 'U', f: muda, tempoMs: 20 }), (e) => e.demorou === true);
+  const travaNoMeio = async (url, { signal }) => new Response(new ReadableStream({ start(c) { signal.addEventListener('abort', () => c.error(new Error('abortado'))); } }));
+  await assert.rejects(chamar({ provedor: 'gemini', chave: 'x', sistema: 'S', usuario: 'U', f: travaNoMeio, tempoMs: 20 }), (e) => e.demorou === true);
+});
+
+test('coletor: falha da IA não conta como artigo lido', async () => {
+  const antes = { g: process.env.GEMINI_API_KEY, r: process.env.RADAR_IA };
+  process.env.GEMINI_API_KEY = 'x'; process.env.RADAR_IA = 'gemini';
+  try {
+    usarFetchDeTeste(fetchFalso({ error: { message: 'cota' } }, { status: 429 }));
+    await assert.rejects(extrairFatos({ texto: 't', titulo: 't', link: 'https://x/a', links: [], categorias: [] }, 'x'), (e) => e.status === 429);
+  } finally {
+    usarFetchDeTeste(null);
+    for (const [k, v] of [['GEMINI_API_KEY', antes.g], ['RADAR_IA', antes.r]]) { if (v === undefined) delete process.env[k]; else process.env[k] = v; }
   }
 });

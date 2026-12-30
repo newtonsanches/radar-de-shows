@@ -154,3 +154,9 @@ details summary { cursor: pointer; margin-top: 8px; }
 .compra { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(124,92,255,.10); border: 1px solid rgba(124,92,255,.35); }
 .compra.precisa { background: rgba(255,176,32,.12); border-color: rgba(255,176,32,.45); }
 code { background: var(--painel2); padding: 2px 6px; border-radius: 6px; word-break: break-all; font-size: .8rem; }
+
+/* Aviso de busca (html em js/comum/busca.js) */
+.busca-andando { display: flex; gap: .6rem; align-items: center; justify-content: center; }
+.busca-giro { width: 1.1em; height: 1.1em; flex: none; border: 2px solid var(--linha); border-top-color: var(--acento); border-radius: 50%; animation: busca-giro .9s linear infinite; }
+@keyframes busca-giro { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .busca-giro { animation-duration: 4s; } }

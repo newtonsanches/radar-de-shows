@@ -6,6 +6,8 @@ import { iniciarNuvem } from './nuvem.js';
 import { conectarSpotify, voltaDoSpotify, redirecionamento as spotifyVolta } from './spotify.js';
 import { PROVEDORES, testarChave, perguntarJSON, INSTRUCOES_AGENTE, SCHEMA_ANALISE, montarPedidoAnalise, validarAnalise, guardarAprendizados } from './ia.js';
 
+import { buscarJSON, acompanhar, htmlBusca } from './comum/busca.js';
+
 // ---------- Estado (fica só neste aparelho, no localStorage) ----------
 const CHAVE = 'radar-de-shows.v1';
 const PARCEIROS_COMUNS = ['Itaú', 'Santander', 'Bradesco', 'Banco do Brasil', 'Caixa', 'Nubank', 'Inter', 'C6', 'Mercado Pago',
@@ -17,8 +19,9 @@ const PERFIL_PADRAO = {
 };
 let estado = carregar();
 let dados = { shows: [], fontes: {} };
+let dadosProntos = false;  // enquanto a lista de shows não chega, a tela é do aviso de busca
 let geo = null;            // municípios do IBGE (para cidade por estado e raio em km)
-let noticias = {};         // notícias por ídolo, vindas do banco (só com login): chave compacta → lista, ou 'buscando'
+let noticias = {};         // notícias por ídolo, vindas do banco (só com login): chave compacta → lista, 'buscando' ou 'falhou'
 let ehDono = false;        // só a conta dona vê o agente de compra (o app público não compra)
 const chaveIdolo = (n) => normalizar(n).replace(/[^a-z0-9]/g, '');
 let sugestoesIdolo = [];
@@ -567,7 +570,7 @@ function idolosSemShow(lista) {
       const k = chaveIdolo(i);
       if (nuvem && conta && noticias[k] === undefined) {
         noticias[k] = 'buscando';
-        nuvem.noticias(i).then((l) => { noticias[k] = l; render(); }).catch(() => { noticias[k] = []; });
+        nuvem.noticias(i).then((l) => { noticias[k] = l; render(); }).catch(() => { noticias[k] = 'falhou'; render(); });
       }
       const ns = Array.isArray(noticias[k]) ? noticias[k].slice(0, 3) : [];
       const busca = `https://news.google.com/search?q=${encodeURIComponent(`"${i}" show ingressos`)}&hl=pt-BR&gl=BR&ceid=BR:pt-419`;
@@ -575,7 +578,8 @@ function idolosSemShow(lista) {
         ${ns.length ? `<ul class="pequeno">${ns.map((n) => `<li><a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.titulo)}</a> <span class="suave">· ${esc(n.fonte)} · ${esc(new Date(n.publicado).toLocaleDateString('pt-BR'))}</span></li>`).join('')}</ul>
           <p class="pequeno suave">Notícias não são link de compra: a data entra no Radar quando a varredura confirmar com fonte.</p>`
           : !(nuvem && conta) ? '<div class="pequeno suave">Entre com o Google (em Perfil) para ver as notícias que a varredura achou deste ídolo.</div>'
-          : noticias[k] === 'buscando' ? '<div class="pequeno suave">Buscando notícias…</div>' : '<div class="pequeno suave">Nenhuma notícia recente nas fontes do Radar.</div>'}
+          : noticias[k] === 'buscando' ? '<div class="pequeno suave">Buscando notícias…</div>'
+          : noticias[k] === 'falhou' ? `<div class="pequeno suave">Não consegui buscar as notícias. <button class="chip" data-noticias-de-novo="${esc(k)}">Tentar de novo</button></div>` : '<div class="pequeno suave">Nenhuma notícia recente nas fontes do Radar.</div>'}
         <a class="pequeno" href="${esc(busca)}" target="_blank" rel="noopener">🔎 Procurar notícias de shows de ${esc(i)} ↗</a></div>`;
     }).join('')}</div>`;
 }
@@ -690,21 +694,22 @@ function telaPerfil() {
       <label class="btn">⬆ Restaurar cópia<input type="file" id="importar" accept="application/json" hidden></label>
       <button class="btn" id="refazer">Refazer cadastro</button></div></div>
     <div class="cartao" id="painel-varredura"><h2>Varredura automática</h2>${painelVarredura()}</div>
-    <p class="suave pequeno" style="text-align:center">Radar de Shows · versão 1.2.2</p>`;
+    <p class="suave pequeno" style="text-align:center">Radar de Shows · versão 1.2.3</p>`;
 }
 
 let varredura = null; // { relatorio, fontes } carregados sob demanda
 function painelVarredura() {
   if (!varredura) {
-    Promise.all([fetch('data/relatorio-varredura.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => null), fetch('data/fontes.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => null)])
-      .then(([relatorio, fontes]) => { varredura = { relatorio, fontes }; const el = $('#painel-varredura'); if (el) el.innerHTML = '<h2>Varredura automática</h2>' + painelVarredura(); });
-    return '<p class="suave">Carregando…</p>';
+    Promise.all(['data/relatorio-varredura.json', 'data/fontes.json'].map((u) => buscarJSON(u).catch(() => null)))
+      .then(([relatorio, fontes]) => { varredura = { relatorio, fontes, falhou: !relatorio || !fontes }; const el = $('#painel-varredura'); if (el) el.innerHTML = '<h2>Varredura automática</h2>' + painelVarredura(); });
+    return '<p class="suave">Buscando o resultado da varredura…</p>';
   }
   const u = varredura.relatorio?.ultima; const F = varredura.fontes;
+  if (varredura.falhou) return '<p class="suave">Não consegui buscar o resultado da varredura.</p><button class="btn" id="varredura-de-novo">Tentar de novo</button>';
   const situ = { ativa: '🟢', em_teste: '🟡', pausada: '⏸' };
   return `
     ${u ? `<p>Última varredura: <b>${esc(new Date(u.em).toLocaleString('pt-BR', TZ))}</b> ${u.ia ? `(com IA: ${esc(typeof u.ia === 'string' ? (PROVEDORES[u.ia]?.nome || u.ia) : 'Claude')})` : '(modo básico, sem IA)'}<br>
-      <span class="suave">${dados.shows.length} shows na base · ${u.novos.length} novos · ${u.atualizados.length} atualizados · ${u.cancelados.length} cancelado(s) · ${u.links_oficiais.length} links oficiais achados</span></p>` : '<p class="suave">A varredura ainda não rodou.</p>'}
+      <span class="suave">${dados.shows.length} shows na base · ${u.novos.length} novos · ${u.atualizados.length} atualizados · ${u.cancelados.length} cancelado(s) · ${u.links_oficiais.length} links oficiais achados</span>${u.leitura_ia ? `<br><span class="suave">Notícias lidas pela IA: ${u.leitura_ia.lidos} · na fila: ${u.leitura_ia.faltam}${u.leitura_ia.parou ? ` · parou porque: ${esc(u.leitura_ia.parou)}` : ''}</span>` : ''}</p>` : '<p class="suave">A varredura ainda não rodou.</p>'}
     ${u?.aprendizado?.length ? `<p><b>Aprendeu:</b><br>${u.aprendizado.map((a) => esc(a)).join('<br>')}</p>` : ''}
     ${F ? `<h3 style="margin-top:10px">Fontes (${F.fontes.length})</h3>
       ${F.fontes.map((f) => `<div class="pequeno">${situ[f.situacao] || ''} <a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a> · ${esc(f.tipo)} · confiança ${f.confianca == null ? '—' : Math.round(f.confianca * 100) + '%'}${f.origem && !f.origem.startsWith('cadastro') ? ` · <i>${esc(f.origem)}</i>` : ''}</div>`).join('')}
@@ -715,6 +720,7 @@ function painelVarredura() {
 
 // ---------- Render e eventos ----------
 function render() {
+  if (!dadosProntos) return;
   const tela = $('#tela');
   document.querySelector('.abas').hidden = !estado.cadastroFeito;
   const abaAgente = document.querySelector('.abas [data-aba="agente"]'); if (abaAgente) abaAgente.hidden = !ehDono;
@@ -734,6 +740,9 @@ document.addEventListener('click', (ev) => {
   const p = estado.perfil;
   const d = t.dataset;
 
+  if (t.id === 'dados-de-novo') return iniciar();
+  if (t.id === 'varredura-de-novo') { varredura = null; return render(); }
+  if (d.noticiasDeNovo) { delete noticias[d.noticiasDeNovo]; return render(); }
   if (d.fechar !== undefined) return fecharFolha();
   if (d.aba) { aba = d.aba; window.scrollTo(0, 0); return render(); }
   if (d.filtro) { filtro = d.filtro; return render(); }
@@ -870,14 +879,19 @@ document.addEventListener('change', (ev) => {
 });
 
 // ---------- Início ----------
+const BOTAO_DADOS = '<button class="btn" id="dados-de-novo">Tentar de novo</button>';
+let buscaShows = null;
 async function iniciar() {
+  buscaShows?.cancelar(); // "Tentar de novo" troca a busca lenta por uma nova
+  const busca = buscaShows = acompanhar({ texto: 'Buscando shows', desenhar: (b) => { $('#tela').innerHTML = `<div class="vazio">${htmlBusca(b, BOTAO_DADOS)}</div>`; } });
   try {
-    const r = await fetch('data/shows.json', { cache: 'no-cache' });
-    dados = await r.json();
-  } catch {
-    $('#tela').innerHTML = '<div class="vazio">Não consegui carregar a lista de shows. Verifique a internet.</div>';
+    dados = await buscarJSON('data/shows.json', { sinal: busca.sinal });
+  } catch (e) {
+    if (e.cancelada) return;
+    $('#tela').innerHTML = `<div class="vazio"><p>Não consegui buscar a lista de shows: ${esc(e.message)}.</p>${BOTAO_DADOS}</div>`;
     return;
-  }
+  } finally { busca.fim(); }
+  dadosProntos = true;
   render();
   fetch('data/municipios.json').then((r) => r.json()).then((m) => { geo = criarGeo(m); render(); }).catch(() => {});
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
