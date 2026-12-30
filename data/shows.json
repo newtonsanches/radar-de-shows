@@ -4217,6 +4217,43 @@
    "confianca": "imprensa"
   },
   {
+   "id": "mastodon-sao-paulo-2027-10-29",
+   "artista": "Mastodon",
+   "generos": [
+    "Metal",
+    "Rock"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Nubank Parque",
+   "data": "2027-10-29",
+   "situacao": "a-venda",
+   "ticketeira": "Eventim",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [
+    {
+     "tipo": "geral",
+     "parceiro": null,
+     "publico": null
+    }
+   ],
+   "fontes": [
+    "igormiranda"
+   ],
+   "referencias": [
+    {
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2026/12/mastodon-financas-renda-dinheiro/",
+     "em": "2026-12-30T16:58:30.957Z"
+    }
+   ],
+   "descoberto_em": "2026-12-30T16:58:30.957Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
    "id": "faith-no-more-curitiba-2027-10-31",
    "artista": "Faith No More",
    "generos": [
@@ -4244,6 +4281,43 @@
     }
    ],
    "descoberto_em": "2026-12-20T18:39:08.999Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
+   "id": "mastodon-curitiba-2027-10-31",
+   "artista": "Mastodon",
+   "generos": [
+    "Metal",
+    "Rock"
+   ],
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "local": "Arena da Baixada",
+   "data": "2027-10-31",
+   "situacao": "a-venda",
+   "ticketeira": "Eventim",
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [
+    {
+     "tipo": "geral",
+     "parceiro": null,
+     "publico": null
+    }
+   ],
+   "fontes": [
+    "igormiranda"
+   ],
+   "referencias": [
+    {
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2026/12/mastodon-financas-renda-dinheiro/",
+     "em": "2026-12-30T16:58:30.957Z"
+    }
+   ],
+   "descoberto_em": "2026-12-30T16:58:30.957Z",
    "automatico": true,
    "confianca": "imprensa"
   },

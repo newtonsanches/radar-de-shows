@@ -1,6 +1,46 @@
 {
  "execucoes": [
   {
+   "em": "2026-12-30T16:58:30.957Z",
+   "ia": "gemini",
+   "artigos_lidos_com_ia": 2,
+   "leitura_ia": {
+    "lidos": 2,
+    "faltam": 0,
+    "parou": null
+   },
+   "busca_idolos": {
+    "idolos": 22,
+    "buscas": 88,
+    "artigos": 79,
+    "noticias_novas": 79,
+    "erros": 0
+   },
+   "fatos": 90,
+   "por_fonte": {
+    "igormiranda": 2,
+    "tenhomaisdiscos": 1,
+    "moodgate": 1,
+    "tododiaumrock": 0,
+    "lazcult": 0,
+    "sonoridade": 0,
+    "prevenda2027": 85,
+    "loudersoundcom": 0
+   },
+   "novos": [
+    "mastodon-sao-paulo-2027-10-29",
+    "mastodon-curitiba-2027-10-31"
+   ],
+   "atualizados": [],
+   "cancelados": [],
+   "alertas": [],
+   "links_oficiais": [],
+   "conflitos": [],
+   "pendentes_novos": 0,
+   "aprendizado": [],
+   "avisos": []
+  },
+  {
    "em": "2026-12-30T10:25:03.333Z",
    "ia": "gemini",
    "artigos_lidos_com_ia": 0,
@@ -32,10 +72,8 @@
    "cancelados": [],
    "alertas": [],
    "links_oficiais": [],
-   "conflitos": [],
    "pendentes_novos": 0,
-   "aprendizado": [],
-   "avisos": []
+   "aprendizado": []
   },
   {
    "em": "2026-12-30T01:51:41.236Z",
@@ -898,11 +936,11 @@
   }
  ],
  "ultima": {
-  "em": "2026-12-30T10:25:03.333Z",
+  "em": "2026-12-30T16:58:30.957Z",
   "ia": "gemini",
-  "artigos_lidos_com_ia": 0,
+  "artigos_lidos_com_ia": 2,
   "leitura_ia": {
-   "lidos": 0,
+   "lidos": 2,
    "faltam": 0,
    "parou": null
   },
@@ -913,9 +951,9 @@
    "noticias_novas": 79,
    "erros": 0
   },
-  "fatos": 88,
+  "fatos": 90,
   "por_fonte": {
-   "igormiranda": 0,
+   "igormiranda": 2,
    "tenhomaisdiscos": 1,
    "moodgate": 1,
    "tododiaumrock": 0,
@@ -924,7 +962,10 @@
    "prevenda2027": 85,
    "loudersoundcom": 0
   },
-  "novos": [],
+  "novos": [
+   "mastodon-sao-paulo-2027-10-29",
+   "mastodon-curitiba-2027-10-31"
+  ],
   "atualizados": [],
   "cancelados": [],
   "alertas": [],

@@ -164,13 +164,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 26,
-    "itens_lidos": 260,
-    "relevantes": 49,
-    "fatos": 16,
+    "execucoes": 27,
+    "itens_lidos": 270,
+    "relevantes": 51,
+    "fatos": 18,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-30T10:25:03.333Z",
+    "ultima_execucao": "2026-12-30T16:58:30.957Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -185,13 +185,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 26,
-    "itens_lidos": 260,
-    "relevantes": 26,
-    "fatos": 8,
+    "execucoes": 27,
+    "itens_lidos": 270,
+    "relevantes": 27,
+    "fatos": 9,
     "confirmados": 2,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-30T10:25:03.333Z",
+    "ultima_execucao": "2026-12-30T16:58:30.957Z",
     "ultimo_erro": null,
     "conflitos": 1
    },
@@ -207,13 +207,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 26,
-    "itens_lidos": 260,
-    "relevantes": 96,
-    "fatos": 25,
+    "execucoes": 27,
+    "itens_lidos": 270,
+    "relevantes": 100,
+    "fatos": 26,
     "confirmados": 9,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-30T10:25:03.333Z",
+    "ultima_execucao": "2026-12-30T16:58:30.957Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -228,13 +228,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 26,
-    "itens_lidos": 240,
-    "relevantes": 84,
+    "execucoes": 27,
+    "itens_lidos": 250,
+    "relevantes": 86,
     "fatos": 13,
     "confirmados": 4,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-30T10:25:03.333Z",
+    "ultima_execucao": "2026-12-30T16:58:30.957Z",
     "ultimo_erro": null,
     "conflitos": 1
    },
@@ -250,13 +250,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 26,
-    "itens_lidos": 288,
-    "relevantes": 67,
+    "execucoes": 27,
+    "itens_lidos": 300,
+    "relevantes": 68,
     "fatos": 2,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-30T10:25:03.333Z",
+    "ultima_execucao": "2026-12-30T16:58:30.957Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -272,13 +272,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 26,
-    "itens_lidos": 240,
-    "relevantes": 79,
+    "execucoes": 27,
+    "itens_lidos": 250,
+    "relevantes": 81,
     "fatos": 4,
     "confirmados": 2,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-30T10:25:03.333Z",
+    "ultima_execucao": "2026-12-30T16:58:30.957Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -309,13 +309,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 26,
-    "itens_lidos": 2210,
-    "relevantes": 2210,
-    "fatos": 2210,
+    "execucoes": 27,
+    "itens_lidos": 2295,
+    "relevantes": 2295,
+    "fatos": 2295,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-30T10:25:03.333Z",
+    "ultima_execucao": "2026-12-30T16:58:30.957Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -353,13 +353,13 @@
    "situacao": "ativa",
    "origem": "aprendida em 2026-12-23 (citada 3x)",
    "estatisticas": {
-    "execucoes": 12,
-    "itens_lidos": 600,
-    "relevantes": 43,
+    "execucoes": 13,
+    "itens_lidos": 650,
+    "relevantes": 47,
     "fatos": 5,
     "confirmados": 5,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-30T10:25:03.333Z",
+    "ultima_execucao": "2026-12-30T16:58:30.957Z",
     "ultimo_erro": null,
     "conflitos": 4
    },
@@ -383,7 +383,7 @@
   {
    "dominio": "tmd.qa",
    "tipo": "ticketeira",
-   "mencoes": 163,
+   "mencoes": 176,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -398,7 +398,7 @@
   {
    "dominio": "planetabrasil.site",
    "tipo": "imprensa",
-   "mencoes": 27,
+   "mencoes": 29,
    "citado_por": [
     "tenhomaisdiscos",
     "tododiaumrock"
@@ -690,7 +690,7 @@
   {
    "dominio": "loudersound.com",
    "tipo": "imprensa",
-   "mencoes": 39,
+   "mencoes": 42,
    "citado_por": [
     "tenhomaisdiscos",
     "igormiranda"
@@ -745,7 +745,7 @@
   {
    "dominio": "bit.ly",
    "tipo": "ticketeira",
-   "mencoes": 12,
+   "mencoes": 13,
    "citado_por": [
     "tododiaumrock"
    ],
@@ -758,7 +758,7 @@
   {
    "dominio": "idwtickets.byinti.com",
    "tipo": "ticketeira",
-   "mencoes": 12,
+   "mencoes": 13,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -771,7 +771,7 @@
   {
    "dominio": "napraiafestival.r2.com.vc",
    "tipo": "imprensa",
-   "mencoes": 24,
+   "mencoes": 26,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -784,7 +784,7 @@
   {
    "dominio": "classicosdobrasilfestival.com.br",
    "tipo": "imprensa",
-   "mencoes": 60,
+   "mencoes": 65,
    "citado_por": [
     "tododiaumrock"
    ],
@@ -797,7 +797,7 @@
   {
    "dominio": "t.co",
    "tipo": "imprensa",
-   "mencoes": 24,
+   "mencoes": 26,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -824,7 +824,7 @@
   {
    "dominio": "feverup.com",
    "tipo": "imprensa",
-   "mencoes": 24,
+   "mencoes": 26,
    "citado_por": [
     "tenhomaisdiscos",
     "tododiaumrock"
@@ -839,7 +839,7 @@
   {
    "dominio": "riotur.rio",
    "tipo": "imprensa",
-   "mencoes": 12,
+   "mencoes": 13,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -852,7 +852,7 @@
   {
    "dominio": "prefeitura.rio",
    "tipo": "imprensa",
-   "mencoes": 12,
+   "mencoes": 13,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -865,7 +865,7 @@
   {
    "dominio": "cetrio.prefeitura.rio",
    "tipo": "imprensa",
-   "mencoes": 12,
+   "mencoes": 13,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -878,7 +878,7 @@
   {
    "dominio": "chavesnamao.com.br",
    "tipo": "imprensa",
-   "mencoes": 12,
+   "mencoes": 13,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -891,7 +891,7 @@
   {
    "dominio": "sales.ticketsforfun.com.br",
    "tipo": "ticketeira",
-   "mencoes": 12,
+   "mencoes": 13,
    "citado_por": [
     "tododiaumrock"
    ],
@@ -904,7 +904,7 @@
   {
    "dominio": "teatrofaap.showare.com.br",
    "tipo": "imprensa",
-   "mencoes": 24,
+   "mencoes": 26,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -917,7 +917,7 @@
   {
    "dominio": "ticketmaster.com",
    "tipo": "ticketeira",
-   "mencoes": 13,
+   "mencoes": 14,
    "citado_por": [
     "loudersoundcom"
    ],
@@ -943,13 +943,14 @@
   {
    "dominio": "blabbermouth.net",
    "tipo": "imprensa",
-   "mencoes": 12,
+   "mencoes": 13,
    "citado_por": [
     "igormiranda"
    ],
    "exemplos": [
     "https://blabbermouth.net/news/floor-jansen-doesnt-know-if-she-will-ever-play-with-nightwish-again-i-havent-given-that-much-thought-since-i-left",
-    "https://blabbermouth.net/news/floor-jansen-says-leaving-nightwish-was-a-necessary-decision-that-had-been-in-the-making-for-a-while"
+    "https://blabbermouth.net/news/floor-jansen-says-leaving-nightwish-was-a-necessary-decision-that-had-been-in-the-making-for-a-while",
+    "https://blabbermouth.net/news/mastodon-announces-marrow-deep-album-shares-snakes-for-dinner-single-featuring-josh-homme"
    ],
    "primeira_vez": "2026-12-25T01:17:22.269Z",
    "situacao": "observando"
@@ -1009,7 +1010,7 @@
   {
    "dominio": "jaypostones.substack.com",
    "tipo": "imprensa",
-   "mencoes": 9,
+   "mencoes": 10,
    "citado_por": [
     "loudersoundcom"
    ],
@@ -1022,7 +1023,7 @@
   {
    "dominio": "tesseractband.co.uk",
    "tipo": "imprensa",
-   "mencoes": 9,
+   "mencoes": 10,
    "citado_por": [
     "loudersoundcom"
    ],
@@ -1074,7 +1075,7 @@
   {
    "dominio": "fundicaoprogresso.com.br",
    "tipo": "imprensa",
-   "mencoes": 5,
+   "mencoes": 6,
    "citado_por": [
     "moodgate"
    ],
@@ -1082,6 +1083,45 @@
     "https://fundicaoprogresso.com.br/"
    ],
    "primeira_vez": "2026-12-28T19:59:05.523Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "consequence.net",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://consequence.net/2026/12/mastodons-troy-sanders-breaks-down-band-finances/"
+   ],
+   "primeira_vez": "2026-12-30T16:58:30.957Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "rollingstone.com.br",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://rollingstone.com.br/musica/roger-daltrey-entrevista-2026/"
+   ],
+   "primeira_vez": "2026-12-30T16:58:30.957Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "oglobo.globo.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://oglobo.globo.com/cultura/musica/roger-daltrey-diz-que-rock-de-sua-geracao-evitou-iii-guerra-mundial-21646989"
+   ],
+   "primeira_vez": "2026-12-30T16:58:30.957Z",
    "situacao": "observando"
   }
  ]
