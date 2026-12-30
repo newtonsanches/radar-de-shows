@@ -1,0 +1,29 @@
+# Avisos no celular sem servidor (plano grátis). Tenta de hora em hora; o GitHub pode atrasar ou pular rodadas.
+name: Avisos no celular
+
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency: { group: avisos, cancel-in-progress: false }
+
+jobs:
+  avisar:
+    if: vars.DONO_EMAIL != '' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm ci --no-audit --no-fund
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/879928344036/locations/global/workloadIdentityPools/github/providers/radar-de-shows
+          service_account: radar-de-shows-deploy@radaresss.iam.gserviceaccount.com
+      - run: RADAR_TOKEN_GOOGLE=$(gcloud auth print-access-token) node coletor/avisar.mjs

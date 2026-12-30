@@ -1,4 +1,4 @@
-// Leva as notícias por ídolo da varredura para o banco (Firestore "radar-de-shows", coleção noticias).
+// Leva as notícias por ídolo da varredura para o banco (Firestore do projeto Radares, coleção shows_noticias).
 // Nada disso vai para o repositório: o id do documento é o SHA-256 do nome, sem o nome em claro,
 // e as regras só deixam ler um documento por vez (quem não sabe o nome não descobre os ídolos).
 // Uso: RADAR_TOKEN_GOOGLE=<token> node coletor/enviar-noticias.mjs [arquivo]
@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { idNoticia, juntarItens } from './idolos.mjs';
 
-const BASE = `https://firestore.googleapis.com/v1/projects/${process.env.RADAR_PROJETO || 'radaresss'}/databases/radar-de-shows/documents/noticias/`;
+const BASE = `https://firestore.googleapis.com/v1/projects/${process.env.RADAR_PROJETO || 'radaresss'}/databases/(default)/documents/shows_noticias/`;
 
 export async function enviarNoticias({ artistas, token, fetch = globalThis.fetch, agora = new Date(), base = BASE }) {
   const cab = { authorization: 'Bearer ' + token, 'content-type': 'application/json' };

@@ -6,36 +6,6 @@
       "ignore": [
         "**/.*"
       ],
-      "rewrites": [
-        {
-          "source": "/mcp",
-          "function": {
-            "functionId": "radarshows",
-            "region": "southamerica-east1"
-          }
-        },
-        {
-          "source": "/oauth/**",
-          "function": {
-            "functionId": "radarshows",
-            "region": "southamerica-east1"
-          }
-        },
-        {
-          "source": "/.well-known/**",
-          "function": {
-            "functionId": "radarshows",
-            "region": "southamerica-east1"
-          }
-        },
-        {
-          "source": "/api/**",
-          "function": {
-            "functionId": "radarshows",
-            "region": "southamerica-east1"
-          }
-        }
-      ],
       "headers": [
         {
           "source": "**",
@@ -70,24 +40,7 @@
       ]
     }
   ],
-  "firestore": [
-    {
-      "database": "radar-de-shows",
-      "rules": "firestore.rules"
-    }
-  ],
-  "functions": [
-    {
-      "source": "servidor",
-      "codebase": "radarshows",
-      "runtime": "nodejs22",
-      "ignore": [
-        "node_modules",
-        "teste",
-        ".git",
-        "*.log",
-        "copiar-comum.mjs"
-      ]
-    }
-  ]
+  "firestore": {
+    "rules": "firestore.rules"
+  }
 }

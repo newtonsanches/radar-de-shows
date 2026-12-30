@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { migrar, idMigracao } from '../infra/migrar.mjs';
 
 test('migração: perfis pelo e-mail (só cria), notícias sem sobrescrever, sem e-mail no id', async () => {
-  const existentes = new Set(['migracao/' + idMigracao('ja@x.com'), 'noticias/n2']);
+  const existentes = new Set(['shows_migracao/' + idMigracao('ja@x.com'), 'shows_noticias/n2']);
   const gravados = [];
   const fetch = async (url, op = {}) => {
     if (url.includes('/codex-51797/')) {
@@ -21,6 +21,6 @@ test('migração: perfis pelo e-mail (só cria), notícias sem sobrescrever, sem
   };
   const r = await migrar({ tokenAntigo: 'ANTIGO', tokenNovo: 'NOVO', fetch });
   assert.deepEqual(r, { perfis: 1, perfisJaExistiam: 1, perfisSemEmail: 1, noticias: 1, noticiasJaExistiam: 1, erros: 0 });
-  assert.deepEqual(gravados, ['migracao/' + idMigracao('amigo@x.com'), 'noticias/n1']);
+  assert.deepEqual(gravados, ['shows_migracao/' + idMigracao('amigo@x.com'), 'shows_noticias/n1']);
   assert.ok(!gravados.join().includes('amigo'));
 });

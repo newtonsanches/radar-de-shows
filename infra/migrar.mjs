@@ -1,12 +1,12 @@
 // Mudança de projeto (26/12/2026): traz do codex-51797 para o Radares (radaresss) os dados do Radar de Shows.
-// - usuarios/{uid} de lá vira migracao/{SHA-256 do e-mail} aqui (só na 1ª vez): as contas de login são outras no projeto novo
-//   (outro uid), então o servidor só entrega o perfil a quem entrar com o mesmo e-mail verificado (/api/trazer-perfil).
-// - noticias/{id} é copiada só se ainda não existir aqui (a varredura nova não é sobrescrita).
+// - usuarios/{uid} de lá vira shows_migracao/{SHA-256 do e-mail} aqui (só na 1ª vez): as contas de login são outras no projeto novo
+//   (outro uid), então as regras do banco só mostram a cópia a quem entrar com o mesmo e-mail verificado (js/nuvem.js).
+// - noticias/{id} vai para shows_noticias/{id}, só se ainda não existir aqui (a varredura nova não é sobrescrita).
 // Nada é apagado no projeto anterior. O log não mostra e-mails nem nomes (o log do GitHub é público).
 // Uso (publicar.yml): RADAR_TOKEN_ANTIGO=<token codex-51797> RADAR_TOKEN_NOVO=<token radaresss> node infra/migrar.mjs
 import crypto from 'node:crypto';
 
-const raiz = (projeto) => `https://firestore.googleapis.com/v1/projects/${projeto}/databases/radar-de-shows/documents/`;
+const raiz = (projeto, banco) => `https://firestore.googleapis.com/v1/projects/${projeto}/databases/${banco}/documents/`;
 export const idMigracao = (email) => crypto.createHash('sha256').update(String(email || '').trim().toLowerCase()).digest('hex');
 
 async function listar(fetch, base, colecao, token) {
@@ -23,7 +23,7 @@ async function listar(fetch, base, colecao, token) {
 }
 
 export async function migrar({ tokenAntigo, tokenNovo, fetch = globalThis.fetch, antigo = 'codex-51797', novo = 'radaresss' }) {
-  const de = raiz(antigo), para = raiz(novo);
+  const de = raiz(antigo, 'radar-de-shows'), para = raiz(novo, '(default)');
   const cab = { authorization: 'Bearer ' + tokenNovo, 'content-type': 'application/json' };
   const r = { perfis: 0, perfisJaExistiam: 0, perfisSemEmail: 0, noticias: 0, noticiasJaExistiam: 0, erros: 0 };
 
@@ -31,12 +31,12 @@ export async function migrar({ tokenAntigo, tokenNovo, fetch = globalThis.fetch,
     const email = d.fields?.email?.stringValue;
     if (!email) { r.perfisSemEmail++; continue; }
     // Só cria: se já existe (copiado antes ou já entregue, com a marca "trazido"), não mexe.
-    const p = await fetch(para + 'migracao?documentId=' + idMigracao(email), { method: 'POST', headers: cab, body: JSON.stringify({ fields: d.fields }) });
+    const p = await fetch(para + 'shows_migracao?documentId=' + idMigracao(email), { method: 'POST', headers: cab, body: JSON.stringify({ fields: d.fields }) });
     if (p.ok) r.perfis++; else if (p.status === 409) r.perfisJaExistiam++; else r.erros++;
   }
   for (const d of await listar(fetch, de, 'noticias', tokenAntigo)) {
     const id = d.name.split('/').pop();
-    const p = await fetch(para + 'noticias?documentId=' + id, { method: 'POST', headers: cab, body: JSON.stringify({ fields: d.fields }) });
+    const p = await fetch(para + 'shows_noticias?documentId=' + id, { method: 'POST', headers: cab, body: JSON.stringify({ fields: d.fields }) });
     if (p.ok) r.noticias++; else if (p.status === 409) r.noticiasJaExistiam++; else r.erros++;
   }
   return r;

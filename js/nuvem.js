@@ -2,9 +2,10 @@
 // Só funciona no endereço do Firebase (radarshows.web.app, projeto Radares). No GitHub Pages o app segue em modo local.
 // As chaves de IA NUNCA vão para a nuvem (CLAUDE.md, regra 10).
 const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const BANCO = 'radar-de-shows';
+// Banco grátis do projeto, dividido com o Radar de Leilões: as coleções daqui começam com "shows_".
+// Sem servidor (plano grátis): a chave pública dos avisos vem de nuvem.json, criado na publicação.
 
-export async function iniciarNuvem({ aoEntrar, aoDadosRemotos, aoCompras, aoErro }) {
+export async function iniciarNuvem({ aoEntrar, aoDadosRemotos, aoErro }) {
   let config;
   try {
     const r = await fetch('/__/firebase/init.json', { cache: 'no-store' });
@@ -21,7 +22,7 @@ export async function iniciarNuvem({ aoEntrar, aoDadosRemotos, aoCompras, aoErro
   ]);
   const app = initializeApp(config);
   const auth = A.getAuth(app);
-  const db = F.getFirestore(app, BANCO);
+  const db = F.getFirestore(app);
   let usuario = null;
   let cancelar = [];
   let ultimoEnviado = null;
@@ -37,7 +38,7 @@ export async function iniciarNuvem({ aoEntrar, aoDadosRemotos, aoCompras, aoErro
     if (!usuario) return;
     const dados = paraNuvem(estado);
     ultimoEnviado = dados.atualizadoEm;
-    await F.setDoc(F.doc(db, 'usuarios', usuario.uid), dados);
+    await F.setDoc(F.doc(db, 'shows_usuarios', usuario.uid), dados);
   }
 
   A.onAuthStateChanged(auth, async (u) => {
@@ -46,38 +47,42 @@ export async function iniciarNuvem({ aoEntrar, aoDadosRemotos, aoCompras, aoErro
     usuario = u;
     if (!u) return aoEntrar(null);
     try {
-      const ref = F.doc(db, 'usuarios', u.uid);
+      const ref = F.doc(db, 'shows_usuarios', u.uid);
       let snap = await F.getDoc(ref);
       // 1º login no projeto Radares: traz o perfil do endereço anterior (mesmo e-mail Google). Ver infra/migrar.mjs.
-      if (!snap.exists()) {
-        const t = await api('/api/trazer-perfil').catch(() => null);
-        if (t && t.trazido) snap = await F.getDoc(ref);
-      }
+      if (!snap.exists() && await trazerPerfil(ref)) snap = await F.getDoc(ref);
       aoEntrar(u, snap.exists() ? snap.data() : null, enviar);
       cancelar.push(F.onSnapshot(ref, (s) => {
         if (!s.exists() || s.metadata.hasPendingWrites) return;
         const d = s.data();
         if (d.atualizadoEm && d.atualizadoEm !== ultimoEnviado) aoDadosRemotos(d);
       }));
-      cancelar.push(F.onSnapshot(F.query(F.collection(db, 'compras'), F.where('uid', '==', u.uid)), (q) => aoCompras(Object.fromEntries(q.docs.map((d) => [d.data().show_id, d.data()])))));
     } catch (e) { aoErro?.(e); }
   });
 
-  const token = async () => (usuario ? usuario.getIdToken() : null);
-  async function api(caminho, corpo) {
-    const t = await token();
-    const r = await fetch(caminho, { method: 'POST', headers: { 'content-type': 'application/json', ...(t ? { authorization: 'Bearer ' + t } : {}) }, body: JSON.stringify(corpo || {}) });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw Object.assign(new Error(j.erro || 'erro ' + r.status), { status: r.status });
-    return j;
+  // A cópia fica em shows_migracao/{SHA-256 do e-mail}; as regras só a mostram a quem entrou com aquele e-mail.
+  async function trazerPerfil(destino) {
+    try {
+      const origem = F.doc(db, 'shows_migracao', await sha256((usuario.email || '').trim().toLowerCase()));
+      const d = (await F.getDoc(origem)).data();
+      if (!d || d.trazido) return false;
+      const campos = ['email', 'perfil', 'escolhas', 'memoria', 'cadastroFeito', 'atualizadoEm', 'aparelho'];
+      const dados = Object.fromEntries(campos.filter((c) => d[c] !== undefined).map((c) => [c, d[c]]));
+      dados.email = (usuario.email || '').toLowerCase();
+      await F.setDoc(destino, dados);
+      await F.setDoc(origem, { trazido: true, em: new Date().toISOString() }).catch(() => {});
+      return true;
+    } catch { return false; } // sem cópia para este e-mail, as regras recusam a leitura
   }
+
   async function configServidor() {
-    if (!cfgServidor) cfgServidor = await fetch('/api/config', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({}));
-    return cfgServidor;
+    if (!cfgServidor) cfgServidor = await fetch('/nuvem.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    return cfgServidor || {};
   }
 
   const b64 = (s) => { const p = '='.repeat((4 - (s.length % 4)) % 4); const raw = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(raw, (c) => c.charCodeAt(0)); };
-  async function hash(t) { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(h)].map((x) => x.toString(16).padStart(2, '0')).join('').slice(0, 40); }
+  async function sha256(t) { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(h)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
+  const hash = async (t) => (await sha256(t)).slice(0, 40);
 
   return {
     usuario: () => usuario,
@@ -99,31 +104,36 @@ export async function iniciarNuvem({ aoEntrar, aoDadosRemotos, aoCompras, aoErro
       const reg = await navigator.serviceWorker.ready;
       const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(cfg.vapid) });
       const j = sub.toJSON();
-      await F.setDoc(F.doc(db, 'push', await hash(j.endpoint)), { uid: usuario.uid, endpoint: j.endpoint, keys: j.keys, criadoEm: new Date().toISOString(), aparelho: navigator.userAgent.slice(0, 80) });
+      await F.setDoc(F.doc(db, 'shows_push', await hash(j.endpoint)), { uid: usuario.uid, endpoint: j.endpoint, keys: j.keys, criadoEm: new Date().toISOString(), aparelho: navigator.userAgent.slice(0, 80) });
       return true;
     },
     async desligarAvisos() {
       const reg = await navigator.serviceWorker.ready;
       const sub = await reg.pushManager.getSubscription();
-      if (sub) { await F.deleteDoc(F.doc(db, 'push', await hash(sub.endpoint))).catch(() => {}); await sub.unsubscribe(); }
+      if (sub) { await F.deleteDoc(F.doc(db, 'shows_push', await hash(sub.endpoint))).catch(() => {}); await sub.unsubscribe(); }
     },
     async avisosLigados() {
       if (!('serviceWorker' in navigator) || Notification.permission !== 'granted') return false;
       const reg = await navigator.serviceWorker.ready;
       return Boolean(await reg.pushManager.getSubscription());
     },
-    testarAviso: () => api('/api/push-teste'),
-    // Só a conta dona (DONO_EMAIL no servidor) vê o agente de compra.
-    souDono: () => (usuario ? api('/api/eu').then((j) => Boolean(j.dono)).catch(() => false) : Promise.resolve(false)),
+    // Sem servidor, o teste é feito pelo próprio aparelho: confere a permissão e a tela, não a entrega pela internet.
+    async testarAviso() {
+      const reg = await navigator.serviceWorker.ready;
+      await reg.showNotification('🔔 Radar de Shows', { body: 'Este aparelho mostra os avisos do Radar.', tag: 'teste-' + Date.now(), icon: 'icones/icone.svg', data: { url: './' } });
+    },
+    // Só a conta dona (DONO_EMAIL, marcada na publicação em shows_donos) vê a aba do agente de compra.
+    async souDono() {
+      if (!usuario) return false;
+      try { return (await F.getDoc(F.doc(db, 'shows_donos', await sha256((usuario.email || '').trim().toLowerCase())))).exists(); } catch { return false; }
+    },
     // Notícias de um ídolo (a varredura grava em noticias/{SHA-256 do nome só com letras e números}).
     async noticias(nome) {
       if (!usuario) return [];
       const chave = String(nome || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
-      const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(chave));
-      const id = [...new Uint8Array(h)].map((x) => x.toString(16).padStart(2, '0')).join('');
-      const snap = await F.getDoc(F.doc(db, 'noticias', id));
+      const id = await sha256(chave);
+      const snap = await F.getDoc(F.doc(db, 'shows_noticias', id));
       try { return snap.exists() ? JSON.parse(snap.data().json || '[]') : []; } catch { return []; }
-    },
-    chamarAgente: (texto) => api('/api/agente', { texto })
+    }
   };
 }
