@@ -15,15 +15,16 @@ Escolher UMA IA e salvar a chave como segredo em https://github.com/newtonsanche
 Não há lista fixa: com a nuvem ligada (variável `DONO_EMAIL`), a varredura lê na hora os ídolos que cada pessoa cadastrou no app. Sem a nuvem, não há busca por ídolo.
 
 ## Nuvem (login, sincronização, avisos no celular e agente) — Fases 2b e 3
-Endereço: https://radardeshows.web.app (até 24/12/2026 era codex-radar-de-shows.web.app, que agora só redireciona; mesmo projeto Google do Cofre e dos Painéis, `codex-51797`, com banco e contas próprios).
+Endereço: https://radarshows.web.app, no projeto **Radares** (`radaresss`), junto com o Radar de Leilões, com banco e contas próprios.
+Antes (até 26/12/2026) ficava no projeto `codex-51797`, em radardeshows.web.app (e, até 24/12, codex-radar-de-shows.web.app). Os dois endereços antigos agora só redirecionam para o novo; os nomes de site do Firebase não mudam de projeto (https://support.google.com/firebase/answer/9095420).
 
 ### 1. Preparar o Google (uma vez, ~3 minutos)
-1. Abra o Cloud Shell já no projeto: https://shell.cloud.google.com/?show=terminal&project=codex-51797
+1. Abra o Cloud Shell já no projeto: https://shell.cloud.google.com/?show=terminal&project=radaresss
 2. Cole e dê Enter:
    ```
    curl -fsSL https://raw.githubusercontent.com/newtonsanches/radar-de-shows/main/infra/configurar-gcp.sh | bash
    ```
-3. Espere aparecer **PRONTO**. O script só cria coisas novas com nome `radar-de-shows-*` e o segredo `RADAR_VAPID` (chaves dos avisos). Não mexe no Cofre nem nos Painéis.
+3. Espere aparecer **PRONTO**. O script confere o plano Blaze (se faltar, mostra o link e para), e só cria coisas novas com nome `radar-de-shows-*` e o segredo `RADAR_VAPID` (chaves dos avisos). Não mexe no Radar de Leilões.
 
 ### 2. Dizer ao GitHub quem é o dono
 Abra https://github.com/newtonsanches/radar-de-shows/settings/variables/actions/new
@@ -32,19 +33,22 @@ Abra https://github.com/newtonsanches/radar-de-shows/settings/variables/actions/
 
 ### 3. Publicar
 Abra https://github.com/newtonsanches/radar-de-shows/actions/workflows/publicar.yml e toque em **Run workflow**.
-Quando ficar verde, abra https://radardeshows.web.app, entre com o Google (Perfil → Conta) e ligue os avisos.
+Quando ficar verde, abra https://radarshows.web.app, entre com o Google (Perfil → Conta) e ligue os avisos.
 No iPhone, os avisos só funcionam com o app na tela de início (Compartilhar → "Adicionar à Tela de Início"), iOS 16.4 ou mais novo.
 
-### Login pelo endereço do app (feito uma vez, antes da versão 1.2.2)
-O app faz o login do Google pelo próprio endereço (radardeshows.web.app). Para isso, o endereço de retorno precisa estar no cliente OAuth do projeto:
-1. Abra https://console.cloud.google.com/apis/credentials?project=codex-51797
+### Login pelo endereço do app (uma vez por projeto)
+O app faz o login do Google pelo próprio endereço (radarshows.web.app). Para isso, o endereço de retorno precisa estar no cliente OAuth do projeto:
+1. Abra https://console.cloud.google.com/apis/credentials?project=radaresss
 2. Em "IDs do cliente OAuth 2.0", abra **Web client (auto created by Google Service)**.
-3. Em **URIs de redirecionamento autorizados**, toque em **Adicionar URI** e cole `https://radardeshows.web.app/__/auth/handler`. Toque em **Salvar**.
+3. Em **URIs de redirecionamento autorizados**, toque em **Adicionar URI** e cole `https://radarshows.web.app/__/auth/handler`. Toque em **Salvar**.
 Sem isso o login falha com "redirect_uri_mismatch". Fonte: https://firebase.google.com/docs/auth/web/redirect-best-practices
+
+### Perfis do endereço anterior
+As contas de login são de cada projeto, então no projeto novo o mesmo Google tem outro identificador. A publicação copia uma vez os perfis do projeto anterior para `migracao/{SHA-256 do e-mail}` (fechado no banco; `infra/migrar.mjs`). No 1º login no endereço novo, o servidor confere o e-mail verificado e devolve o perfil daquela pessoa (`/api/trazer-perfil`). Os avisos no celular precisam ser ligados de novo (são presos ao endereço). A publicação também pausa os avisos do projeto anterior, para não chegarem em dobro. Nada é apagado lá; a limpeza fica para depois, com o ok do Newton.
 
 ### 4. Conector Radar de Shows no Claude
 1. Abra https://claude.ai/settings/connectors
-2. **Adicionar conector personalizado**. Nome: `Radar de Shows`. URL: `https://radardeshows.web.app/mcp`. **Adicionar**.
+2. **Adicionar conector personalizado**. Nome: `Radar de Shows`. URL: `https://radarshows.web.app/mcp`. **Adicionar**.
 3. **Conectar**: entre com o Google e toque em **Autorizar**. Só o e-mail de `DONO_EMAIL` consegue autorizar.
 
 ### 5. Rotina de compra

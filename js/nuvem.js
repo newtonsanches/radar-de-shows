@@ -1,5 +1,5 @@
 // Nuvem do Radar de Shows (Fase 2b): login Google, sincronização entre aparelhos e avisos no celular.
-// Só funciona no endereço do Firebase (radardeshows.web.app). No GitHub Pages o app segue em modo local.
+// Só funciona no endereço do Firebase (radarshows.web.app, projeto Radares). No GitHub Pages o app segue em modo local.
 // As chaves de IA NUNCA vão para a nuvem (CLAUDE.md, regra 10).
 const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
 const BANCO = 'radar-de-shows';
@@ -11,7 +11,7 @@ export async function iniciarNuvem({ aoEntrar, aoDadosRemotos, aoCompras, aoErro
     if (!r.ok) return null;
     config = await r.json();
   } catch { return null; }
-  // Login pelo próprio endereço do app (não codex-51797.firebaseapp.com): o Google mostra o nome certo e o
+  // Login pelo próprio endereço do app (não radaresss.firebaseapp.com): o Google mostra o nome certo e o
   // iPhone não perde o login por bloquear armazenamento de outro domínio. Exige o endereço
   // https://<este site>/__/auth/handler cadastrado no cliente OAuth (docs/COMO-PUBLICAR.md).
   // Fonte: https://firebase.google.com/docs/auth/web/redirect-best-practices (opção 1)
@@ -47,7 +47,12 @@ export async function iniciarNuvem({ aoEntrar, aoDadosRemotos, aoCompras, aoErro
     if (!u) return aoEntrar(null);
     try {
       const ref = F.doc(db, 'usuarios', u.uid);
-      const snap = await F.getDoc(ref);
+      let snap = await F.getDoc(ref);
+      // 1º login no projeto Radares: traz o perfil do endereço anterior (mesmo e-mail Google). Ver infra/migrar.mjs.
+      if (!snap.exists()) {
+        const t = await api('/api/trazer-perfil').catch(() => null);
+        if (t && t.trazido) snap = await F.getDoc(ref);
+      }
       aoEntrar(u, snap.exists() ? snap.data() : null, enviar);
       cancelar.push(F.onSnapshot(ref, (s) => {
         if (!s.exists() || s.metadata.hasPendingWrites) return;

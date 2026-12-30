@@ -1,6 +1,6 @@
 name: Testar e publicar (nuvem)
 
-# Testes em todo envio e pull request; publicação na nuvem (radardeshows.web.app) só na main.
+# Testes em todo envio e pull request; publicação na nuvem (radarshows.web.app, projeto Radares) só na main.
 # O GitHub Pages (newtonsanches.github.io/radar-de-shows) continua publicando sozinho, em modo local.
 on:
   workflow_dispatch:
@@ -17,11 +17,13 @@ permissions:
 concurrency: { group: 'radar-publicar-${{ github.ref }}', cancel-in-progress: false }
 
 env:
-  PROJETO: codex-51797
+  PROJETO: radaresss                 # projeto Radares (o mesmo do Radar de Leilões), desde 26/12/2026
   REGIAO: southamerica-east1
   BANCO: radar-de-shows
-  SITE: radardeshows
-  SITE_ANTIGO: codex-radar-de-shows   # endereço de 20/12/2026: só redireciona para o novo
+  SITE: radarshows
+  # Projeto anterior (codex-51797): os endereços radardeshows.web.app e codex-radar-de-shows.web.app ficam lá
+  # só redirecionando para o novo; os perfis de lá são trazidos uma vez (infra/migrar.mjs).
+  PROJETO_ANTIGO: codex-51797
 
 jobs:
   testar:
@@ -59,11 +61,21 @@ jobs:
           printf '%s' "$DONO_EMAIL" | tr -d '[:space:]' | grep -Eq '^[^@ ]+@[^@ ]+\.[^@ ]+$' || { echo "::error::DONO_EMAIL não parece um e-mail."; exit 1; }
           echo "ok=sim" >> "$GITHUB_OUTPUT"
 
+      # Credencial do projeto anterior, só para redirecionar os endereços antigos e trazer os perfis (até a limpeza).
+      - name: Entrar no projeto anterior (codex-51797)
+        id: antigo
+        if: steps.dono.outputs.ok == 'sim' && !inputs.so_site
+        continue-on-error: true
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/458623808690/locations/global/workloadIdentityPools/github/providers/radar-de-shows
+          service_account: radar-de-shows-deploy@codex-51797.iam.gserviceaccount.com
+
       - if: steps.dono.outputs.ok == 'sim'
         uses: google-github-actions/auth@v2
         with:
-          workload_identity_provider: ${{ vars.WIF_PROVEDOR || 'projects/458623808690/locations/global/workloadIdentityPools/github/providers/radar-de-shows' }}
-          service_account: radar-de-shows-deploy@codex-51797.iam.gserviceaccount.com
+          workload_identity_provider: projects/879928344036/locations/global/workloadIdentityPools/github/providers/radar-de-shows
+          service_account: radar-de-shows-deploy@radaresss.iam.gserviceaccount.com
 
       - if: steps.dono.outputs.ok == 'sim'
         uses: google-github-actions/setup-gcloud@v2
@@ -71,14 +83,14 @@ jobs:
         uses: actions/setup-node@v4
         with: { node-version: '22' }
 
-      - name: Banco próprio (Firestore em São Paulo, separado do Cofre e dos Painéis)
+      - name: Banco próprio (Firestore em São Paulo, separado do Radar de Leilões)
         if: steps.dono.outputs.ok == 'sim' && !inputs.so_site
         run: |
           gcloud firestore databases describe --database="$BANCO" --project "$PROJETO" >/dev/null 2>&1 \
             || gcloud firestore databases create --database="$BANCO" --location="$REGIAO" --type=firestore-native --project "$PROJETO" --quiet
           gcloud firestore databases describe --database="$BANCO" --project "$PROJETO" --format='value(locationId,type)'
 
-      - name: Site próprio (radardeshows.web.app)
+      - name: Site próprio (radarshows.web.app)
         if: steps.dono.outputs.ok == 'sim' && !inputs.so_site
         run: |
           if ! npx -y firebase-tools@13 hosting:sites:list --project "$PROJETO" --json | grep -q "\"name\": *\"projects/[^\"]*/sites/$SITE\""; then
@@ -157,7 +169,7 @@ jobs:
       - name: Publicar site e regras do banco
         if: steps.dono.outputs.ok == 'sim'
         run: |
-          ALVOS="hosting:radar"; [ "${{ inputs.so_site }}" = "true" ] || ALVOS="$ALVOS,hosting:antigo,firestore:$BANCO"
+          ALVOS="hosting:radar"; [ "${{ inputs.so_site }}" = "true" ] || ALVOS="$ALVOS,firestore:$BANCO"
           npx -y firebase-tools@13 deploy --only "$ALVOS" --project "$PROJETO" --non-interactive
 
       - name: Conferir o conector publicado
@@ -169,3 +181,28 @@ jobs:
           CODIGO=$(curl -s -o /dev/null -w '%{http_code}' -X POST "https://$SITE.web.app/mcp" -H 'content-type: application/json' -d '{}')
           echo "MCP sem token respondeu $CODIGO (esperado 401)"; [ "$CODIGO" = "401" ]
           echo "Radar de Shows publicado em https://$SITE.web.app"
+
+      # Mudança de projeto (26/12/2026). Só depois do novo estar no ar. Nada é apagado no projeto anterior.
+      - name: Trazer os perfis do projeto anterior (uma cópia, sem e-mails no log)
+        if: steps.dono.outputs.ok == 'sim' && !inputs.so_site && steps.antigo.outcome == 'success'
+        continue-on-error: true
+        env: { ANTIGO: '${{ steps.antigo.outputs.credentials_file_path }}' }
+        run: |
+          RADAR_TOKEN_ANTIGO=$(CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE="$ANTIGO" gcloud auth print-access-token) \
+          RADAR_TOKEN_NOVO=$(gcloud auth print-access-token) node infra/migrar.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Endereços antigos só redirecionam (radardeshows e codex-radar-de-shows)
+        if: steps.dono.outputs.ok == 'sim' && !inputs.so_site && steps.antigo.outcome == 'success'
+        continue-on-error: true
+        env: { GOOGLE_APPLICATION_CREDENTIALS: '${{ steps.antigo.outputs.credentials_file_path }}' }
+        run: npx -y firebase-tools@13 deploy --config firebase.antigo.json --only hosting --project "$PROJETO_ANTIGO" --non-interactive
+
+      - name: Pausar os avisos do projeto anterior (reversível; evita aviso em dobro)
+        if: steps.dono.outputs.ok == 'sim' && !inputs.so_site && steps.antigo.outcome == 'success'
+        continue-on-error: true
+        env: { CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE: '${{ steps.antigo.outputs.credentials_file_path }}' }
+        run: |
+          for J in $(gcloud scheduler jobs list --location="$REGIAO" --project "$PROJETO_ANTIGO" --format='value(name)' | grep -i radaravisos); do
+            gcloud scheduler jobs pause "$J" --location="$REGIAO" --project "$PROJETO_ANTIGO" --quiet 2>/dev/null || true
+            echo "Pausado no projeto anterior: ${J##*/}"
+          done
