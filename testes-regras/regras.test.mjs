@@ -49,7 +49,7 @@ await caso('anônimo não lê notícias', () => assertFails(getDoc(doc(anonimo, 
 await caso('não grava notícias (só a varredura)', () => assertFails(setDoc(doc(eu, 'shows_noticias/abc123'), { nome: 'x', json: '[]' })));
 await caso('chave dos avisos fechada', () => assertFails(getDoc(doc(eu, 'shows_config/vapid'))));
 await caso('estado dos avisos fechado', () => assertFails(getDoc(doc(eu, 'shows_avisos/u-eu'))));
-await caso('perfis trazidos do projeto anterior: fechados (só o servidor entrega)', () => assertFails(getDoc(doc(eu, 'migracao/hash-do-email'))));
+await caso('perfil trazido de outra pessoa: fechado', () => assertFails(getDoc(doc(eu, 'migracao/hash-do-email'))));
 await caso('perfis trazidos: não lista', () => assertFails(getDocs(collection(eu, 'migracao'))));
 await caso('perfis trazidos: não grava', () => assertFails(setDoc(doc(eu, 'migracao/hash-do-email'), { email: 'eu@teste.dev' })));
 

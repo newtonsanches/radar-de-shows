@@ -19,6 +19,6 @@ Desenvolvimento (pedidos do Newton). Regras gerais de todos os apps: https://git
 - **Nenhum endereço ou nome de site com hífen** (26/12/2026). Ex.: `radarshows.web.app`. Não sugerir nomes com hífen.
 - Antes de criar site, projeto ou endereço: ler `docs/DECISOES.md` deste app e do Radar de Leilões (https://github.com/newtonsanches/radar-de-leiloes/blob/main/docs/DECISOES.md). Nome de site do Firebase não muda de projeto e não se reaproveita depois de apagado.
 
-Estrutura: `index.html`, `autorizar.html`, `estilo.css`, `js/` (app, recomendar, agenda, analise, ia, nuvem, spotify), `coletor/` (varredura), `data/` (shows, fontes, aprendizado, relatório; notícias por ídolo ficam no banco), `servidor/` (Cloud Functions: conector MCP, avisos, agente), `firestore.rules` + `testes-regras/`, `infra/`, `testes/`, `docs/` (inclui ROTINA_COMPRA).
+Estrutura: `index.html`, `autorizar.html`, `estilo.css`, `js/` (app, recomendar, agenda, analise, ia, nuvem, spotify), `coletor/` (varredura), `data/` (shows, fontes, aprendizado, relatório; notícias por ídolo ficam no banco), `servidor/` (Cloud Functions: guardado, não publicado no plano grátis), `firestore.rules` + `testes-regras/`, `infra/`, `testes/`, `docs/` (inclui ROTINA_COMPRA).
 O publicado na `main` vai para o ar (Pages e, com DONO_EMAIL, a nuvem). Trabalhe em ramo e peça o ok do Newton antes de juntar à `main`.
 Ao publicar: trocar `VERSAO` em `sw.js`. Testes: `npm test` (raiz) e `cd servidor && npm test`.
