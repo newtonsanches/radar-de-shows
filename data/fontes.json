@@ -164,13 +164,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 24,
-    "itens_lidos": 240,
+    "execucoes": 25,
+    "itens_lidos": 250,
     "relevantes": 49,
     "fatos": 16,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-29T17:12:56.458Z",
+    "ultima_execucao": "2026-12-30T01:51:41.236Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -185,13 +185,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 24,
-    "itens_lidos": 240,
-    "relevantes": 24,
-    "fatos": 6,
+    "execucoes": 25,
+    "itens_lidos": 250,
+    "relevantes": 25,
+    "fatos": 7,
     "confirmados": 2,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-29T17:12:56.458Z",
+    "ultima_execucao": "2026-12-30T01:51:41.236Z",
     "ultimo_erro": null,
     "conflitos": 1
    },
@@ -207,13 +207,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 24,
-    "itens_lidos": 240,
-    "relevantes": 88,
-    "fatos": 23,
+    "execucoes": 25,
+    "itens_lidos": 250,
+    "relevantes": 92,
+    "fatos": 24,
     "confirmados": 9,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-29T17:12:56.458Z",
+    "ultima_execucao": "2026-12-30T01:51:41.236Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -228,13 +228,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 24,
-    "itens_lidos": 220,
-    "relevantes": 80,
+    "execucoes": 25,
+    "itens_lidos": 230,
+    "relevantes": 82,
     "fatos": 13,
     "confirmados": 4,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-29T17:12:56.458Z",
+    "ultima_execucao": "2026-12-30T01:51:41.236Z",
     "ultimo_erro": null,
     "conflitos": 1
    },
@@ -250,13 +250,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 24,
-    "itens_lidos": 264,
-    "relevantes": 65,
+    "execucoes": 25,
+    "itens_lidos": 276,
+    "relevantes": 66,
     "fatos": 2,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-29T17:12:56.458Z",
+    "ultima_execucao": "2026-12-30T01:51:41.236Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -272,13 +272,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 24,
-    "itens_lidos": 220,
-    "relevantes": 75,
+    "execucoes": 25,
+    "itens_lidos": 230,
+    "relevantes": 77,
     "fatos": 4,
     "confirmados": 2,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-29T17:12:56.458Z",
+    "ultima_execucao": "2026-12-30T01:51:41.236Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -309,13 +309,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 24,
-    "itens_lidos": 2040,
-    "relevantes": 2040,
-    "fatos": 2040,
+    "execucoes": 25,
+    "itens_lidos": 2125,
+    "relevantes": 2125,
+    "fatos": 2125,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-29T17:12:56.458Z",
+    "ultima_execucao": "2026-12-30T01:51:41.236Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -353,13 +353,13 @@
    "situacao": "ativa",
    "origem": "aprendida em 2026-12-23 (citada 3x)",
    "estatisticas": {
-    "execucoes": 10,
-    "itens_lidos": 500,
-    "relevantes": 35,
+    "execucoes": 11,
+    "itens_lidos": 550,
+    "relevantes": 39,
     "fatos": 5,
     "confirmados": 5,
     "erros_seguidos": 0,
-    "ultima_execucao": "2026-12-29T17:12:56.458Z",
+    "ultima_execucao": "2026-12-30T01:51:41.236Z",
     "ultimo_erro": null,
     "conflitos": 4
    },
@@ -383,7 +383,7 @@
   {
    "dominio": "tmd.qa",
    "tipo": "ticketeira",
-   "mencoes": 137,
+   "mencoes": 150,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -398,7 +398,7 @@
   {
    "dominio": "planetabrasil.site",
    "tipo": "imprensa",
-   "mencoes": 23,
+   "mencoes": 25,
    "citado_por": [
     "tenhomaisdiscos",
     "tododiaumrock"
@@ -690,7 +690,7 @@
   {
    "dominio": "loudersound.com",
    "tipo": "imprensa",
-   "mencoes": 33,
+   "mencoes": 36,
    "citado_por": [
     "tenhomaisdiscos",
     "igormiranda"
@@ -745,7 +745,7 @@
   {
    "dominio": "bit.ly",
    "tipo": "ticketeira",
-   "mencoes": 10,
+   "mencoes": 11,
    "citado_por": [
     "tododiaumrock"
    ],
@@ -758,7 +758,7 @@
   {
    "dominio": "idwtickets.byinti.com",
    "tipo": "ticketeira",
-   "mencoes": 10,
+   "mencoes": 11,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -771,7 +771,7 @@
   {
    "dominio": "napraiafestival.r2.com.vc",
    "tipo": "imprensa",
-   "mencoes": 20,
+   "mencoes": 22,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -784,7 +784,7 @@
   {
    "dominio": "classicosdobrasilfestival.com.br",
    "tipo": "imprensa",
-   "mencoes": 50,
+   "mencoes": 55,
    "citado_por": [
     "tododiaumrock"
    ],
@@ -797,7 +797,7 @@
   {
    "dominio": "t.co",
    "tipo": "imprensa",
-   "mencoes": 20,
+   "mencoes": 22,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -824,7 +824,7 @@
   {
    "dominio": "feverup.com",
    "tipo": "imprensa",
-   "mencoes": 20,
+   "mencoes": 22,
    "citado_por": [
     "tenhomaisdiscos",
     "tododiaumrock"
@@ -839,7 +839,7 @@
   {
    "dominio": "riotur.rio",
    "tipo": "imprensa",
-   "mencoes": 10,
+   "mencoes": 11,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -852,7 +852,7 @@
   {
    "dominio": "prefeitura.rio",
    "tipo": "imprensa",
-   "mencoes": 10,
+   "mencoes": 11,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -865,7 +865,7 @@
   {
    "dominio": "cetrio.prefeitura.rio",
    "tipo": "imprensa",
-   "mencoes": 10,
+   "mencoes": 11,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -878,7 +878,7 @@
   {
    "dominio": "chavesnamao.com.br",
    "tipo": "imprensa",
-   "mencoes": 10,
+   "mencoes": 11,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -891,7 +891,7 @@
   {
    "dominio": "sales.ticketsforfun.com.br",
    "tipo": "ticketeira",
-   "mencoes": 10,
+   "mencoes": 11,
    "citado_por": [
     "tododiaumrock"
    ],
@@ -904,7 +904,7 @@
   {
    "dominio": "teatrofaap.showare.com.br",
    "tipo": "imprensa",
-   "mencoes": 20,
+   "mencoes": 22,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -917,7 +917,7 @@
   {
    "dominio": "ticketmaster.com",
    "tipo": "ticketeira",
-   "mencoes": 11,
+   "mencoes": 12,
    "citado_por": [
     "loudersoundcom"
    ],
@@ -1009,7 +1009,7 @@
   {
    "dominio": "jaypostones.substack.com",
    "tipo": "imprensa",
-   "mencoes": 7,
+   "mencoes": 8,
    "citado_por": [
     "loudersoundcom"
    ],
@@ -1022,7 +1022,7 @@
   {
    "dominio": "tesseractband.co.uk",
    "tipo": "imprensa",
-   "mencoes": 7,
+   "mencoes": 8,
    "citado_por": [
     "loudersoundcom"
    ],
@@ -1074,7 +1074,7 @@
   {
    "dominio": "fundicaoprogresso.com.br",
    "tipo": "imprensa",
-   "mencoes": 3,
+   "mencoes": 4,
    "citado_por": [
     "moodgate"
    ],
