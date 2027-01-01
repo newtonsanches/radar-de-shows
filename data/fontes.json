@@ -164,17 +164,17 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 30,
-    "itens_lidos": 300,
-    "relevantes": 57,
-    "fatos": 18,
-    "confirmados": 0,
+    "execucoes": 31,
+    "itens_lidos": 310,
+    "relevantes": 62,
+    "fatos": 30,
+    "confirmados": 4,
     "erros_seguidos": 0,
-    "ultima_execucao": "2027-01-01T01:53:53.334Z",
+    "ultima_execucao": "2027-01-01T17:20:34.689Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
-   "confianca": 0.5
+   "confianca": 0.83
   },
   {
    "id": "tenhomaisdiscos",
@@ -185,13 +185,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 30,
-    "itens_lidos": 300,
+    "execucoes": 31,
+    "itens_lidos": 310,
     "relevantes": 27,
     "fatos": 9,
     "confirmados": 2,
     "erros_seguidos": 0,
-    "ultima_execucao": "2027-01-01T01:53:53.334Z",
+    "ultima_execucao": "2027-01-01T17:20:34.689Z",
     "ultimo_erro": null,
     "conflitos": 1
    },
@@ -207,13 +207,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 30,
-    "itens_lidos": 300,
-    "relevantes": 112,
-    "fatos": 29,
+    "execucoes": 31,
+    "itens_lidos": 310,
+    "relevantes": 116,
+    "fatos": 30,
     "confirmados": 9,
     "erros_seguidos": 0,
-    "ultima_execucao": "2027-01-01T01:53:53.334Z",
+    "ultima_execucao": "2027-01-01T17:20:34.689Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -228,13 +228,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 30,
-    "itens_lidos": 280,
-    "relevantes": 90,
+    "execucoes": 31,
+    "itens_lidos": 290,
+    "relevantes": 91,
     "fatos": 13,
     "confirmados": 4,
     "erros_seguidos": 0,
-    "ultima_execucao": "2027-01-01T01:53:53.334Z",
+    "ultima_execucao": "2027-01-01T17:20:34.689Z",
     "ultimo_erro": null,
     "conflitos": 1
    },
@@ -250,13 +250,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 30,
-    "itens_lidos": 336,
-    "relevantes": 71,
+    "execucoes": 31,
+    "itens_lidos": 348,
+    "relevantes": 72,
     "fatos": 2,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2027-01-01T01:53:53.334Z",
+    "ultima_execucao": "2027-01-01T17:20:34.689Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -272,13 +272,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 30,
-    "itens_lidos": 280,
-    "relevantes": 87,
+    "execucoes": 31,
+    "itens_lidos": 290,
+    "relevantes": 89,
     "fatos": 4,
     "confirmados": 2,
     "erros_seguidos": 0,
-    "ultima_execucao": "2027-01-01T01:53:53.334Z",
+    "ultima_execucao": "2027-01-01T17:20:34.689Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -309,13 +309,13 @@
    "situacao": "ativa",
    "origem": "cadastro inicial",
    "estatisticas": {
-    "execucoes": 30,
-    "itens_lidos": 2550,
-    "relevantes": 2550,
-    "fatos": 2550,
+    "execucoes": 31,
+    "itens_lidos": 2635,
+    "relevantes": 2635,
+    "fatos": 2635,
     "confirmados": 0,
     "erros_seguidos": 0,
-    "ultima_execucao": "2027-01-01T01:53:53.334Z",
+    "ultima_execucao": "2027-01-01T17:20:34.689Z",
     "ultimo_erro": null,
     "conflitos": 0
    },
@@ -353,13 +353,13 @@
    "situacao": "ativa",
    "origem": "aprendida em 2026-12-23 (citada 3x)",
    "estatisticas": {
-    "execucoes": 16,
-    "itens_lidos": 800,
+    "execucoes": 17,
+    "itens_lidos": 850,
     "relevantes": 52,
     "fatos": 5,
     "confirmados": 5,
     "erros_seguidos": 0,
-    "ultima_execucao": "2027-01-01T01:53:53.334Z",
+    "ultima_execucao": "2027-01-01T17:20:34.689Z",
     "ultimo_erro": null,
     "conflitos": 4
    },
@@ -383,7 +383,7 @@
   {
    "dominio": "tmd.qa",
    "tipo": "ticketeira",
-   "mencoes": 215,
+   "mencoes": 228,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -398,7 +398,7 @@
   {
    "dominio": "planetabrasil.site",
    "tipo": "imprensa",
-   "mencoes": 35,
+   "mencoes": 37,
    "citado_por": [
     "tenhomaisdiscos",
     "tododiaumrock"
@@ -690,7 +690,7 @@
   {
    "dominio": "loudersound.com",
    "tipo": "imprensa",
-   "mencoes": 48,
+   "mencoes": 50,
    "citado_por": [
     "tenhomaisdiscos",
     "igormiranda"
@@ -745,7 +745,7 @@
   {
    "dominio": "bit.ly",
    "tipo": "ticketeira",
-   "mencoes": 16,
+   "mencoes": 17,
    "citado_por": [
     "tododiaumrock"
    ],
@@ -758,7 +758,7 @@
   {
    "dominio": "idwtickets.byinti.com",
    "tipo": "ticketeira",
-   "mencoes": 16,
+   "mencoes": 17,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -771,7 +771,7 @@
   {
    "dominio": "napraiafestival.r2.com.vc",
    "tipo": "imprensa",
-   "mencoes": 32,
+   "mencoes": 34,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -784,7 +784,7 @@
   {
    "dominio": "classicosdobrasilfestival.com.br",
    "tipo": "imprensa",
-   "mencoes": 80,
+   "mencoes": 85,
    "citado_por": [
     "tododiaumrock"
    ],
@@ -797,7 +797,7 @@
   {
    "dominio": "t.co",
    "tipo": "imprensa",
-   "mencoes": 32,
+   "mencoes": 34,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -824,7 +824,7 @@
   {
    "dominio": "feverup.com",
    "tipo": "imprensa",
-   "mencoes": 32,
+   "mencoes": 34,
    "citado_por": [
     "tenhomaisdiscos",
     "tododiaumrock"
@@ -839,7 +839,7 @@
   {
    "dominio": "riotur.rio",
    "tipo": "imprensa",
-   "mencoes": 16,
+   "mencoes": 17,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -852,7 +852,7 @@
   {
    "dominio": "prefeitura.rio",
    "tipo": "imprensa",
-   "mencoes": 16,
+   "mencoes": 17,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -865,7 +865,7 @@
   {
    "dominio": "cetrio.prefeitura.rio",
    "tipo": "imprensa",
-   "mencoes": 16,
+   "mencoes": 17,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -878,7 +878,7 @@
   {
    "dominio": "chavesnamao.com.br",
    "tipo": "imprensa",
-   "mencoes": 16,
+   "mencoes": 17,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -891,7 +891,7 @@
   {
    "dominio": "sales.ticketsforfun.com.br",
    "tipo": "ticketeira",
-   "mencoes": 16,
+   "mencoes": 17,
    "citado_por": [
     "tododiaumrock"
    ],
@@ -904,7 +904,7 @@
   {
    "dominio": "teatrofaap.showare.com.br",
    "tipo": "imprensa",
-   "mencoes": 32,
+   "mencoes": 34,
    "citado_por": [
     "tenhomaisdiscos"
    ],
@@ -943,7 +943,7 @@
   {
    "dominio": "blabbermouth.net",
    "tipo": "imprensa",
-   "mencoes": 16,
+   "mencoes": 18,
    "citado_por": [
     "igormiranda"
    ],
@@ -1075,7 +1075,7 @@
   {
    "dominio": "fundicaoprogresso.com.br",
    "tipo": "imprensa",
-   "mencoes": 9,
+   "mencoes": 10,
    "citado_por": [
     "moodgate"
    ],
@@ -1088,7 +1088,7 @@
   {
    "dominio": "consequence.net",
    "tipo": "imprensa",
-   "mencoes": 4,
+   "mencoes": 5,
    "citado_por": [
     "igormiranda"
    ],
@@ -1101,12 +1101,13 @@
   {
    "dominio": "rollingstone.com.br",
    "tipo": "imprensa",
-   "mencoes": 4,
+   "mencoes": 6,
    "citado_por": [
     "igormiranda"
    ],
    "exemplos": [
-    "https://rollingstone.com.br/musica/roger-daltrey-entrevista-2026/"
+    "https://rollingstone.com.br/musica/roger-daltrey-entrevista-2026/",
+    "https://rollingstone.com.br/musica/simple-plan-anuncia-3-shows-no-brasil-para-maio-com-all-time-low-e-mais/"
    ],
    "primeira_vez": "2026-12-30T16:58:30.957Z",
    "situacao": "observando"
@@ -1114,7 +1115,7 @@
   {
    "dominio": "oglobo.globo.com",
    "tipo": "imprensa",
-   "mencoes": 4,
+   "mencoes": 5,
    "citado_por": [
     "igormiranda"
    ],
@@ -1122,6 +1123,387 @@
     "https://oglobo.globo.com/cultura/musica/roger-daltrey-diz-que-rock-de-sua-geracao-evitou-iii-guerra-mundial-21646989"
    ],
    "primeira_vez": "2026-12-30T16:58:30.957Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "loudwire.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://loudwire.com/david-ellefson-megadeth-louder-than-life-rearview-mirror-moment/"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "eddietrunk.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://eddietrunk.com/live-and-on-the-air/eddie-trunk-podcast/"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "chuckraganmusic.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://chuckraganmusic.com/tour/"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "hellripper.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://hellripper.com/"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "sescsp.org.br",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.sescsp.org.br/programacao/boris-jap/"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "rattus.fi",
+   "tipo": "imprensa",
+   "mencoes": 2,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://rattus.fi/turne-brasil-2027/"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "crashdiet.org",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.crashdiet.org/tour/"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "fastix.com.br",
+   "tipo": "ticketeira",
+   "mencoes": 6,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://fastix.com.br/events/evergreen-terrace-eua-em-sao-paulo",
+    "https://fastix.com.br/events/lions-law-em-sao-paulo",
+    "https://fastix.com.br/events/nothing-em-sao-paulo"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "xaninhodiscos.com.br",
+   "tipo": "imprensa",
+   "mencoes": 2,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://xaninhodiscos.com.br/"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "gosconcerts.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://gosconcerts.com/warlockcorpse/"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "askylitdriveofficial.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://askylitdriveofficial.com/tourdates"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "lebanonhanover.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.lebanonhanover.com/tour-dates/"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "saormusic.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.saormusic.com/tour-dates"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "buffalotom.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.buffalotom.com/tour"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "eleine.com",
+   "tipo": "imprensa",
+   "mencoes": 2,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.eleine.com/"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "lifehousemusic.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://lifehousemusic.com/"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "passline.com",
+   "tipo": "ticketeira",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.passline.com/eventos/john-garcia-kyuss-em-sao-paulo"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "anginedepoitrine.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://anginedepoitrine.com/pages/concerts"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "geesebandnyc.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.geesebandnyc.com/"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "qotsa.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://qotsa.com/"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "acidking.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.acidking.com/"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "slowdiveofficial.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://slowdiveofficial.com/?utm_source=chatgpt.com"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "tarjaturunen.com",
+   "tipo": "imprensa",
+   "mencoes": 2,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://tarjaturunen.com/frisson-live-2027/"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "hotwatermusic.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.hotwatermusic.com/tour-2"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "ingressomaster.com",
+   "tipo": "ticketeira",
+   "mencoes": 3,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://ingressomaster.com/108/dark-dimensions-fest-2027-27-anos/",
+    "https://ingressomaster.com/88/gothminister-south-america-tour-2027",
+    "https://www.ingressomaster.com/126/grand-magus-sao-paulo/"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "abstratti.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://abstratti.com/agenda/australian-crawl/"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "notevagustar.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.notevagustar.com/"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "thetoydolls.com",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://www.thetoydolls.com/"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
+   "situacao": "observando"
+  },
+  {
+   "dominio": "omniumgatherum.org",
+   "tipo": "imprensa",
+   "mencoes": 1,
+   "citado_por": [
+    "igormiranda"
+   ],
+   "exemplos": [
+    "https://omniumgatherum.org/tour/"
+   ],
+   "primeira_vez": "2027-01-01T17:20:34.689Z",
    "situacao": "observando"
   }
  ]

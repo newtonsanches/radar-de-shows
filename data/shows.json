@@ -693,6 +693,66 @@
    "confianca": "confirmado"
   },
   {
+   "id": "chuck-ragan-florianopolis-2027-01-07",
+   "artista": "Chuck Ragan",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "Florianópolis",
+   "uf": "SC",
+   "local": "Desgosto Bar",
+   "data": "2027-01-07",
+   "situacao": "a-confirmar",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "igormiranda"
+   ],
+   "referencias": [
+    {
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2027/01/shows-brasil-2027/",
+     "em": "2027-01-01T17:20:34.689Z"
+    }
+   ],
+   "descoberto_em": "2027-01-01T17:20:34.689Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
+   "id": "chuck-ragan-curitiba-2027-01-08",
+   "artista": "Chuck Ragan",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "local": "Basement Cultural",
+   "data": "2027-01-08",
+   "situacao": "a-confirmar",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "igormiranda"
+   ],
+   "referencias": [
+    {
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2027/01/shows-brasil-2027/",
+     "em": "2027-01-01T17:20:34.689Z"
+    }
+   ],
+   "descoberto_em": "2027-01-01T17:20:34.689Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
    "id": "dominguinho-floripa-2027-01-09",
    "artista": "Dominguinho (João Gomes, Mestrinho e Jota.pê)",
    "generos": [
@@ -806,6 +866,36 @@
    "confianca": "confirmado"
   },
   {
+   "id": "chuck-ragan-sao-paulo-2027-01-09",
+   "artista": "Chuck Ragan",
+   "generos": [
+    "Rock"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Hangar 110",
+   "data": "2027-01-09",
+   "situacao": "a-confirmar",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "igormiranda"
+   ],
+   "referencias": [
+    {
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2027/01/shows-brasil-2027/",
+     "em": "2027-01-01T17:20:34.689Z"
+    }
+   ],
+   "descoberto_em": "2027-01-01T17:20:34.689Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
    "id": "anitta-recife-2027-01-10",
    "artista": "Anitta",
    "generos": [
@@ -840,7 +930,10 @@
   {
    "id": "avatar-sao-paulo-2027-01-10",
    "artista": "Avatar",
-   "generos": [],
+   "generos": [
+    "Metal",
+    "Rock"
+   ],
    "cidade": "São Paulo",
    "uf": "SP",
    "local": "Carioca Club Pinheiros",
@@ -853,18 +946,54 @@
    "vendas": [],
    "vendas_texto": "Datas de venda não publicadas",
    "fontes": [
-    "prevenda2027"
+    "prevenda2027",
+    "igormiranda"
    ],
    "referencias": [
     {
      "fonte": "prevenda2027",
      "url": "https://prevenda2027.com/br/calendario-2027/janeiro/",
      "em": "2026-12-17T19:05:45.456Z"
+    },
+    {
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2027/01/shows-brasil-2027/",
+     "em": "2027-01-01T17:20:34.689Z"
     }
    ],
    "descoberto_em": "2026-12-17T19:05:45.456Z",
    "automatico": true,
-   "confianca": "agregador"
+   "confianca": "confirmado"
+  },
+  {
+   "id": "hellripper-rio-de-janeiro-2027-01-14",
+   "artista": "Hellripper",
+   "generos": [
+    "Metal"
+   ],
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "local": "Experience Music",
+   "data": "2027-01-14",
+   "situacao": "a-confirmar",
+   "ticketeira": null,
+   "url_compra": null,
+   "url_compra_tipo": null,
+   "url_compra_origem": null,
+   "vendas": [],
+   "fontes": [
+    "igormiranda"
+   ],
+   "referencias": [
+    {
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2027/01/shows-brasil-2027/",
+     "em": "2027-01-01T17:20:34.689Z"
+    }
+   ],
+   "descoberto_em": "2027-01-01T17:20:34.689Z",
+   "automatico": true,
+   "confianca": "imprensa"
   },
   {
    "id": "system-of-a-down-rio-de-janeiro-2027-01-15",
@@ -886,7 +1015,8 @@
    "vendas_texto": "Pré-venda terça 18/08/2026 10h — encerrada",
    "fontes": [
     "prevenda2027",
-    "moodgate"
+    "moodgate",
+    "igormiranda"
    ],
    "referencias": [
     {
@@ -898,6 +1028,11 @@
      "fonte": "moodgate",
      "url": "https://moodgate.com.br/2026/12/20/faith-no-more-volta-aos-palcos-maracana/?utm_source=rss&utm_medium=rss&utm_campaign=faith-no-more-volta-aos-palcos-maracana",
      "em": "2026-12-20T18:39:08.999Z"
+    },
+    {
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2027/01/shows-brasil-2027/",
+     "em": "2027-01-01T17:20:34.689Z"
     }
    ],
    "descoberto_em": "2026-12-17T19:05:45.456Z",
@@ -2163,7 +2298,8 @@
     }
    ],
    "fontes": [
-    "prevenda2027"
+    "prevenda2027",
+    "igormiranda"
    ],
    "referencias": [
     {
@@ -2175,9 +2311,14 @@
      "fonte": "prevenda2027",
      "url": "https://prevenda2027.com/br/calendario-2027/fevereiro/",
      "em": "2026-12-17T19:05:45.456Z"
+    },
+    {
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2027/01/shows-brasil-2027/",
+     "em": "2027-01-01T17:20:34.689Z"
     }
    ],
-   "confianca": "agregador"
+   "confianca": "confirmado"
   },
   {
    "id": "jack-johnson-florianopolis-2027-02-18",
@@ -2233,7 +2374,8 @@
    ],
    "faixa_preco": "R$ 295 a R$ 1.250 (inteira, referência do agregador)",
    "fontes": [
-    "prevenda2027"
+    "prevenda2027",
+    "igormiranda"
    ],
    "referencias": [
     {
@@ -2245,9 +2387,14 @@
      "fonte": "prevenda2027",
      "url": "https://prevenda2027.com/br/calendario-2027/fevereiro/",
      "em": "2026-12-17T19:05:45.456Z"
+    },
+    {
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2027/01/shows-brasil-2027/",
+     "em": "2027-01-01T17:20:34.689Z"
     }
    ],
-   "confianca": "agregador"
+   "confianca": "confirmado"
   },
   {
    "id": "jack-johnson-sp-2027-02-20",
@@ -2411,6 +2558,37 @@
    "confianca": "agregador"
   },
   {
+   "id": "rhapsody-limeira-2027-02-26",
+   "artista": "Rhapsody",
+   "generos": [
+    "Metal",
+    "Rock"
+   ],
+   "cidade": "Limeira",
+   "uf": "SP",
+   "local": "Mirage Eventos",
+   "data": "2027-02-26",
+   "situacao": "a-venda",
+   "ticketeira": "Clube do Ingresso",
+   "url_compra": "https://www.clubedoingresso.com/",
+   "url_compra_tipo": "pagina_inicial",
+   "url_compra_origem": "link citado em igormiranda",
+   "vendas": [],
+   "fontes": [
+    "igormiranda"
+   ],
+   "referencias": [
+    {
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2027/01/fabio-lione-rhapsody-of-fire-opiniao/",
+     "em": "2027-01-01T17:20:34.689Z"
+    }
+   ],
+   "descoberto_em": "2027-01-01T17:20:34.689Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
    "id": "laura-pausini-sp-2027-02-27",
    "artista": "Laura Pausini",
    "generos": [
@@ -2537,6 +2715,37 @@
    ]
   },
   {
+   "id": "rhapsody-sao-paulo-2027-02-27",
+   "artista": "Rhapsody",
+   "generos": [
+    "Metal",
+    "Rock"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Carioca Club",
+   "data": "2027-02-27",
+   "situacao": "a-venda",
+   "ticketeira": "Clube do Ingresso",
+   "url_compra": "https://www.clubedoingresso.com/",
+   "url_compra_tipo": "pagina_inicial",
+   "url_compra_origem": "link citado em igormiranda",
+   "vendas": [],
+   "fontes": [
+    "igormiranda"
+   ],
+   "referencias": [
+    {
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2027/01/fabio-lione-rhapsody-of-fire-opiniao/",
+     "em": "2027-01-01T17:20:34.689Z"
+    }
+   ],
+   "descoberto_em": "2027-01-01T17:20:34.689Z",
+   "automatico": true,
+   "confianca": "imprensa"
+  },
+  {
    "id": "placebo-porto-alegre-2027-02-28",
    "artista": "Placebo",
    "generos": [
@@ -2596,6 +2805,37 @@
    "descoberto_em": "2026-12-17T19:05:45.456Z",
    "automatico": true,
    "confianca": "agregador"
+  },
+  {
+   "id": "rhapsody-curitiba-2027-02-28",
+   "artista": "Rhapsody",
+   "generos": [
+    "Metal",
+    "Rock"
+   ],
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "local": "Tork n’ Roll",
+   "data": "2027-02-28",
+   "situacao": "a-venda",
+   "ticketeira": "Clube do Ingresso",
+   "url_compra": "https://www.clubedoingresso.com/",
+   "url_compra_tipo": "pagina_inicial",
+   "url_compra_origem": "link citado em igormiranda",
+   "vendas": [],
+   "fontes": [
+    "igormiranda"
+   ],
+   "referencias": [
+    {
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2027/01/fabio-lione-rhapsody-of-fire-opiniao/",
+     "em": "2027-01-01T17:20:34.689Z"
+    }
+   ],
+   "descoberto_em": "2027-01-01T17:20:34.689Z",
+   "automatico": true,
+   "confianca": "imprensa"
   },
   {
    "id": "laura-pausini-poa-2027-03-02",
@@ -2868,6 +3108,37 @@
     }
    ],
    "confianca": "agregador"
+  },
+  {
+   "id": "lollapalooza-brasil-sao-paulo-2027-03-19",
+   "artista": "Lollapalooza Brasil",
+   "generos": [
+    "Festival"
+   ],
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "local": "Autódromo de Interlagos",
+   "data": "2027-03-19",
+   "data_fim": "2027-03-21",
+   "situacao": "a-confirmar",
+   "ticketeira": null,
+   "url_compra": "https://www.ticketmaster.com.br/event/lollapaloozabr",
+   "url_compra_tipo": "evento",
+   "url_compra_origem": "link citado em igormiranda",
+   "vendas": [],
+   "fontes": [
+    "igormiranda"
+   ],
+   "referencias": [
+    {
+     "fonte": "igormiranda",
+     "url": "https://igormiranda.com.br/2027/01/shows-brasil-2027/",
+     "em": "2027-01-01T17:20:34.689Z"
+    }
+   ],
+   "descoberto_em": "2027-01-01T17:20:34.689Z",
+   "automatico": true,
+   "confianca": "oficial"
   },
   {
    "id": "ney-matogrosso-curitiba-2027-04-03",
