@@ -1,7 +1,7 @@
 {
  "execucoes": [
   {
-   "em": "2026-12-31T17:09:36.894Z",
+   "em": "2027-01-01T01:53:53.334Z",
    "ia": "gemini",
    "artigos_lidos_com_ia": 0,
    "leitura_ia": {
@@ -36,6 +36,41 @@
    "pendentes_novos": 0,
    "aprendizado": [],
    "avisos": []
+  },
+  {
+   "em": "2026-12-31T17:09:36.894Z",
+   "ia": "gemini",
+   "artigos_lidos_com_ia": 0,
+   "leitura_ia": {
+    "lidos": 0,
+    "faltam": 0,
+    "parou": null
+   },
+   "busca_idolos": {
+    "idolos": 22,
+    "buscas": 88,
+    "artigos": 79,
+    "noticias_novas": 79,
+    "erros": 0
+   },
+   "fatos": 87,
+   "por_fonte": {
+    "igormiranda": 0,
+    "tenhomaisdiscos": 0,
+    "moodgate": 1,
+    "tododiaumrock": 0,
+    "lazcult": 0,
+    "sonoridade": 0,
+    "prevenda2027": 85,
+    "loudersoundcom": 0
+   },
+   "novos": [],
+   "atualizados": [],
+   "cancelados": [],
+   "alertas": [],
+   "links_oficiais": [],
+   "pendentes_novos": 0,
+   "aprendizado": []
   },
   {
    "em": "2026-12-31T01:41:46.706Z",
@@ -1006,7 +1041,7 @@
   }
  ],
  "ultima": {
-  "em": "2026-12-31T17:09:36.894Z",
+  "em": "2027-01-01T01:53:53.334Z",
   "ia": "gemini",
   "artigos_lidos_com_ia": 0,
   "leitura_ia": {
