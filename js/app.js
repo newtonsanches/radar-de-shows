@@ -46,7 +46,7 @@ let conta = null;         // usuário Google logado
 let compras = {};         // o que o agente registrou, por show
 let avisosOn = false;
 let spotifyArtistas = null;
-const ENDERECO_NUVEM = 'https://radardeshows.web.app/';
+const ENDERECO_NUVEM = 'https://radarshows.web.app/';
 function adotar(d) {
   estado = { ...estado, perfil: { ...PERFIL_PADRAO, ...d.perfil }, escolhas: d.escolhas || {}, memoria: d.memoria || [], cadastroFeito: Boolean(d.cadastroFeito), atualizadoEm: d.atualizadoEm };
   gravarLocal();
@@ -233,7 +233,7 @@ function detalhe(id, foco) {
       ${opcao('interesse', e, 'Tenho interesse', 'Fica nos salvos e pesa nas próximas recomendações.')}
       ${opcao('agenda', e, 'Lembrar na agenda', 'Avisa no celular antes de cada abertura de venda e no dia do show.')}
       ${opcao('analisar', e, 'Analisar as melhores condições', 'Compara setores, descontos de parceiros e o custo real.')}
-      ${ehDono ? opcao('preparar', e, 'No dia da venda, o agente inicia a compra', 'Entra no site oficial com seu acesso do Cofre, escolhe o setor e monta o carrinho. Fila virtual e "não sou robô" ficam com você.')
+      ${ehDono ? opcao('preparar', e, 'No dia da venda, o agente inicia a compra', 'Você cola o pedido no Claude (aba Agente). Ele entra no site oficial com seu acesso do Cofre, escolhe o setor e monta o carrinho. Fila virtual e "não sou robô" ficam com você.')
         + opcao('comprar', e, 'O agente pode concluir a compra', 'Só paga depois da sua aprovação no Cofre, e nunca acima do teto abaixo.') : ''}
       <div class="campos">
         <div class="campo"><label>Quantidade</label><input type="number" min="1" max="8" data-campo="qtd" data-id="${esc(id)}" value="${esc(e.qtd || p.quantidade || 2)}"></div>
@@ -407,7 +407,7 @@ function editorConta() {
   const instalado = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   return `<p>Conectado como <b>${esc(conta.email)}</b> · sincronizado${estado.atualizadoEm ? ' em ' + esc(new Date(estado.atualizadoEm).toLocaleString('pt-BR', TZ)) : ''}</p>
     <h3>Avisos no celular</h3>
-    <p class="suave">Avisa 1 dia, 1 hora e 10 minutos antes de cada venda dos shows que você marcou, quando a venda abre, quando sai show novo de um ídolo e cancelamentos${ehDono ? ', e quando o agente precisa de você' : ''}.</p>
+    <p class="suave">Avisa um dia e meio antes de cada venda dos shows que você marcou, quando sai show novo de um ídolo e quando há cancelamento. O aviso pode chegar com algumas horas de atraso. <b>Para tocar 1 hora e 10 minutos antes da venda, ponha o show na agenda do celular</b> (abra o show e toque em Agenda).</p>
     ${!nuvem.pushSuportado() ? `<div class="alerta-box">${iphone && !instalado ? 'No iPhone, os avisos só funcionam com o app na tela de início: toque em Compartilhar → "Adicionar à Tela de Início", abra por lá e volte aqui (precisa do iOS 16.4 ou mais novo).' : 'Este navegador não aceita avisos.'}</div>`
       : avisosOn ? `<p style="color:var(--ok)">✓ Avisos ligados neste aparelho</p><div class="botoes"><button class="btn" id="testar-aviso">Mandar um aviso de teste</button><button class="btn" id="desligar-avisos">Desligar</button></div>`
       : '<button class="btn prim" id="ligar-avisos">🔔 Ligar avisos neste aparelho</button>'}
@@ -533,13 +533,12 @@ function telaAgente() {
     <div class="cartao">
       <h2>Como o agente trabalha</h2>
       <p class="suave">1. Você marca no show: <b>iniciar a compra</b> e, se quiser, <b>concluir a compra</b>, com quantidade, setor e teto.<br>
-      2. Na hora da abertura, o agente entra no <b>site oficial</b> com o seu acesso guardado no <b>Cofre</b>.<br>
+      2. Perto da abertura, você copia o pedido abaixo e cola no Claude. O agente entra no <b>site oficial</b> com o seu acesso guardado no <b>Cofre</b>.<br>
       3. Ele escolhe o setor pela sua análise e monta o carrinho. <b>Fila virtual e "não sou robô" são com você</b>: o agente te chama.<br>
       4. Antes de pagar, chega um pedido de <b>aprovação no Cofre</b>. Sem o seu sim, nada é pago.</p>
       ${!nuvem ? `<div class="alerta-box">Neste endereço o agente não é chamado sozinho. Use <a href="${ENDERECO_NUVEM}">${ENDERECO_NUVEM.replace('https://', '')}</a> (com login) ou copie o pedido abaixo para o Claude.</div>`
-        : !conta ? '<div class="alerta-box">Entre com o Google (em Perfil) para o agente ler seus pedidos pelo conector "Radar de Shows".</div>'
-        : `<div class="alerta-box">Na abertura de cada venda, o servidor chama o agente sozinho (minutos antes). Ele lê seus pedidos pelo conector "Radar de Shows" e conta aqui cada passo. Quando precisar de você (fila, "não sou robô", aprovação), chega um aviso no celular.</div>
-          <div class="botoes" style="margin-top:10px"><button class="btn" id="chamar-agente">🤖 Chamar o agente agora</button></div>`}
+        : !conta ? '<div class="alerta-box">Entre com o Google (em Perfil) para ter os mesmos pedidos em todos os aparelhos.</div>'
+        : '<div class="alerta-box">O agente não começa sozinho: copie o pedido abaixo e cole no Claude antes de a venda abrir. Ponha o show na agenda do celular para ser lembrado 10 minutos antes.</div>'}
     </div>
     <div class="secao"><h2>Pedidos</h2><span class="suave">${itens.length}</span></div>
     ${itens.length ? itens.map(({ s, e }) => {
@@ -694,7 +693,7 @@ function telaPerfil() {
       <label class="btn">⬆ Restaurar cópia<input type="file" id="importar" accept="application/json" hidden></label>
       <button class="btn" id="refazer">Refazer cadastro</button></div></div>
     <div class="cartao" id="painel-varredura"><h2>Varredura automática</h2>${painelVarredura()}</div>
-    <p class="suave pequeno" style="text-align:center">Radar de Shows · versão 1.2.3</p>`;
+    <p class="suave pequeno" style="text-align:center">Radar de Shows · versão 1.4.0</p>`;
 }
 
 let varredura = null; // { relatorio, fontes } carregados sob demanda
@@ -824,12 +823,7 @@ document.addEventListener('click', (ev) => {
   if (t.id === 'sair') { nuvem.sair(); return; }
   if (t.id === 'ligar-avisos') { nuvem.ligarAvisos().then(() => { avisosOn = true; render(); avisar('Avisos ligados ✓'); }).catch((e) => avisar(e.message)); return; }
   if (t.id === 'desligar-avisos') { nuvem.desligarAvisos().then(() => { avisosOn = false; render(); avisar('Avisos desligados neste aparelho'); }); return; }
-  if (t.id === 'testar-aviso') { nuvem.testarAviso().then((r) => avisar(r.enviados ? 'Aviso enviado: confira o celular' : 'Nenhum aparelho recebeu')).catch((e) => avisar(e.message)); return; }
-  if (t.id === 'chamar-agente') {
-    t.disabled = true;
-    nuvem.chamarAgente('').then((r) => avisar('Agente chamado ✓' + (r.sessao ? '' : ''))).catch((e) => avisar(e.status === 403 ? 'Só a conta dona do Radar chama o agente.' : e.status === 503 ? 'A rotina do agente ainda não foi configurada (veja docs/COMO-PUBLICAR.md).' : e.status === 429 ? 'Espere 2 minutos para chamar de novo.' : 'Falhou: ' + e.message)).finally(() => { t.disabled = false; });
-    return;
-  }
+  if (t.id === 'testar-aviso') { nuvem.testarAviso().then(() => avisar('Aviso mostrado neste aparelho')).catch((e) => avisar(e.message)); return; }
   if (t.id === 'spotify-conectar') {
     const id = $('#spotify-id').value.trim();
     if (!/^[0-9a-f]{32}$/i.test(id)) return avisar('Cole o Client ID do Spotify (32 letras e números).');
@@ -917,7 +911,6 @@ async function iniciar() {
       render();
     },
     aoDadosRemotos: (d) => { if ((d.atualizadoEm || '') > (estado.atualizadoEm || '')) { adotar(d); render(); avisar('Atualizado de outro aparelho'); } },
-    aoCompras: (c) => { compras = c; if (aba === 'agente') render(); },
     aoErro: (e) => avisar('Nuvem: ' + (e.code || e.message))
   }).catch(() => null);
   if (nuvem && conta) nuvem.souDono().then((v) => { ehDono = v; render(); });

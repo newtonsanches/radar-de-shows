@@ -1,4 +1,4 @@
-// Entrada do Cloud Functions (2ª geração) do Radar de Shows, no projeto codex-51797 (o mesmo do Cofre e dos painéis).
+// Entrada do Cloud Functions (2ª geração) do Radar de Shows, no projeto Radares (radaresss), o mesmo do Radar de Leilões.
 // Banco próprio "radar-de-shows" no Firestore; a conta radar-de-shows-servidor só tem acesso a esse banco e ao segredo dos avisos.
 import { onRequest } from 'firebase-functions/v2/https';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
@@ -13,12 +13,12 @@ import { rodarAvisos } from './agendador.js';
 
 const BANCO = 'radar-de-shows';
 const REGIAO = 'southamerica-east1';
-const CONTA = 'radar-de-shows-servidor@codex-51797.iam.gserviceaccount.com';
+const CONTA = 'radar-de-shows-servidor@radaresss.iam.gserviceaccount.com';
 const VAPID = defineSecret('RADAR_VAPID'); // {"publicKey","privateKey"} criado pelo infra/configurar-gcp.sh
 
 const adminApp = initializeApp();
 const db = getFirestore(adminApp, BANCO);
-const base = process.env.BASE_URL || 'https://radardeshows.web.app';
+const base = process.env.BASE_URL || 'https://radarshows.web.app';
 const dono = process.env.DONO_EMAIL;
 const rotina = { id: process.env.ROTINA_ID, token: process.env.ROTINA_TOKEN };
 

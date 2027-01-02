@@ -1,6 +1,7 @@
 name: Testar e publicar (nuvem)
 
-# Testes em todo envio e pull request; publicação na nuvem (radardeshows.web.app) só na main.
+# Plano grátis (Spark): site, login e banco; sem Cloud Functions. Os avisos saem do avisos.yml.
+# Testes em todo envio e pull request; publicação na nuvem (radarshows.web.app, projeto Radares) só na main.
 # O GitHub Pages (newtonsanches.github.io/radar-de-shows) continua publicando sozinho, em modo local.
 on:
   workflow_dispatch:
@@ -8,7 +9,7 @@ on:
   push:
   workflow_call:          # a varredura chama depois de gravar shows novos
     inputs:
-      so_site: { type: boolean, default: false, description: 'Só republicar site e dados (sem servidor)' }
+      so_site: { type: boolean, default: false, description: 'Só republicar site e dados (sem regras do banco)' }
 
 permissions:
   contents: read
@@ -17,11 +18,12 @@ permissions:
 concurrency: { group: 'radar-publicar-${{ github.ref }}', cancel-in-progress: false }
 
 env:
-  PROJETO: codex-51797
-  REGIAO: southamerica-east1
-  BANCO: radar-de-shows
-  SITE: radardeshows
-  SITE_ANTIGO: codex-radar-de-shows   # endereço de 20/12/2026: só redireciona para o novo
+  PROJETO: radaresss                 # projeto Radares (o mesmo do Radar de Leilões), desde 26/12/2026
+  REGIAO: southamerica-east1         # só para pausar os avisos do projeto anterior
+  SITE: radarshows
+  # Projeto anterior (codex-51797): os endereços radardeshows.web.app e codex-radar-de-shows.web.app ficam lá
+  # só redirecionando para o novo; os perfis de lá são trazidos uma vez (infra/migrar.mjs).
+  PROJETO_ANTIGO: codex-51797
 
 jobs:
   testar:
@@ -59,11 +61,21 @@ jobs:
           printf '%s' "$DONO_EMAIL" | tr -d '[:space:]' | grep -Eq '^[^@ ]+@[^@ ]+\.[^@ ]+$' || { echo "::error::DONO_EMAIL não parece um e-mail."; exit 1; }
           echo "ok=sim" >> "$GITHUB_OUTPUT"
 
+      # Credencial do projeto anterior, só para redirecionar os endereços antigos e trazer os perfis (até a limpeza).
+      - name: Entrar no projeto anterior (codex-51797)
+        id: antigo
+        if: steps.dono.outputs.ok == 'sim' && !inputs.so_site
+        continue-on-error: true
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/458623808690/locations/global/workloadIdentityPools/github/providers/radar-de-shows
+          service_account: radar-de-shows-deploy@codex-51797.iam.gserviceaccount.com
+
       - if: steps.dono.outputs.ok == 'sim'
         uses: google-github-actions/auth@v2
         with:
-          workload_identity_provider: ${{ vars.WIF_PROVEDOR || 'projects/458623808690/locations/global/workloadIdentityPools/github/providers/radar-de-shows' }}
-          service_account: radar-de-shows-deploy@codex-51797.iam.gserviceaccount.com
+          workload_identity_provider: projects/879928344036/locations/global/workloadIdentityPools/github/providers/radar-de-shows
+          service_account: radar-de-shows-deploy@radaresss.iam.gserviceaccount.com
 
       - if: steps.dono.outputs.ok == 'sim'
         uses: google-github-actions/setup-gcloud@v2
@@ -71,14 +83,14 @@ jobs:
         uses: actions/setup-node@v4
         with: { node-version: '22' }
 
-      - name: Banco próprio (Firestore em São Paulo, separado do Cofre e dos Painéis)
+      # As regras valem para o banco inteiro, dividido com o Radar de Leilões. Publicar uma versão diferente fecharia o outro app.
+      - name: Regras do banco iguais nos dois radares
         if: steps.dono.outputs.ok == 'sim' && !inputs.so_site
         run: |
-          gcloud firestore databases describe --database="$BANCO" --project "$PROJETO" >/dev/null 2>&1 \
-            || gcloud firestore databases create --database="$BANCO" --location="$REGIAO" --type=firestore-native --project "$PROJETO" --quiet
-          gcloud firestore databases describe --database="$BANCO" --project "$PROJETO" --format='value(locationId,type)'
+          curl -fsS https://raw.githubusercontent.com/newtonsanches/radar-de-leiloes/main/firestore.rules -o regras-leiloes.rules
+          cmp firestore.rules regras-leiloes.rules || { echo "::error::As regras do banco estão diferentes no Radar de Leilões. Publique primeiro o Radar de Leilões com o mesmo firestore.rules. Nada foi publicado."; exit 1; }
 
-      - name: Site próprio (radardeshows.web.app)
+      - name: Site próprio (radarshows.web.app)
         if: steps.dono.outputs.ok == 'sim' && !inputs.so_site
         run: |
           if ! npx -y firebase-tools@13 hosting:sites:list --project "$PROJETO" --json | grep -q "\"name\": *\"projects/[^\"]*/sites/$SITE\""; then
@@ -96,76 +108,54 @@ jobs:
           curl -fsS -X PATCH -H "Authorization: Bearer $TOKEN" -H "x-goog-user-project: $PROJETO" -H 'content-type: application/json' \
             "$URL?updateMask=authorizedDomains" -d "$NOVO" | python3 -c "import json,sys;print('Domínios autorizados:', json.load(sys.stdin)['authorizedDomains'])"
 
-      - name: Configuração do servidor (.env)
-        if: steps.dono.outputs.ok == 'sim' && !inputs.so_site
-        env:
-          DONO_EMAIL: '${{ vars.DONO_EMAIL }}'
-          ROTINA_ID: '${{ vars.ROTINA_ID }}'
-          ROTINA_TOKEN: '${{ secrets.ROTINA_TOKEN }}'
-        run: |
-          python3 -c "import os;e=os.environ;l=['DONO_EMAIL='+e['DONO_EMAIL'].strip().lower(),'BASE_URL=https://$SITE.web.app'];l+=[k+'='+e[k].strip() for k in ('ROTINA_ID','ROTINA_TOKEN') if e.get(k,'').strip()];open('servidor/.env','w').write('\n'.join(l)+'\n')"
-          if [ -z "$ROTINA_TOKEN" ]; then echo "::notice::ROTINA_TOKEN não cadastrado: o agente não é chamado sozinho (avisos e app funcionam)."; fi
-
-      - name: Publicar servidor (funções radarshows e radaravisos)
-        if: steps.dono.outputs.ok == 'sim' && !inputs.so_site
-        run: |
-          cd servidor && npm ci --no-audit --no-fund && npm run copiar && cd ..
-          if ! npx -y firebase-tools@13 deploy --only functions:radarshows --project "$PROJETO" --non-interactive --force > deploy.log 2>&1; then
-            grep -iE "error|denied|permission|failed" deploy.log | tail -40; tail -30 deploy.log; exit 1
-          fi
-          tail -10 deploy.log
-
-      - name: Abrir o servidor para a internet sem conceder "allUsers"
-        if: steps.dono.outputs.ok == 'sim' && !inputs.so_site
-        run: gcloud run services update radarshows --region="$REGIAO" --project "$PROJETO" --no-invoker-iam-check --quiet
-
-      # Imagens que o deploy das funções deixa no Artifact Registry: mede e liga a limpeza automática (3 dias).
-      # Só o repositório gcf-artifacts de southamerica-east1; não apaga nada à mão. Falha aqui não derruba a publicação.
-      - name: Imagens das funções (medir e limpeza automática)
-        if: steps.dono.outputs.ok == 'sim' && !inputs.so_site
-        continue-on-error: true
-        run: |
-          echo "### Imagens das funções (Artifact Registry)" >> "$GITHUB_STEP_SUMMARY"
-          gcloud artifacts repositories list --project "$PROJETO" --format=json > repos.json || { echo "::warning::Não consegui listar os repositórios de imagens."; exit 0; }
-          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
-          import json
-          tot = 0
-          linhas = []
-          print('| repositório | região | tamanho |'); print('|---|---|---|')
-          for r in json.load(open('repos.json')):
-              nome = r['name']; local = nome.split('/')[3]; b = int(float(r.get('sizeBytes') or 0)); tot += b
-              linhas.append(f'{nome},{local},{b}')
-              print(f'| {nome.split("/")[-1]} | {local} | {b/1e6:.1f} MB |')
-          open('repos.csv', 'w').write('\n'.join(linhas) + '\n')
-          print(f'\nTotal do projeto: **{tot/1e6:.1f} MB**. Custo estimado: (total da conta de cobrança − 0,5 GB grátis) × US$ 0,10/GB/mês.')
-          PY
-          cat repos.csv
-          N=$(gcloud artifacts docker images list "$REGIAO-docker.pkg.dev/$PROJETO/gcf-artifacts" --format="value(package)" 2>/dev/null | wc -l)
-          echo "Imagens em $REGIAO/gcf-artifacts: $N" | tee -a "$GITHUB_STEP_SUMMARY"
-          TAM=$(awk -F, -v r="$REGIAO" '$1 ~ /\/gcf-artifacts$/ && $2==r {print $3}' repos.csv)
-          if [ -z "$TAM" ]; then echo "::warning::Repositório gcf-artifacts não está em $REGIAO: regra não ligada (avisar o Newton)."; exit 0; fi
-          if [ "$TAM" -gt 20000000000 ]; then echo "::warning::gcf-artifacts com mais de 20 GB: regra não ligada (avisar o Newton)."; exit 0; fi
-          npx -y firebase-tools@14 functions:artifacts:setpolicy --project "$PROJETO" --location "$REGIAO" --days 3 --force --non-interactive \
-            && echo "Limpeza automática ligada: imagens com mais de 3 dias são apagadas pelo Google." | tee -a "$GITHUB_STEP_SUMMARY"
-
       - name: Montar a pasta do site
         if: steps.dono.outputs.ok == 'sim'
         run: |
           rm -rf publico && mkdir publico
-          cp -r index.html autorizar.html estilo.css manifest.webmanifest sw.js icones js data publico/
+          cp -r index.html estilo.css manifest.webmanifest sw.js icones js data publico/
+
+      - name: Chave pública dos avisos e conta dona
+        if: steps.dono.outputs.ok == 'sim'
+        env: { DONO_EMAIL: '${{ vars.DONO_EMAIL }}' }
+        run: |
+          npm ci --no-audit --no-fund
+          RADAR_TOKEN_GOOGLE=$(gcloud auth print-access-token) node infra/preparar-nuvem.mjs publico/nuvem.json
 
       - name: Publicar site e regras do banco
         if: steps.dono.outputs.ok == 'sim'
         run: |
-          ALVOS="hosting:radar"; [ "${{ inputs.so_site }}" = "true" ] || ALVOS="$ALVOS,hosting:antigo,firestore:$BANCO"
+          ALVOS="hosting:radar"; [ "${{ inputs.so_site }}" = "true" ] || ALVOS="$ALVOS,firestore:rules"
           npx -y firebase-tools@13 deploy --only "$ALVOS" --project "$PROJETO" --non-interactive
 
-      - name: Conferir o conector publicado
+      - name: Conferir o site publicado
         if: steps.dono.outputs.ok == 'sim'
         run: |
           # site recém-criado pode levar alguns segundos para responder
-          for i in 1 2 3 4 5 6; do curl -fsS "https://$SITE.web.app/.well-known/oauth-authorization-server" -o metadados.json && break; sleep 10; done
-          head -c 300 metadados.json; echo
-          CODIGO=$(curl -s -o /dev/null -w '%{http_code}' -X POST "https://$SITE.web.app/mcp" -H 'content-type: application/json' -d '{}')
-          echo "MCP sem token respondeu $CODIGO (esperado 401)"; [ "$CODIGO" = "401" ]
+          for i in 1 2 3 4 5 6; do curl -fsS "https://$SITE.web.app/nuvem.json" -o nuvem.json && break; sleep 10; done
+          grep -q vapid nuvem.json
           echo "Radar de Shows publicado em https://$SITE.web.app"
+
+      # Mudança de projeto (26/12/2026). Só depois do novo estar no ar. Nada é apagado no projeto anterior.
+      - name: Trazer os perfis do projeto anterior (uma cópia, sem e-mails no log)
+        if: steps.dono.outputs.ok == 'sim' && !inputs.so_site && steps.antigo.outcome == 'success'
+        continue-on-error: true
+        env: { ANTIGO: '${{ steps.antigo.outputs.credentials_file_path }}' }
+        run: |
+          RADAR_TOKEN_ANTIGO=$(CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE="$ANTIGO" gcloud auth print-access-token) \
+          RADAR_TOKEN_NOVO=$(gcloud auth print-access-token) node infra/migrar.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Endereços antigos só redirecionam (radardeshows e codex-radar-de-shows)
+        if: steps.dono.outputs.ok == 'sim' && !inputs.so_site && steps.antigo.outcome == 'success'
+        continue-on-error: true
+        env: { GOOGLE_APPLICATION_CREDENTIALS: '${{ steps.antigo.outputs.credentials_file_path }}' }
+        run: npx -y firebase-tools@13 deploy --config firebase.antigo.json --only hosting --project "$PROJETO_ANTIGO" --non-interactive
+
+      - name: Pausar os avisos do projeto anterior (reversível; evita aviso em dobro)
+        if: steps.dono.outputs.ok == 'sim' && !inputs.so_site && steps.antigo.outcome == 'success'
+        continue-on-error: true
+        env: { CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE: '${{ steps.antigo.outputs.credentials_file_path }}' }
+        run: |
+          for J in $(gcloud scheduler jobs list --location="$REGIAO" --project "$PROJETO_ANTIGO" --format='value(name)' | grep -i radaravisos); do
+            gcloud scheduler jobs pause "$J" --location="$REGIAO" --project "$PROJETO_ANTIGO" --quiet 2>/dev/null || true
+            echo "Pausado no projeto anterior: ${J##*/}"
+          done

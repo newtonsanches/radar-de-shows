@@ -7,7 +7,7 @@ self.addEventListener('activate', (e) => {
     await self.registration.unregister();
     for (const c of await self.clients.matchAll({ type: 'window' })) {
       const u = new URL(c.url);
-      c.navigate('https://radardeshows.web.app' + u.pathname + u.search + u.hash);
+      c.navigate('https://radarshows.web.app' + u.pathname + u.search + u.hash);
     }
   })());
 });

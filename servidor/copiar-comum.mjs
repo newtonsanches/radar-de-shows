@@ -3,5 +3,5 @@
 import { mkdirSync, copyFileSync } from 'node:fs';
 const dir = new URL('./comum/', import.meta.url);
 mkdirSync(dir, { recursive: true });
-for (const f of ['recomendar.js', 'analise.js']) copyFileSync(new URL('../js/' + f, import.meta.url), new URL(f, dir));
-console.log('comum/: recomendar.js, analise.js');
+for (const f of ['recomendar.js', 'analise.js', 'avisos.js']) copyFileSync(new URL('../js/' + f, import.meta.url), new URL(f, dir));
+console.log('comum/: recomendar.js, analise.js, avisos.js');
