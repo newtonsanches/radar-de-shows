@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2027-01-01",
+ "atualizado_em": "2027-01-02",
  "aviso": "Dados reunidos de fontes públicas em 17/12/2026. Sempre confira no site oficial da venda antes de comprar.",
  "fontes": {
   "igormiranda": {
@@ -704,23 +704,39 @@
    "data": "2027-01-07",
    "situacao": "a-confirmar",
    "ticketeira": null,
-   "url_compra": null,
-   "url_compra_tipo": null,
-   "url_compra_origem": null,
+   "url_compra": "https://101tickets.com.br/events/details/Chuck-Ragan-Hangar-110",
+   "url_compra_tipo": "evento",
+   "url_compra_origem": "link citado em moodgate",
    "vendas": [],
    "fontes": [
-    "igormiranda"
+    "igormiranda",
+    "moodgate"
    ],
    "referencias": [
     {
      "fonte": "igormiranda",
      "url": "https://igormiranda.com.br/2027/01/shows-brasil-2027/",
      "em": "2027-01-01T17:20:34.689Z"
+    },
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/28/chuck-ragan-shows-brasil-janeiro/?utm_source=rss&utm_medium=rss&utm_campaign=chuck-ragan-shows-brasil-janeiro",
+     "em": "2027-01-02T01:58:24.242Z"
     }
    ],
    "descoberto_em": "2027-01-01T17:20:34.689Z",
    "automatico": true,
-   "confianca": "imprensa"
+   "confianca": "oficial",
+   "historico": [
+    {
+     "em": "2027-01-02T01:58:24.242Z",
+     "campo": "url_compra",
+     "de": null,
+     "para": "https://101tickets.com.br/events/details/Chuck-Ragan-Hangar-110",
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/28/chuck-ragan-shows-brasil-janeiro/?utm_source=rss&utm_medium=rss&utm_campaign=chuck-ragan-shows-brasil-janeiro"
+    }
+   ]
   },
   {
    "id": "chuck-ragan-curitiba-2027-01-08",
@@ -734,23 +750,39 @@
    "data": "2027-01-08",
    "situacao": "a-confirmar",
    "ticketeira": null,
-   "url_compra": null,
-   "url_compra_tipo": null,
-   "url_compra_origem": null,
+   "url_compra": "https://101tickets.com.br/events/details/Chuck-Ragan-Hangar-110",
+   "url_compra_tipo": "evento",
+   "url_compra_origem": "link citado em moodgate",
    "vendas": [],
    "fontes": [
-    "igormiranda"
+    "igormiranda",
+    "moodgate"
    ],
    "referencias": [
     {
      "fonte": "igormiranda",
      "url": "https://igormiranda.com.br/2027/01/shows-brasil-2027/",
      "em": "2027-01-01T17:20:34.689Z"
+    },
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/28/chuck-ragan-shows-brasil-janeiro/?utm_source=rss&utm_medium=rss&utm_campaign=chuck-ragan-shows-brasil-janeiro",
+     "em": "2027-01-02T01:58:24.242Z"
     }
    ],
    "descoberto_em": "2027-01-01T17:20:34.689Z",
    "automatico": true,
-   "confianca": "imprensa"
+   "confianca": "oficial",
+   "historico": [
+    {
+     "em": "2027-01-02T01:58:24.242Z",
+     "campo": "url_compra",
+     "de": null,
+     "para": "https://101tickets.com.br/events/details/Chuck-Ragan-Hangar-110",
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/28/chuck-ragan-shows-brasil-janeiro/?utm_source=rss&utm_medium=rss&utm_campaign=chuck-ragan-shows-brasil-janeiro"
+    }
+   ]
   },
   {
    "id": "dominguinho-floripa-2027-01-09",
@@ -877,23 +909,39 @@
    "data": "2027-01-09",
    "situacao": "a-confirmar",
    "ticketeira": null,
-   "url_compra": null,
-   "url_compra_tipo": null,
-   "url_compra_origem": null,
+   "url_compra": "https://101tickets.com.br/events/details/Chuck-Ragan-Hangar-110",
+   "url_compra_tipo": "evento",
+   "url_compra_origem": "link citado em moodgate",
    "vendas": [],
    "fontes": [
-    "igormiranda"
+    "igormiranda",
+    "moodgate"
    ],
    "referencias": [
     {
      "fonte": "igormiranda",
      "url": "https://igormiranda.com.br/2027/01/shows-brasil-2027/",
      "em": "2027-01-01T17:20:34.689Z"
+    },
+    {
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/28/chuck-ragan-shows-brasil-janeiro/?utm_source=rss&utm_medium=rss&utm_campaign=chuck-ragan-shows-brasil-janeiro",
+     "em": "2027-01-02T01:58:24.242Z"
     }
    ],
    "descoberto_em": "2027-01-01T17:20:34.689Z",
    "automatico": true,
-   "confianca": "imprensa"
+   "confianca": "oficial",
+   "historico": [
+    {
+     "em": "2027-01-02T01:58:24.242Z",
+     "campo": "url_compra",
+     "de": null,
+     "para": "https://101tickets.com.br/events/details/Chuck-Ragan-Hangar-110",
+     "fonte": "moodgate",
+     "url": "https://moodgate.com.br/2026/12/28/chuck-ragan-shows-brasil-janeiro/?utm_source=rss&utm_medium=rss&utm_campaign=chuck-ragan-shows-brasil-janeiro"
+    }
+   ]
   },
   {
    "id": "anitta-recife-2027-01-10",
