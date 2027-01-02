@@ -1,6 +1,43 @@
 {
  "execucoes": [
   {
+   "em": "2027-01-02T16:13:58.427Z",
+   "ia": "gemini",
+   "artigos_lidos_com_ia": 0,
+   "leitura_ia": {
+    "lidos": 0,
+    "faltam": 0,
+    "parou": null
+   },
+   "busca_idolos": {
+    "idolos": 22,
+    "buscas": 88,
+    "artigos": 79,
+    "noticias_novas": 79,
+    "erros": 0
+   },
+   "fatos": 88,
+   "por_fonte": {
+    "igormiranda": 0,
+    "tenhomaisdiscos": 0,
+    "moodgate": 2,
+    "tododiaumrock": 0,
+    "lazcult": 0,
+    "sonoridade": 0,
+    "prevenda2027": 85,
+    "loudersoundcom": 0
+   },
+   "novos": [],
+   "atualizados": [],
+   "cancelados": [],
+   "alertas": [],
+   "links_oficiais": [],
+   "conflitos": [],
+   "pendentes_novos": 0,
+   "aprendizado": [],
+   "avisos": []
+  },
+  {
    "em": "2027-01-02T01:58:24.242Z",
    "ia": "gemini",
    "artigos_lidos_com_ia": 0,
@@ -40,10 +77,8 @@
     "chuck-ragan-curitiba-2027-01-08",
     "chuck-ragan-sao-paulo-2027-01-09"
    ],
-   "conflitos": [],
    "pendentes_novos": 0,
-   "aprendizado": [],
-   "avisos": []
+   "aprendizado": []
   },
   {
    "em": "2027-01-01T17:20:34.689Z",
@@ -1016,40 +1051,10 @@
    "links_oficiais": [],
    "pendentes_novos": 0,
    "aprendizado": []
-  },
-  {
-   "em": "2026-12-18T15:44:18.440Z",
-   "ia": null,
-   "artigos_lidos_com_ia": 0,
-   "busca_idolos": {
-    "idolos": 0,
-    "buscas": 0,
-    "artigos": 0,
-    "noticias_novas": 0,
-    "erros": 0
-   },
-   "fatos": 85,
-   "por_fonte": {
-    "igormiranda": 0,
-    "tenhomaisdiscos": 0,
-    "moodgate": 0,
-    "tododiaumrock": 0,
-    "lazcult": 0,
-    "sonoridade": 0,
-    "prevenda2027": 85,
-    "billboardbr": 0
-   },
-   "novos": [],
-   "atualizados": [],
-   "cancelados": [],
-   "alertas": [],
-   "links_oficiais": [],
-   "pendentes_novos": 0,
-   "aprendizado": []
   }
  ],
  "ultima": {
-  "em": "2027-01-02T01:58:24.242Z",
+  "em": "2027-01-02T16:13:58.427Z",
   "ia": "gemini",
   "artigos_lidos_com_ia": 0,
   "leitura_ia": {
@@ -1076,18 +1081,10 @@
    "loudersoundcom": 0
   },
   "novos": [],
-  "atualizados": [
-   "chuck-ragan-florianopolis-2027-01-07",
-   "chuck-ragan-curitiba-2027-01-08",
-   "chuck-ragan-sao-paulo-2027-01-09"
-  ],
+  "atualizados": [],
   "cancelados": [],
   "alertas": [],
-  "links_oficiais": [
-   "chuck-ragan-florianopolis-2027-01-07",
-   "chuck-ragan-curitiba-2027-01-08",
-   "chuck-ragan-sao-paulo-2027-01-09"
-  ],
+  "links_oficiais": [],
   "conflitos": [],
   "pendentes_novos": 0,
   "aprendizado": [],
